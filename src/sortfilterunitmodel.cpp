@@ -6,6 +6,8 @@
 
 #include "sortfilterunitmodel.h"
 
+#include "unitmodel.h"
+
 #include <QDebug>
 #include <QRegularExpression>
 
@@ -29,8 +31,9 @@ bool SortFilterUnitModel::filterAcceptsRow(int sourceRow, const QModelIndex &sou
     bool ret = false;
 
     for (auto iter = filtersMap.constBegin(); iter != filtersMap.constEnd(); ++iter) {
-        QModelIndex indexActiveState = sourceModel()->index(sourceRow, 2, sourceParent);
-        QModelIndex indexUnitName = sourceModel()->index(sourceRow, 0, sourceParent);
+        QModelIndex indexActiveState = sourceModel()->index(sourceRow, UnitModel::Columns::ActiveStateColumn, sourceParent);
+        QModelIndex indexUnitName = sourceModel()->index(sourceRow, UnitModel::Columns::UnitColumn, sourceParent);
+        QModelIndex indexUnitDescription = sourceModel()->index(sourceRow, UnitModel::Columns::DescriptionColumn, sourceParent);
 
         if (iter.key() == ActiveState) {
             ret = (indexActiveState.data().toString().contains(QRegularExpression(iter.value())));
@@ -38,6 +41,11 @@ bool SortFilterUnitModel::filterAcceptsRow(int sourceRow, const QModelIndex &sou
             ret = (indexUnitName.data().toString().contains(QRegularExpression(iter.value())));
         } else if (iter.key() == UnitName) {
             ret = (indexUnitName.data().toString().contains(QRegularExpression(iter.value(), QRegularExpression::CaseInsensitiveOption)));
+        } else if (iter.key() == UnitNameOrDescription) {
+            auto name = indexUnitName.data().toString();
+            auto description = indexUnitDescription.data().toString();
+            ret = (name.contains(QRegularExpression(iter.value(), QRegularExpression::CaseInsensitiveOption))
+                   || description.contains(QRegularExpression(iter.value(), QRegularExpression::CaseInsensitiveOption)));
         }
 
         if (!ret) {

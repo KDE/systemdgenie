@@ -19,7 +19,8 @@ public:
     enum FilterType {
         ActiveState,
         UnitType,
-        UnitName
+        UnitName,
+        UnitNameOrDescription
     };
     Q_ENUM(FilterType)
 

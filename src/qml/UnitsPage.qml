@@ -84,7 +84,7 @@ TablePage {
         Kirigami.Action {
             displayComponent: Kirigami.SearchField {
                 onAccepted: {
-                    sortFilter.addFilterRegExp(SortFilterUnitModel.UnitName, text);
+                    sortFilter.addFilterRegExp(SortFilterUnitModel.UnitNameOrDescription, text);
                     sortFilter.invalidate();
                 }
             }

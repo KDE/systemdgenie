@@ -111,7 +111,7 @@ int UnitModel::rowCount(const QModelIndex &) const
 
 int UnitModel::columnCount(const QModelIndex &) const
 {
-    return 4;
+    return 5;
 }
 
 QVariant UnitModel::headerData(int section, Qt::Orientation orientation, int role) const
@@ -124,6 +124,8 @@ QVariant UnitModel::headerData(int section, Qt::Orientation orientation, int rol
         return i18n("Active State");
     } else if (orientation == Qt::Horizontal && role == Qt::DisplayRole && section == UnitStateColumn) {
         return i18n("Unit State");
+    } else if (orientation == Qt::Horizontal && role == Qt::DisplayRole && section == DescriptionColumn) {
+        return i18n("Description");
     }
     return QVariant();
 }
@@ -148,14 +150,16 @@ QVariant UnitModel::data(const QModelIndex &index, int role) const
     switch (role) {
     case Qt::DisplayRole:
         switch (index.column()) {
-        case 0:
+        case UnitColumn:
             return unit.id;
-        case 1:
+        case LoadStateColumn:
             return unit.load_state;
-        case 2:
+        case ActiveStateColumn:
             return unit.active_state;
-        case 3:
+        case UnitStateColumn:
             return unit.sub_state;
+        case DescriptionColumn:
+            return unit.description;
         default:
             return {};
         }

@@ -44,6 +44,7 @@ public:
         LoadStateColumn,
         ActiveStateColumn,
         UnitStateColumn,
+        DescriptionColumn
     };
 
     explicit UnitModel(QObject *parent = nullptr);
