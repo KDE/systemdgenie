@@ -10,6 +10,7 @@
 #include <KAuth/ExecuteJob>
 #include <QColor>
 #include <QIcon>
+#include <QScopeGuard>
 
 #include <systemd/sd-journal.h>
 #include <unistd.h>
@@ -333,7 +334,7 @@ QStringList UnitModel::lastJrnlEntries(const QString &unit) const
     const void *data;
     size_t length;
     uint64_t time;
-    sd_journal *journal;
+    sd_journal *journal = nullptr;
 
     if (!m_userBus.isEmpty()) {
         match1 = QStringLiteral("USER_UNIT=%1").arg(unit);
@@ -349,6 +350,11 @@ QStringList UnitModel::lastJrnlEntries(const QString &unit) const
         qDebug() << "Failed to open journal";
         return reply;
     }
+
+    // Ensure the journal is closed on all exit paths.
+    const auto closeJournal = qScopeGuard([journal]() {
+        sd_journal_close(journal);
+    });
 
     sd_journal_flush_matches(journal);
 
@@ -404,8 +410,6 @@ QStringList UnitModel::lastJrnlEntries(const QString &unit) const
         } else // previous failed, no more entries
             return reply;
     }
-
-    sd_journal_close(journal);
 
     return reply;
 }
