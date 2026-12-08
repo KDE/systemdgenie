@@ -41,6 +41,7 @@
   <name xml:lang="tr">systemdGenie</name>
   <name xml:lang="ug">systemdGenie</name>
   <name xml:lang="uk">SystemdGenie</name>
+  <name xml:lang="uz">systemdGenie</name>
   <name xml:lang="zh-CN">systemdGenie</name>
   <name xml:lang="zh-TW">systemd 精靈</name>
   <summary>System service manager</summary>
@@ -76,6 +77,7 @@
   <summary xml:lang="tr">Sistem hizmeti yöneticisi</summary>
   <summary xml:lang="ug">سىستېما مۇلازىمەت باشقۇرغۇچ</summary>
   <summary xml:lang="uk">Менеджер системних служб</summary>
+  <summary xml:lang="uz">Tizim xizmatlari boşqaruvçisi</summary>
   <summary xml:lang="zh-CN">系统服务管理器</summary>
   <summary xml:lang="zh-TW">系統服務管理員</summary>
   <description>
@@ -112,6 +114,7 @@
     <p xml:lang="tr">systemdGenie, kullanıcı birimleri de dahil olmak üzere systemd birimlerinin grafiksel yönetimine izin verir ve oturum açma oturumları üzerinde denetim sağlar. Ayrıca, birim ve yapılandırma dosyalarının kolayca değiştirilmesi için tümleşik bir metin düzenleyicisi içerir.</p>
     <p xml:lang="ug">systemdGenie پىروگراممىسى systemd بۆلىكىنى گىرافىكىلىق باشقۇرۇشنى قوللايدۇ، ئىشلەتكۈچى بۆلىكىنى ئۆز ئىچىگە ئالىدۇ ۋە logind جەريانچاققا تىزگىنلەش تەمىنلەيدۇ. ئۇنىڭغا بىر تېكىست تەھرىرلىگۈچ توپلاشتۇرۇلغان بولۇپ، بۆلەك ۋە سەپلىمە ھۆججەتنى ئۆزگەرتىشنى قولايلاشتۇرغان.</p>
     <p xml:lang="uk">За допомогою systemdGenie можна керувати модулями systemd у графічному режимі, зокрема модулями користувача і сеансами logind. До програми також включено текстовий редактор для спрощення внесення змін до файлів модулів і налаштувань.</p>
+    <p xml:lang="uz">systemdGenie systemd birliklarini, jumladan foydalanuvçi birliklarini grafik tarzda boşqariş imkonini beradi va logind seanslari ustidan nazoratni taʼminlaydi. Şuningdek, u birlik va konfiguratsiya fayllarini oson özgartiriş uçun öziga biriktirilgan matn muharririni ham öz içiga oladi.</p>
     <p xml:lang="zh-CN">systemdGenie 支持图形化管理 systemd 单元，包括用户单元，并提供对 logind 会话的控制。它还集成了一个文本编辑器，方便对单元和配置文件进行修改。</p>
     <p xml:lang="zh-TW">《systemd 精靈》提供 systemd 單元的圖形管理介面</p>
   </description>
