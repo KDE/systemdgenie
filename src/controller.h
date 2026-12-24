@@ -12,6 +12,7 @@ class Controller : public QObject
     QML_ELEMENT
     QML_SINGLETON
 
+    Q_PROPERTY(bool userDaemonAvailable READ userDaemonAvailable CONSTANT)
     Q_PROPERTY(bool canViewLogs READ canViewLogs CONSTANT)
 
 public:
@@ -21,9 +22,10 @@ public:
     Q_INVOKABLE void executeUserDaemonAction(const QString &method);
     Q_INVOKABLE void viewLogs();
 
+    bool userDaemonAvailable() const;
     bool canViewLogs() const;
 
 private:
     OrgFreedesktopSystemd1ManagerInterface *const m_interface;
-    OrgFreedesktopSystemd1ManagerInterface *m_interfaceUser;
+    OrgFreedesktopSystemd1ManagerInterface *m_interfaceUser = nullptr;
 };

@@ -197,12 +197,14 @@ Kirigami.ApplicationWindow {
                             Controls.Action {
                                 text: i18nc("@action:inmenu", "Reload user systemd")
                                 icon.name: 'user-identity-symbolic'
+                                enabled: Controller.userDaemonAvailable
                                 onTriggered: Controller.executeUserDaemonAction("Reload")
                             }
 
                             Controls.Action {
                                 text: i18nc("@action:inmenu", "Re-execute user systemd")
                                 icon.name: 'user-identity-symbolic'
+                                enabled: Controller.userDaemonAvailable
                                 onTriggered: Controller.executeUserDaemonAction("Reexecute")
                             }
 

@@ -49,12 +49,21 @@ void Controller::executeSystemDaemonAction(const QString &method)
     job->exec();
 }
 
+bool Controller::userDaemonAvailable() const
+{
+    return m_interfaceUser && m_interfaceUser->isValid();
+}
+
 void Controller::executeUserDaemonAction(const QString &method)
 {
+    if (!userDaemonAvailable()) {
+        return;
+    }
     auto call = m_interfaceUser->asyncCallWithArgumentList(method, {});
     auto watcher = new QDBusPendingCallWatcher(call, this);
 
-    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, call, method](QDBusPendingCallWatcher *) {
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, call, method](QDBusPendingCallWatcher *watcher) {
+        watcher->deleteLater();
         if (call.isError()) {
             return;
         }

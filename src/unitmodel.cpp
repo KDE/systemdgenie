@@ -498,6 +498,9 @@ void UnitModel::setType(Type type)
         }
     }
 
+    if (!m_managerIface) {
+        return;
+    }
     m_managerIface->Subscribe();
     connect(m_managerIface, &OrgFreedesktopSystemd1ManagerInterface::Reloading, this, &UnitModel::slotReloading);
     connect(m_managerIface, &OrgFreedesktopSystemd1ManagerInterface::UnitFilesChanged, this, &UnitModel::slotUnitFilesChanged);
