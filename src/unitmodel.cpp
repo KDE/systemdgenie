@@ -523,10 +523,12 @@ void UnitModel::slotRefreshUnitsList()
     m_refreshing = true;
     auto job = new UnitsFetchJob(m_managerIface);
     connect(job, &UnitsFetchJob::finished, this, [this, job](KJob *) {
-        const auto units = job->units();
-        setUnits(units);
-        Q_EMIT unitsRefreshed();
         m_refreshing = false;
+        if (job->error()) {
+            Q_EMIT errorOccurred(i18n("Unable to fetch units: %1", job->errorString()));
+            return;
+        }
+        setUnits(job->units());
     });
     job->start();
 }
