@@ -6,28 +6,21 @@
 
 #include "helper.h"
 
-#include <QFile>
+#include <QSaveFile>
 #include <QtDBus>
 
 #include <KAuth/HelperSupport>
 
 ActionReply Helper::saveunitfile(const QVariantMap &args)
 {
-    ActionReply reply;
-
-    QFile file(args[QStringLiteral("file")].toString());
-    if (!file.open(QIODevice::WriteOnly | QIODevice::Text)) {
-        reply = ActionReply::HelperErrorReply();
-        reply.addData(QStringLiteral("errorDescription"), file.errorString());
-        // reply.setErrorCode(file.error());
-        // reply.addData("filename", iter.key());
+    QSaveFile file(args[QStringLiteral("file")].toString());
+    const QByteArray contents = args[QStringLiteral("contents")].toString().toUtf8();
+    if (!file.open(QIODevice::WriteOnly) || file.write(contents) != contents.size() || !file.commit()) {
+        auto reply = ActionReply::HelperErrorReply();
+        reply.setErrorDescription(file.errorString());
         return reply;
     }
-    QTextStream stream(&file);
-    stream << args[QStringLiteral("contents")].toString();
-    file.close();
-
-    return reply;
+    return ActionReply::SuccessReply();
 }
 
 ActionReply Helper::dbusaction(const QVariantMap &args)

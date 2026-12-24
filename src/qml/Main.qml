@@ -38,6 +38,14 @@ Kirigami.ApplicationWindow {
 
     Component.onCompleted: systemUnitsAction.trigger();
 
+    Connections {
+        target: Editor
+
+        function onErrorOccurred(error: string): void {
+            root.showPassiveNotification(error)
+        }
+    }
+
     UnitModel {
         id: systemUnitModel
         type: UnitModel.SystemUnits

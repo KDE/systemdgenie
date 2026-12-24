@@ -89,7 +89,7 @@ void Editor::openEditor(const QString &file, QWindow *parentWindow)
 
         KAuth::ExecuteJob *job = action.execute();
         if (!job->exec()) {
-            Q_EMIT errorOccurred(i18n("Unable to authenticate/execute the action: %1", job->error()));
+            Q_EMIT errorOccurred(i18n("Unable to authenticate/execute the action: %1", job->errorString()));
         }
     });
 
