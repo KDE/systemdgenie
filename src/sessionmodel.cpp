@@ -226,12 +226,11 @@ void SessionModel::slotSessionRemoved(const QString &id, const QDBusObjectPath &
         return session.info.sessionId == id;
     });
 
-    qWarning() << "removed" << id << path << m_sessions.cbegin() - it;
-
     if (it != m_sessions.cend()) {
-        beginRemoveRows({}, m_sessions.cbegin() - it, m_sessions.cbegin() - it);
+        const int row = it - m_sessions.cbegin();
+        beginRemoveRows({}, row, row);
         m_sessions.erase(it);
-        endInsertRows();
+        endRemoveRows();
     }
 }
 
