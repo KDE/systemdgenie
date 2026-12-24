@@ -16,7 +16,7 @@ class Editor : public QObject
 public:
     explicit Editor(QObject *parent = nullptr);
 
-    Q_INVOKABLE void openEditor(const QString &file, QWindow *parentWindow);
+    Q_INVOKABLE void openEditor(const QString &file, QWindow *parentWindow, bool userUnit = false);
 
 Q_SIGNALS:
     void errorOccurred(const QString &error);

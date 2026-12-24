@@ -239,7 +239,7 @@ TablePage {
             icon.name: 'document-edit-symbolic'
             text: i18nc("@action", "Edit Unit File…")
             enabled: unitFile.length > 0
-            onTriggered: Editor.openEditor(unitFile, Controls.ApplicationWindow.window)
+            onTriggered: Editor.openEditor(unitFile, Controls.ApplicationWindow.window, unitModel.type === UnitModel.UserUnits)
         }
     }
 

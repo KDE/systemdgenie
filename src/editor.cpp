@@ -25,7 +25,7 @@ Editor::Editor(QObject *parent)
 {
 }
 
-void Editor::openEditor(const QString &file, QWindow *parentWindow)
+void Editor::openEditor(const QString &file, QWindow *parentWindow, bool userUnit)
 {
     auto editorInstance = KTextEditor::Editor::instance();
     auto document = editorInstance->createDocument(this);
@@ -76,7 +76,14 @@ void Editor::openEditor(const QString &file, QWindow *parentWindow)
         buttonBox->button(QDialogButtonBox::Save)->setEnabled(true);
     });
 
-    connect(dlgEditor.get(), &QDialog::accepted, this, [this, file, document]() {
+    connect(dlgEditor.get(), &QDialog::accepted, this, [this, file, document, userUnit]() {
+        if (userUnit) {
+            if (!document->save()) {
+                Q_EMIT errorOccurred(i18n("Failed to save the unit file: %1", file));
+            }
+            return;
+        }
+
         // Declare a QVariantMap with arguments for the helper.
         QVariantMap helperArgs;
         helperArgs[QStringLiteral("file")] = file;

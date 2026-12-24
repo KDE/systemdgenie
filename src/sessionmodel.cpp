@@ -246,7 +246,7 @@ void SessionModel::executeAction(int row, const QString &method, QWindow *window
     QVariantMap helperArgs;
     helperArgs[QStringLiteral("service")] = m_loginManagerInterface->service();
     helperArgs[QStringLiteral("path")] = session.sessionIface->path();
-    helperArgs[QStringLiteral("interface")] = m_loginManagerInterface->interface();
+    helperArgs[QStringLiteral("interface")] = session.sessionIface->interface();
     helperArgs[QStringLiteral("method")] = method;
     helperArgs[QStringLiteral("argsForCall")] = QVariantList{};
 
