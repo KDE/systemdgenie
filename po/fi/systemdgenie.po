@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-07-02 00:47+0000\n"
+"POT-Creation-Date: 2026-12-25 01:07+0000\n"
 "PO-Revision-Date: 2026-08-30 22:41+0300\n"
 "Last-Translator: Tommi Nieminen <translator@legisign.org>\n"
 "Language-Team: Finnish <kde-i18n-doc@kde.org>\n"
@@ -115,7 +115,7 @@ msgstr ""
 "Ei voitu avata yksikkötiedostoa:\n"
 "%1"
 
-#: src/editor.cpp:92 src/sessionmodel.cpp:265 src/unitmodel.cpp:457
+#: src/editor.cpp:92 src/sessionmodel.cpp:265 src/unitmodel.cpp:465
 #, kde-format
 msgid "Unable to authenticate/execute the action: %1"
 msgstr "Ei voitu todentaa tai suorittaa toimintoa: %1"
@@ -290,67 +290,74 @@ msgctxt "invalid"
 msgid "n/a"
 msgstr "ei käyt."
 
-#: src/unitmodel.cpp:120
+#: src/unitmodel.cpp:121
 #, kde-format
 msgid "Unit"
 msgstr "Yksikkö"
 
-#: src/unitmodel.cpp:122
+#: src/unitmodel.cpp:123
 #, kde-format
 msgid "Load State"
 msgstr "Lataa tila"
 
-#: src/unitmodel.cpp:124
+#: src/unitmodel.cpp:125
 #, kde-format
 msgid "Active State"
 msgstr "Aktiivinen tila"
 
-#: src/unitmodel.cpp:126
+#: src/unitmodel.cpp:127
 #, kde-format
 msgid "Unit State"
 msgstr "Yksikön tila"
 
-#: src/unitmodel.cpp:242
+#: src/unitmodel.cpp:129
+#, fuzzy, kde-format
+#| msgctxt "@title:column"
+#| msgid "Description"
+msgid "Description"
+msgstr "Kuvaus"
+
+#: src/unitmodel.cpp:247
 #, kde-format
 msgid "<b>Description: </b>"
 msgstr "<b>Kuvaus: </b>"
 
-#: src/unitmodel.cpp:247
+#: src/unitmodel.cpp:252
 #, kde-format
 msgid "<br><b>Unit file: </b>%1"
 msgstr "<br><b>Yksikkötiedosto: </b>%1"
 
-#: src/unitmodel.cpp:248 src/unitmodel.cpp:295
+#: src/unitmodel.cpp:253 src/unitmodel.cpp:300
 #, kde-format
 msgid "<br><b>Unit file state: </b>"
 msgstr "<br><b>Yksikkötiedoston tila: </b>"
 
-#: src/unitmodel.cpp:254
+#: src/unitmodel.cpp:259
 #, kde-format
 msgid "<br><b>Source path: </b>%1"
 msgstr "<br><b>Palvelu: </b>%1"
 
-#: src/unitmodel.cpp:258
+#: src/unitmodel.cpp:263
 #, kde-format
 msgid "<br><b>Activated: </b>"
 msgstr "<br><b>Aktivoitu: </b>"
 
-#: src/unitmodel.cpp:268
+#: src/unitmodel.cpp:273
 #, kde-format
 msgid "<br><b>Deactivated: </b>"
 msgstr "<br><b>Passivoitu: </b>"
 
-#: src/unitmodel.cpp:290
+#: src/unitmodel.cpp:295
 #, kde-format
 msgid "<b>Unit file: </b>"
 msgstr "<b>Yksikkötiedosto: </b>"
 
-#: src/unitmodel.cpp:304
+#: src/unitmodel.cpp:309
 #, kde-format
 msgid "<hr><b>Last log entries:</b>"
 msgstr "<hr><b>Viimeisimmät lokimerkinnät:</b>"
 
-#: src/unitmodel.cpp:307
+#: src/unitmodel.cpp:312
 #, kde-format
 msgid "<br><i>No log entries found for this unit.</i>"
 msgstr "<br><i>Tälle yksikölle ei löytynyt lokimerkintöjä.</i>"
