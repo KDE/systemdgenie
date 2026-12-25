@@ -18,6 +18,7 @@ class SortFilterUnitModel : public QSortFilterProxyModel
 public:
     enum FilterType {
         ActiveState,
+        LoadState,
         UnitType,
         UnitName,
         UnitNameOrDescription

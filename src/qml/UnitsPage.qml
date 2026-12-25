@@ -28,15 +28,8 @@ TablePage {
         id: sortFilter
 
         function updateFilter(): void {
-            if (!checkInactiveUnits.checked) {
-                if (!checkUnloadedUnits.checked) {
-                    addFilterRegExp(SortFilterUnitModel.ActiveState, "");
-                } else {
-                    addFilterRegExp(SortFilterUnitModel.ActiveState, "active");
-                }
-            } else {
-                addFilterRegExp(SortFilterUnitModel.ActiveState, "^(active)");
-            }
+            addFilterRegExp(SortFilterUnitModel.ActiveState, checkInactiveUnits.checked ? "^active$" : "");
+            addFilterRegExp(SortFilterUnitModel.LoadState, checkUnloadedUnits.checked ? "^(?!unloaded$)" : "");
             invalidate();
         }
     }

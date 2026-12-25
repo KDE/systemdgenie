@@ -14,7 +14,6 @@
 SortFilterUnitModel::SortFilterUnitModel(QObject *parent)
     : QSortFilterProxyModel(parent)
 {
-    setDynamicSortFilter(false);
 }
 
 void SortFilterUnitModel::addFilterRegExp(FilterType type, const QString &pattern)
@@ -37,6 +36,9 @@ bool SortFilterUnitModel::filterAcceptsRow(int sourceRow, const QModelIndex &sou
 
         if (iter.key() == ActiveState) {
             ret = (indexActiveState.data().toString().contains(QRegularExpression(iter.value())));
+        } else if (iter.key() == LoadState) {
+            const auto indexLoadState = sourceModel()->index(sourceRow, UnitModel::Columns::LoadStateColumn, sourceParent);
+            ret = indexLoadState.data().toString().contains(QRegularExpression(iter.value()));
         } else if (iter.key() == UnitType) {
             ret = (indexUnitName.data().toString().contains(QRegularExpression(iter.value())));
         } else if (iter.key() == UnitName) {
