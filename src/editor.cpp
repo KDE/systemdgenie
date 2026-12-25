@@ -15,7 +15,6 @@
 #include <QDialog>
 #include <QDialogButtonBox>
 #include <QLabel>
-#include <QPointer>
 #include <QPushButton>
 #include <QStyle>
 #include <QVBoxLayout>
@@ -27,12 +26,9 @@ Editor::Editor(QObject *parent)
 
 void Editor::openEditor(const QString &file, QWindow *parentWindow, bool userUnit)
 {
-    auto editorInstance = KTextEditor::Editor::instance();
-    auto document = editorInstance->createDocument(this);
-
-    // Using a QPointer is safer for modal dialogs.
-    // See: https://blogs.kde.org/node/3919
-    QPointer<QDialog> dlgEditor = new QDialog(nullptr);
+    auto dlgEditor = new QDialog;
+    dlgEditor->setAttribute(Qt::WA_DeleteOnClose);
+    auto document = KTextEditor::Editor::instance()->createDocument(dlgEditor);
     dlgEditor->setWindowTitle(i18n("Editing %1", file.section(QLatin1Char('/'), -1)));
     dlgEditor->setMinimumSize(800, 600);
 
@@ -68,15 +64,16 @@ void Editor::openEditor(const QString &file, QWindow *parentWindow, bool userUni
 
     // Read contents of unit file.
     if (!document->openUrl(QUrl::fromLocalFile(file))) {
+        delete dlgEditor;
         Q_EMIT errorOccurred(i18n("Failed to open the unit file:\n%1", file));
         return;
     }
 
-    connect(document, &KTextEditor::Document::textChanged, [=] {
+    connect(document, &KTextEditor::Document::textChanged, buttonBox, [buttonBox] {
         buttonBox->button(QDialogButtonBox::Save)->setEnabled(true);
     });
 
-    connect(dlgEditor.get(), &QDialog::accepted, this, [this, file, document, userUnit]() {
+    connect(dlgEditor, &QDialog::accepted, this, [this, file, document, userUnit]() {
         if (userUnit) {
             if (!document->save()) {
                 Q_EMIT errorOccurred(i18n("Failed to save the unit file: %1", file));
