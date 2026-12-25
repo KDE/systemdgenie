@@ -231,59 +231,25 @@ void TimerModel::slotRefreshTimerList()
 
 void TimerModel::refreshData()
 {
+    if (m_timers.empty()) {
+        return;
+    }
+
     for (auto &timer : m_timers) {
-        {
-            QDateTime time;
-            qlonglong nextElapseMonotonicMsec = timer.interface->nextElapseUSecMonotonic() / 1000;
-            qlonglong nextElapseRealtimeMsec = timer.interface->nextElapseUSecRealtime() / 1000;
-
-            if (nextElapseMonotonicMsec == 0) {
-                // Timer is calendar-based
-                time.setMSecsSinceEpoch(nextElapseRealtimeMsec);
-            } else {
-                // Timer is monotonic
-                time = QDateTime().currentDateTime();
-                time = time.addMSecs(nextElapseMonotonicMsec);
-
-                // Get the monotonic system clock
-                struct timespec ts;
-                if (clock_gettime(CLOCK_MONOTONIC, &ts) != 0)
-                    qDebug() << "Failed to get the monotonic system clock!";
-
-                // Convert the monotonic system clock to microseconds
-                qlonglong now_mono_usec = ts.tv_sec * 1000000 + ts.tv_nsec / 1000;
-
-                // And subtract it.
-                time = time.addMSecs(-now_mono_usec / 1000);
-            }
-            timer.next = time;
+        const qlonglong nextMonotonicMs = timer.interface->nextElapseUSecMonotonic() / 1000;
+        if (nextMonotonicMs == 0) {
+            timer.next.setMSecsSinceEpoch(timer.interface->nextElapseUSecRealtime() / 1000);
+            continue;
         }
-        {
-            QDateTime time;
-            qlonglong nextElapseMonotonicMsec = timer.interface->nextElapseUSecMonotonic() / 1000;
-            qlonglong nextElapseRealtimeMsec = timer.interface->nextElapseUSecRealtime() / 1000;
 
-            if (nextElapseMonotonicMsec == 0) {
-                // Timer is calendar-based
-                time.setMSecsSinceEpoch(nextElapseRealtimeMsec);
-            } else {
-                // Timer is monotonic
-                time = QDateTime().currentDateTime();
-                time = time.addMSecs(nextElapseMonotonicMsec);
-
-                // Get the monotonic system clock
-                struct timespec ts;
-                if (clock_gettime(CLOCK_MONOTONIC, &ts) != 0)
-                    qDebug() << "Failed to get the monotonic system clock!";
-
-                // Convert the monotonic system clock to microseconds
-                qlonglong now_mono_usec = ts.tv_sec * 1000000 + ts.tv_nsec / 1000;
-
-                // And subtract it.
-                time = time.addMSecs(-now_mono_usec / 1000);
-            }
-            timer.next = time;
+        timespec now;
+        if (clock_gettime(CLOCK_MONOTONIC, &now) != 0) {
+            qWarning() << "Failed to get the monotonic system clock";
+            timer.next = {};
+            continue;
         }
+        const qlonglong nowMonotonicMs = now.tv_sec * 1000LL + now.tv_nsec / 1000000;
+        timer.next = QDateTime::currentDateTime().addMSecs(nextMonotonicMs - nowMonotonicMs);
     }
     Q_EMIT dataChanged(index(0, LeftColumn), index(rowCount() - 1, LastColumn), {});
 }
