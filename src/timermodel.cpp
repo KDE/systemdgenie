@@ -13,6 +13,7 @@
 
 #include <algorithm>
 #include <ctime>
+#include <limits>
 #include <memory>
 
 using namespace Qt::StringLiterals;
@@ -75,6 +76,9 @@ QVariant TimerModel::data(const QModelIndex &idx, int role) const
         case TimerColumn:
             return timer.id;
         case NextColumn:
+            if (!timer.next.isValid()) {
+                return i18nc("invalid", "n/a");
+            }
             return QLocale().toString(timer.next, QLocale::ShortFormat);
         case LastColumn:
             if (!timer.last.isValid()) {
@@ -82,6 +86,9 @@ QVariant TimerModel::data(const QModelIndex &idx, int role) const
             }
             return QLocale().toString(timer.last, QLocale::ShortFormat);
         case LeftColumn: {
+            if (!timer.next.isValid()) {
+                return i18nc("invalid", "n/a");
+            }
             const QDateTime current = QDateTime().currentDateTime();
             const qlonglong leftSecs = current.secsTo(timer.next);
 
@@ -185,31 +192,34 @@ void TimerModel::setUserModel(UnitModel *model)
 
 static void readProperties(TimerModel::Timer &timer, const QVariantMap &properties)
 {
-    const auto msecs = [&properties](const QString &name) {
-        return qint64(properties.value(name).toULongLong() / 1000);
+    // systemd uses both 0 and the maximum value for unset times
+    const auto msecs = [&properties](const QString &name) -> qint64 {
+        const qulonglong usecs = properties.value(name).toULongLong();
+        return usecs == std::numeric_limits<qulonglong>::max() ? 0 : usecs / 1000;
     };
 
     timer.unitToActivate = properties.value(u"Unit"_s).toString();
 
-    // LastTrigger is only needed for persistent timers which have not run in this boot
-    qint64 last = msecs(u"InactiveExitTimestamp"_s);
-    if (last == 0) {
-        last = msecs(u"LastTriggerUSec"_s);
-    }
+    const qint64 last = msecs(u"LastTriggerUSec"_s);
     timer.last = last == 0 ? QDateTime() : QDateTime::fromMSecsSinceEpoch(last);
+
+    const qint64 nextRealtime = msecs(u"NextElapseUSecRealtime"_s);
+    timer.next = nextRealtime == 0 ? QDateTime() : QDateTime::fromMSecsSinceEpoch(nextRealtime);
 
     const qint64 nextMonotonic = msecs(u"NextElapseUSecMonotonic"_s);
     if (nextMonotonic == 0) {
-        timer.next = QDateTime::fromMSecsSinceEpoch(msecs(u"NextElapseUSecRealtime"_s));
         return;
     }
     timespec now;
     if (clock_gettime(CLOCK_MONOTONIC, &now) != 0) {
         qWarning() << "Failed to get the monotonic system clock";
-        timer.next = {};
         return;
     }
-    timer.next = QDateTime::currentDateTime().addMSecs(nextMonotonic - (now.tv_sec * 1000LL + now.tv_nsec / 1000000));
+    const auto next = QDateTime::currentDateTime().addMSecs(nextMonotonic - (now.tv_sec * 1000LL + now.tv_nsec / 1000000));
+    // A timer can have both, the earliest one triggers first
+    if (!timer.next.isValid() || next < timer.next) {
+        timer.next = next;
+    }
 }
 
 void TimerModel::refresh()
