@@ -12,6 +12,7 @@ Dependencies:
     'frameworks/kcolorscheme': '@latest-kf6'
     'frameworks/kio': '@latest-kf6'
     'frameworks/syntax-highlighting': '@latest-kf6'
+    'libraries/kirigami-addons': '@latest-kf6'
 
 Options:
  require-passing-tests-on: ['Linux']

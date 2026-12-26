@@ -40,6 +40,8 @@ find_package(KF6 REQUIRED COMPONENTS
     KIO
 )
 
+find_package(KF6KirigamiAddons 1.15.0 REQUIRED)
+
 ecm_find_qmlmodule(org.kde.syntaxhighlighting)
 
 include(ECMSetupVersion)

@@ -87,37 +87,24 @@ FormCard.FormCardPage {
     }
 
     FormCard.FormCard {
+        autoSeparators: true
+
         FormCard.FormTextDelegate {
-            id: descriptionDelegate
             text: i18nc("@label", "Description:")
             description: unitObject?.Description ?? ''
             visible: description.length > 0
         }
 
-        FormCard.FormDelegateSeparator {
-            visible: descriptionDelegate.visible
-        }
-
         FormCard.FormTextDelegate {
-            id: unitFileDelegate
             text: i18nc("@label", "Unit file:")
             description: unitObject?.FragmentPath ?? root.unitFile
             visible: description.length > 0
         }
 
-        FormCard.FormDelegateSeparator {
-            visible: unitFileDelegate.visible
-        }
-
         FormCard.FormTextDelegate {
-            id: sourcePathDelegate
             text: i18nc("@label", "Source path:")
             description: unitObject?.SourcePath ?? ''
             visible: description.length > 0
-        }
-
-        FormCard.FormDelegateSeparator {
-            visible: sourcePathDelegate.visible
         }
 
         FormCard.FormTextDelegate {
@@ -125,8 +112,6 @@ FormCard.FormCardPage {
             text: i18nc("@label", "Activated:")
             description: enterTimestamp === 0 ? i18nc("invalid", "n/a") : new Date(enterTimestamp / 1000).toLocaleString()
         }
-
-        FormCard.FormDelegateSeparator {}
 
         FormCard.FormTextDelegate {
             readonly property double timestamp: unitObject ? unitObject.InactiveEnterTimestamp : 0
@@ -142,6 +127,7 @@ FormCard.FormCardPage {
 
     FormCard.FormCard {
         visible: root.unitId.endsWith(".service")
+        autoSeparators: true
 
         FormCard.FormTextDelegate {
             text: i18nc("@label", "State:")
