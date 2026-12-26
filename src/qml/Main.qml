@@ -4,6 +4,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as Controls
+import org.kde.ki18n
 import org.kde.coreaddons as Core
 import org.kde.kirigami as Kirigami
 import org.kde.kirigamiaddons.delegates as Delegates
@@ -46,16 +47,16 @@ Kirigami.ApplicationWindow {
         })
         if (page && !file.endsWith(".conf")) {
             page.saved.connect(() => root.showPassiveNotification(
-                i18nc("@info", "Unit saved. Reload systemd to apply the new definition. Running services may also need a restart."),
+                KI18n.i18nc("@info", "Unit saved. Reload systemd to apply the new definition. Running services may also need a restart."),
                 "long",
-                i18nc("@action:button", "Reload systemd"),
+                KI18n.i18nc("@action:button", "Reload systemd"),
                 () => userUnit ? Controller.executeUserDaemonAction("Reload") : Controller.executeSystemDaemonAction("Reload")
             ))
         }
     }
 
     function showUnitFailure(unit: string, message: string, userUnit: bool): void {
-        root.showPassiveNotification(message, "long", i18nc("@action:button", "View Logs"), () => {
+        root.showPassiveNotification(message, "long", KI18n.i18nc("@action:button", "View Logs"), () => {
             pageStack.pushDialogLayer(Qt.resolvedUrl("LogPage.qml"), {
                 unit: unit,
                 userUnit: userUnit
@@ -101,7 +102,7 @@ Kirigami.ApplicationWindow {
         id: systemUnitsAction
 
         icon.name: 'emblem-system-symbolic'
-        text: i18nc("@action:button", "System Units")
+        text: KI18n.i18nc("@action:button", "System Units")
         onTriggered: {
             root.pageStack.clear();
             root.pageStack.push(Qt.resolvedUrl('./UnitsPage.qml'), {
@@ -114,7 +115,7 @@ Kirigami.ApplicationWindow {
         id: userUnitsAction
 
         icon.name: 'user-symbolic'
-        text: i18nc("@action:button", "User Units")
+        text: KI18n.i18nc("@action:button", "User Units")
         onTriggered: {
             root.pageStack.clear();
             root.pageStack.push(Qt.resolvedUrl('./UnitsPage.qml'), {
@@ -127,7 +128,7 @@ Kirigami.ApplicationWindow {
         id: configFilesAction
 
         icon.name: 'configure-symbolic'
-        text: i18nc("@action:button", "Config Files")
+        text: KI18n.i18nc("@action:button", "Config Files")
         onTriggered: {
             root.pageStack.clear();
             root.pageStack.push(Qt.resolvedUrl('./ConfigFilesPage.qml'));
@@ -138,7 +139,7 @@ Kirigami.ApplicationWindow {
         id: sessionsAction
 
         icon.name: 'system-users-symbolic'
-        text: i18nc("@action:button", "Sessions")
+        text: KI18n.i18nc("@action:button", "Sessions")
         onTriggered: {
             root.pageStack.clear();
             root.pageStack.push(Qt.resolvedUrl('./SessionsPage.qml'));
@@ -148,7 +149,7 @@ Kirigami.ApplicationWindow {
     Kirigami.Action {
         id: timersAction
 
-        text: i18nc("@action:button", "Timers")
+        text: KI18n.i18nc("@action:button", "Timers")
         icon.name: 'player-time-symbolic'
         onTriggered: {
             root.pageStack.clear();
@@ -211,40 +212,40 @@ Kirigami.ApplicationWindow {
                         onClicked: menu.popup()
                         checkable: true
                         checked: menu.opened
-                        text: i18nc("@action:button", "Open Menu")
+                        text: KI18n.i18nc("@action:button", "Open Menu")
                         display: Controls.ToolButton.IconOnly
 
                         Components.ConvergentContextMenu {
                             id: menu
 
                             Controls.Action {
-                                text: i18nc("@action:inmenu", "Reload systemd")
+                                text: KI18n.i18nc("@action:inmenu", "Reload systemd")
                                 icon.name: 'applications-system-symbolic'
                                 onTriggered: Controller.executeSystemDaemonAction("Reload")
                             }
 
                             Controls.Action {
-                                text: i18nc("@action:inmenu", "Re-execute systemd")
+                                text: KI18n.i18nc("@action:inmenu", "Re-execute systemd")
                                 icon.name: 'applications-system-symbolic'
                                 onTriggered: Controller.executeSystemDaemonAction("Reexecute")
                             }
 
                             Controls.Action {
-                                text: i18nc("@action:inmenu", "Reload user systemd")
+                                text: KI18n.i18nc("@action:inmenu", "Reload user systemd")
                                 icon.name: 'user-identity-symbolic'
                                 enabled: Controller.userDaemonAvailable
                                 onTriggered: Controller.executeUserDaemonAction("Reload")
                             }
 
                             Controls.Action {
-                                text: i18nc("@action:inmenu", "Re-execute user systemd")
+                                text: KI18n.i18nc("@action:inmenu", "Re-execute user systemd")
                                 icon.name: 'user-identity-symbolic'
                                 enabled: Controller.userDaemonAvailable
                                 onTriggered: Controller.executeUserDaemonAction("Reexecute")
                             }
 
                             Controls.Action {
-                                text: i18nc("@action:inmenu", "View Logs")
+                                text: KI18n.i18nc("@action:inmenu", "View Logs")
                                 icon.name: "folder-log-symbolic"
                                 onTriggered: Controller.viewLogs()
                                 enabled: Controller.canViewLogs
@@ -255,13 +256,13 @@ Kirigami.ApplicationWindow {
                             }
 
                             Controls.Action {
-                                text: i18nc("@action:inmenu", "About %1", Core.AboutData.displayName)
+                                text: KI18n.i18nc("@action:inmenu", "About %1", Core.AboutData.displayName)
                                 icon.name: 'preferences-system-services-symbolic'
                                 onTriggered: root.pageStack.pushDialogLayer(Qt.createComponent("org.kde.kirigamiaddons.formcard", "AboutPage"))
                             }
 
                             Controls.Action {
-                                text: i18nc("@action:inmenu", "About KDE")
+                                text: KI18n.i18nc("@action:inmenu", "About KDE")
                                 icon.name: 'kde-symbolic'
                                 onTriggered: root.pageStack.pushDialogLayer(Qt.createComponent("org.kde.kirigamiaddons.formcard", "AboutKDEPage"))
                             }

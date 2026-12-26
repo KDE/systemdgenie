@@ -4,6 +4,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as Controls
+import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 import org.kde.kirigamiaddons.components as Components
 import org.kde.systemdgenie
@@ -32,12 +33,12 @@ TablePage {
         spacing: Kirigami.Units.smallSpacing
 
         Controls.ToolButton {
-            text: i18nc("@action:intoolbar", "Open Configuration")
+            text: KI18n.i18nc("@action:intoolbar", "Open Configuration")
             action: openConf
         }
 
         Controls.ToolButton {
-            text: i18nc("@action:intoolbar", "Open Manual")
+            text: KI18n.i18nc("@action:intoolbar", "Open Manual")
             action: openManual
         }
     }
@@ -48,7 +49,7 @@ TablePage {
         Controls.Action {
             id: openManual
             icon.name: "help-contents-symbolic"
-            text: i18n("Open Man Page")
+            text: KI18n.i18n("Open Man Page")
             onTriggered: configFileModel.openManPage(root.tableView.currentRow)
             enabled: root.tableView.currentRow !== -1
         }
@@ -57,7 +58,7 @@ TablePage {
             id: openConf
             readonly property string confFile: root.tableView.currentRow === -1 ? '' : configFileModel.index(root.tableView.currentRow, ConfigFileModel.FileColumn).data()
             icon.name: 'document-edit-symbolic'
-            text: i18nc("@action", "Open Configuration")
+            text: KI18n.i18nc("@action", "Open Configuration")
             enabled: confFile.length > 0
             onTriggered: root.Controls.ApplicationWindow.window.openEditor(confFile, false, "")
         }

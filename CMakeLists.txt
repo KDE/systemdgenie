@@ -30,7 +30,7 @@ find_package(Qt6 ${QT_MIN_VERSION} CONFIG REQUIRED COMPONENTS
     Quick
 )
 
-find_package(KF6 6.15.0 REQUIRED COMPONENTS
+find_package(KF6 6.21.0 REQUIRED COMPONENTS
     Auth
     CoreAddons
     Crash

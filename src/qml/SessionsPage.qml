@@ -4,6 +4,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as Controls
+import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 import org.kde.kirigamiaddons.components as Components
 import org.kde.systemdgenie
@@ -35,7 +36,7 @@ TablePage {
         Controls.Action {
             id: sessionStart
             icon.name: 'media-playback-start-symbolic'
-            text: i18nc("@action", "Activate Session")
+            text: KI18n.i18nc("@action", "Activate Session")
             onTriggered: sessionModel.executeAction(root.currentRow, "Activate", root.Controls.ApplicationWindow.window);
             enabled: root.currentRow !== -1
         }
@@ -43,7 +44,7 @@ TablePage {
         Controls.Action {
             id: sessionStop
             icon.name: 'media-playback-stop-symbolic'
-            text: i18nc("@action", "Terminate Session")
+            text: KI18n.i18nc("@action", "Terminate Session")
             onTriggered: {
                 terminateDialog.row = root.currentRow;
                 terminateDialog.sessionId = terminateDialog.value(SessionModel.SessionIdColumn);
@@ -56,7 +57,7 @@ TablePage {
         Controls.Action {
             id: sessionLock
             icon.name: 'lock-symbolic'
-            text: i18nc("@action", "Lock Session")
+            text: KI18n.i18nc("@action", "Lock Session")
             onTriggered: sessionModel.executeAction(root.currentRow, "Lock", root.Controls.ApplicationWindow.window);
             enabled: root.currentRow !== -1 && sessionModel.canLock(root.currentRow);
         }
@@ -74,14 +75,14 @@ TablePage {
         }
 
         dialogType: Components.MessageDialog.Warning
-        title: i18nc("@title:window", "Terminate Session")
+        title: KI18n.i18nc("@title:window", "Terminate Session")
         subtitle: sessionModel.isCurrentSession(sessionId)
-            ? i18nc("@info", "This is your current session. You will be logged out, all your programs will be closed and unsaved work will be lost.")
-            : i18nc("@info %1 is a session id, %2 a user name", "All programs in session %1 of %2 will be closed and unsaved work will be lost.", sessionId, userName)
+            ? KI18n.i18nc("@info", "This is your current session. You will be logged out, all your programs will be closed and unsaved work will be lost.")
+            : KI18n.i18nc("@info %1 is a session id, %2 a user name", "All programs in session %1 of %2 will be closed and unsaved work will be lost.", sessionId, userName)
         standardButtons: Controls.Dialog.Ok | Controls.Dialog.Cancel
         onAboutToShow: {
             const button = standardButton(Controls.Dialog.Ok);
-            button.text = i18nc("@action:button", "Terminate");
+            button.text = KI18n.i18nc("@action:button", "Terminate");
             button.icon.name = "media-playback-stop-symbolic";
         }
         onAccepted: {

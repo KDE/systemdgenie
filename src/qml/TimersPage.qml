@@ -4,6 +4,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as Controls
+import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 import org.kde.systemdgenie
 
@@ -29,7 +30,7 @@ TablePage {
         parent: root.tableView
         anchors.centerIn: parent
         width: parent.width - Kirigami.Units.gridUnit * 4
-        text: i18nc("@info:placeholder", "Loading")
+        text: KI18n.i18nc("@info:placeholder", "Loading")
         visible: root.tableView.rows === 0
     }
 }

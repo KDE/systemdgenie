@@ -4,6 +4,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as Controls
+import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 import org.kde.kirigamiaddons.components as Components
 import org.kde.kirigamiaddons.delegates as Delegates
@@ -50,19 +51,19 @@ FormCard.FormCardPage {
 
     actions: [
         Kirigami.Action {
-            text: i18nc("@action:intoolbar", "Restart")
+            text: KI18n.i18nc("@action:intoolbar", "Restart")
             icon.name: "view-refresh"
             visible: root.unitId.endsWith(".service")
             enabled: root.unitObject?.CanRestart ?? false
             onTriggered: root.model.restartService(root.unitId)
         },
         Kirigami.Action {
-            text: i18nc("@action:intoolbar", "Refresh")
+            text: KI18n.i18nc("@action:intoolbar", "Refresh")
             icon.name: "view-refresh"
             onTriggered: root.refresh()
         },
         Kirigami.Action {
-            text: i18nc("@action:intoolbar", "Close")
+            text: KI18n.i18nc("@action:intoolbar", "Close")
             icon.name: 'dialog-close-symbolic'
             displayHint: Kirigami.DisplayHint.IconOnly
 
@@ -71,45 +72,45 @@ FormCard.FormCardPage {
     ]
 
     FormCard.FormHeader {
-        title: i18nc("@title:group", "Information")
+        title: KI18n.i18nc("@title:group", "Information")
     }
 
     FormCard.FormCard {
         autoSeparators: true
 
         FormCard.FormTextDelegate {
-            text: i18nc("@label", "Description:")
+            text: KI18n.i18nc("@label", "Description:")
             description: unitObject?.Description ?? ''
             visible: description.length > 0
         }
 
         FormCard.FormTextDelegate {
-            text: i18nc("@label", "Unit file:")
+            text: KI18n.i18nc("@label", "Unit file:")
             description: unitObject?.FragmentPath ?? root.unitFile
             visible: description.length > 0
         }
 
         FormCard.FormTextDelegate {
-            text: i18nc("@label", "Source path:")
+            text: KI18n.i18nc("@label", "Source path:")
             description: unitObject?.SourcePath ?? ''
             visible: description.length > 0
         }
 
         FormCard.FormTextDelegate {
             readonly property double enterTimestamp: unitObject ? unitObject.ActiveEnterTimestamp : 0
-            text: i18nc("@label", "Activated:")
-            description: enterTimestamp === 0 ? i18nc("invalid", "n/a") : new Date(enterTimestamp / 1000).toLocaleString()
+            text: KI18n.i18nc("@label", "Activated:")
+            description: enterTimestamp === 0 ? KI18n.i18nc("invalid", "n/a") : new Date(enterTimestamp / 1000).toLocaleString()
         }
 
         FormCard.FormTextDelegate {
             readonly property double timestamp: unitObject ? unitObject.InactiveEnterTimestamp : 0
-            text: i18nc("@label", "Deactivated:")
-            description: timestamp === 0 ? i18nc("invalid", "n/a") : new Date(timestamp / 1000).toLocaleString()
+            text: KI18n.i18nc("@label", "Deactivated:")
+            description: timestamp === 0 ? KI18n.i18nc("invalid", "n/a") : new Date(timestamp / 1000).toLocaleString()
         }
     }
 
     FormCard.FormHeader {
-        title: i18nc("@title:group", "Service status")
+        title: KI18n.i18nc("@title:group", "Service status")
         visible: root.unitId.endsWith(".service")
     }
 
@@ -118,25 +119,25 @@ FormCard.FormCardPage {
         autoSeparators: true
 
         FormCard.FormTextDelegate {
-            text: i18nc("@label", "State:")
+            text: KI18n.i18nc("@label", "State:")
             description: root.unitObject?.ActiveState ?? ""
         }
 
         FormCard.FormTextDelegate {
-            text: i18nc("@label", "Result:")
+            text: KI18n.i18nc("@label", "Result:")
             description: root.serviceStatus.Result ?? ""
             visible: description.length > 0
         }
 
         FormCard.FormTextDelegate {
-            text: i18nc("@label", "Main process exit status:")
+            text: KI18n.i18nc("@label", "Main process exit status:")
             visible: root.serviceStatus.ExecMainCode > 0
             description: String(root.serviceStatus.ExecMainStatus ?? "")
         }
     }
 
     FormCard.FormHeader {
-        title: i18nc("@title:group", "Last log entries")
+        title: KI18n.i18nc("@title:group", "Last log entries")
     }
 
     FormCard.FormCard {
@@ -162,14 +163,14 @@ FormCard.FormCardPage {
             visible: logModel.count === 0
             padding: Kirigami.Units.largeSpacing
             wrapMode: Text.Wrap
-            text: logModel.loading ? i18nc("@info:placeholder", "Loading…")
-                                   : logModel.errorMessage || i18nc("@info:placeholder", "No log entries found")
+            text: logModel.loading ? KI18n.i18nc("@info:placeholder", "Loading…")
+                                   : logModel.errorMessage || KI18n.i18nc("@info:placeholder", "No log entries found")
         }
 
         FormCard.FormDelegateSeparator {}
 
         FormCard.FormButtonDelegate {
-            text: i18nc("@action:button", "View Logs")
+            text: KI18n.i18nc("@action:button", "View Logs")
             icon.name: "view-list-text-symbolic"
             onClicked: root.Controls.ApplicationWindow.window.pageStack.pushDialogLayer(Qt.resolvedUrl("LogPage.qml"), {
                 unit: root.unitId,

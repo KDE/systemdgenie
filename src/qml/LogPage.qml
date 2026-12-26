@@ -3,6 +3,7 @@
 
 import QtQuick
 import QtQuick.Controls as Controls
+import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 import org.kde.systemdgenie
 
@@ -12,13 +13,13 @@ Kirigami.ScrollablePage {
     required property string unit
     required property bool userUnit
 
-    title: i18nc("@title:window", "Logs of %1", unit)
+    title: KI18n.i18nc("@title:window", "Logs of %1", unit)
 
     Kirigami.Theme.colorSet: Kirigami.Theme.View
     Kirigami.Theme.inherit: false
 
     actions: Kirigami.Action {
-        text: i18nc("@action:intoolbar", "Copy Logs")
+        text: KI18n.i18nc("@action:intoolbar", "Copy Logs")
         icon.name: "edit-copy-symbolic"
         enabled: logModel.count > 0
         onTriggered: logModel.copy()
@@ -65,7 +66,7 @@ Kirigami.ScrollablePage {
             anchors.centerIn: parent
             width: parent.width - Kirigami.Units.gridUnit * 4
             visible: view.count === 0
-            text: logModel.loading ? i18nc("@info:placeholder", "Loading…") : i18nc("@info:placeholder", "No log entries found")
+            text: logModel.loading ? KI18n.i18nc("@info:placeholder", "Loading…") : KI18n.i18nc("@info:placeholder", "No log entries found")
             explanation: logModel.errorMessage
         }
     }

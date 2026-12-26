@@ -4,6 +4,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as Controls
+import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 import org.kde.kirigamiaddons.components as Components
 import org.kde.kirigamiaddons.delegates as Delegates
@@ -39,21 +40,21 @@ TablePage {
             id: failedUnits
             checkable: true
             icon.name: "emblem-error"
-            text: i18nc("@action:button", "Failed (%1)", root.unitModel.failedUnitsCount)
+            text: KI18n.i18nc("@action:button", "Failed (%1)", root.unitModel.failedUnitsCount)
             onCheckedChanged: sortFilter.updateFilter()
         },
         Kirigami.Action {
             id: checkInactiveUnits
             enabled: !failedUnits.checked
             checkable: true
-            text: i18nc("@option:check", "Hide inactive")
+            text: KI18n.i18nc("@option:check", "Hide inactive")
             displayHint: Kirigami.DisplayHint.AlwaysHide
             onCheckedChanged: sortFilter.updateFilter();
         },
         Kirigami.Action {
             id: checkUnloadedUnits
             checkable: true
-            text: i18nc("@option:check", "Hide unloaded")
+            text: KI18n.i18nc("@option:check", "Hide unloaded")
             enabled: !failedUnits.checked && !checkInactiveUnits.checked
             onCheckedChanged: sortFilter.updateFilter();
             displayHint: Kirigami.DisplayHint.AlwaysHide
@@ -61,18 +62,18 @@ TablePage {
         Kirigami.Action {
             displayComponent: Controls.ComboBox {
                 model: [
-                    i18nc("@item:inlistbox", "All"),
-                    i18nc("@item:inlistbox", "Services"),
-                    i18nc("@item:inlistbox", "Automounts"),
-                    i18nc("@item:inlistbox", "Devices"),
-                    i18nc("@item:inlistbox", "Mounts"),
-                    i18nc("@item:inlistbox", "Paths"),
-                    i18nc("@item:inlistbox", "Scopes"),
-                    i18nc("@item:inlistbox", "Slices"),
-                    i18nc("@item:inlistbox", "Sockets"),
-                    i18nc("@item:inlistbox", "Swaps"),
-                    i18nc("@item:inlistbox", "Targets"),
-                    i18nc("@item:inlistbox", "Timers")
+                    KI18n.i18nc("@item:inlistbox", "All"),
+                    KI18n.i18nc("@item:inlistbox", "Services"),
+                    KI18n.i18nc("@item:inlistbox", "Automounts"),
+                    KI18n.i18nc("@item:inlistbox", "Devices"),
+                    KI18n.i18nc("@item:inlistbox", "Mounts"),
+                    KI18n.i18nc("@item:inlistbox", "Paths"),
+                    KI18n.i18nc("@item:inlistbox", "Scopes"),
+                    KI18n.i18nc("@item:inlistbox", "Slices"),
+                    KI18n.i18nc("@item:inlistbox", "Sockets"),
+                    KI18n.i18nc("@item:inlistbox", "Swaps"),
+                    KI18n.i18nc("@item:inlistbox", "Targets"),
+                    KI18n.i18nc("@item:inlistbox", "Timers")
                 ]
 
                 onActivated: (index) => {
@@ -96,17 +97,17 @@ TablePage {
         spacing: Kirigami.Units.smallSpacing
 
         Controls.ToolButton {
-            text: i18nc("@action:intoolbar", "Start")
+            text: KI18n.i18nc("@action:intoolbar", "Start")
             action: unitStart
         }
 
         Controls.ToolButton {
-            text: i18nc("@action:intoolbar", "Stop")
+            text: KI18n.i18nc("@action:intoolbar", "Stop")
             action: unitStop
         }
 
         Controls.ToolButton {
-            text: i18nc("@action:intoolbar", "Reload")
+            text: KI18n.i18nc("@action:intoolbar", "Reload")
             action: unitReload
         }
     }
@@ -119,10 +120,10 @@ TablePage {
         background.implicitHeight: 0
         contentItem: Controls.Label {
             text: {
-                const units = i18ncp("First part of 'Total: %1, %2, %3'", "1 unit", "%1 units", unitModel.count);
-                const active = i18ncp("Second part of 'Total: %1, %2, %3'", "1 active", "%1 active", unitModel.activeUnitsCount);
-                const displayed = i18ncp("Third part of 'Total: %1, %2, %3'", "1 displayed", "%1 displayed", root.tableView.count);
-                return i18nc("%1 is '%1 units' and %2 is '%2 active' and %3 is '%3 displayed'", "Total: %1, %2, %3", units, active, displayed);
+                const units = KI18n.i18ncp("First part of 'Total: %1, %2, %3'", "1 unit", "%1 units", unitModel.count);
+                const active = KI18n.i18ncp("Second part of 'Total: %1, %2, %3'", "1 active", "%1 active", unitModel.activeUnitsCount);
+                const displayed = KI18n.i18ncp("Third part of 'Total: %1, %2, %3'", "1 displayed", "%1 displayed", root.tableView.count);
+                return KI18n.i18nc("%1 is '%1 units' and %2 is '%2 active' and %3 is '%3 displayed'", "Total: %1, %2, %3", units, active, displayed);
             }
         }
     }
@@ -160,7 +161,7 @@ TablePage {
         Controls.Action {
             id: unitStart
             icon.name: 'media-playback-start-symbolic'
-            text: i18nc("@action", "Start Unit")
+            text: KI18n.i18nc("@action", "Start Unit")
             onTriggered: unitModel.executeUnitAction(root.currentRow, 'StartUnit')
             enabled: root.unitObject?.CanStart ?? root.currentRow >= 0
         }
@@ -168,7 +169,7 @@ TablePage {
         Controls.Action {
             id: unitStop
             icon.name: 'media-playback-stop-symbolic'
-            text: i18nc("@action", "Stop Unit")
+            text: KI18n.i18nc("@action", "Stop Unit")
             onTriggered: unitModel.executeUnitAction(root.currentRow, 'StopUnit')
             enabled: (root.unitObject?.CanStop && root.unitObject.ActiveState !== 'inactive' && root.unitObject.ActiveState !== 'failed') ?? false
         }
@@ -176,7 +177,7 @@ TablePage {
         Controls.Action {
             id: unitRestart
             icon.name: 'start-over-symbolic'
-            text: i18nc("@action", "Restart Unit")
+            text: KI18n.i18nc("@action", "Restart Unit")
             onTriggered: unitModel.executeUnitAction(root.currentRow, 'RestartUnit')
             enabled: (root.unitObject?.CanRestart && root.unitObject.ActiveState !== 'inactive' && root.unitObject.ActiveState !== 'failed') ?? false
         }
@@ -184,7 +185,7 @@ TablePage {
         Controls.Action {
             id: unitReload
             icon.name: 'view-refresh-symbolic'
-            text: i18nc("@action", "Reload Unit")
+            text: KI18n.i18nc("@action", "Reload Unit")
             onTriggered: unitModel.executeUnitAction(root.currentRow, 'ReloadUnit')
             enabled: (root.unitObject?.CanReload && root.unitObject.ActiveState !== 'inactive' && root.unitObject.ActiveState !== 'failed') ?? false
         }
@@ -196,7 +197,7 @@ TablePage {
         Kirigami.Action {
             id: unitEnable
             icon.name: 'archive-insert-symbolic'
-            text: i18nc("@action", "Enable Unit")
+            text: KI18n.i18nc("@action", "Enable Unit")
             onTriggered: unitModel.executeUnitAction(root.currentRow, 'EnableUnitFiles')
             enabled: root.unitObject?.UnitFileState === 'disabled' ?? false
             visible: root.unitObject?.UnitFileState.length > 0 ?? false
@@ -205,7 +206,7 @@ TablePage {
         Kirigami.Action {
             id: unitDisable
             icon.name: 'document-close-symbolic'
-            text: i18nc("@action", "Disable Unit")
+            text: KI18n.i18nc("@action", "Disable Unit")
             onTriggered: unitModel.executeUnitAction(root.currentRow, 'DisableUnitFiles')
             enabled: root.unitObject?.UnitFileState === 'enabled' ?? false
             visible: root.unitObject?.UnitFileState.length > 0 ?? 0
@@ -219,14 +220,14 @@ TablePage {
         Controls.Action {
             id: unitUnmask
             icon.name: 'password-show-off-symbolic'
-            text: i18nc("@action", "Mask Unit")
+            text: KI18n.i18nc("@action", "Mask Unit")
             onTriggered: unitModel.executeUnitAction(root.currentRow, 'MaskUnitFiles')
         }
 
         Controls.Action {
             id: unitMask
             icon.name: 'password-show-on-symbolic'
-            text: i18nc("@action", "Unmask Unit")
+            text: KI18n.i18nc("@action", "Unmask Unit")
             onTriggered: unitModel.executeUnitAction(root.currentRow, 'UnmaskUnitFiles')
         }
 
@@ -238,7 +239,7 @@ TablePage {
             id: editUnit
             readonly property string unitFile: root.currentRow === -1 ? '' : unitModel.data(unitModel.index(root.currentRow, 0), UnitModel.UnitPathRole)
             icon.name: 'document-edit-symbolic'
-            text: i18nc("@action", "Edit Unit…")
+            text: KI18n.i18nc("@action", "Edit Unit…")
             enabled: unitFile.length > 0
             onTriggered: root.Controls.ApplicationWindow.window.openEditor(unitFile, unitModel.type === UnitModel.UserUnits, unitModel.overrideFile(root.currentRow))
         }
@@ -248,8 +249,8 @@ TablePage {
         parent: root.tableView
         anchors.centerIn: parent
         width: parent.width - Kirigami.Units.gridUnit * 4
-        text: root.unitModel.loading ? i18nc("@info:placeholder", "Loading…")
-                                    : i18nc("@info:placeholder", "No matching units")
+        text: root.unitModel.loading ? KI18n.i18nc("@info:placeholder", "Loading…")
+                                    : KI18n.i18nc("@info:placeholder", "No matching units")
         visible: root.tableView.rows === 0
     }
 }

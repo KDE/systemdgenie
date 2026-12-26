@@ -4,6 +4,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as Controls
+import org.kde.ki18n
 import org.kde.kirigami as Kirigami
 import org.kde.kirigamiaddons.components as Components
 import org.kde.syntaxhighlighting as SyntaxHighlighting
@@ -34,7 +35,7 @@ Kirigami.Page {
         }
     }
 
-    title: i18nc("@title:window", "Editing %1", file.split("/").pop())
+    title: KI18n.i18nc("@title:window", "Editing %1", file.split("/").pop())
     padding: 0
 
     Kirigami.Theme.colorSet: Kirigami.Theme.View
@@ -119,7 +120,7 @@ Kirigami.Page {
             Kirigami.ListSectionHeader {
                 Layout.fillWidth: true
                 visible: root.isOverride
-                text: i18nc("@title:group", "Your changes: %1", root.overrideFile)
+                text: KI18n.i18nc("@title:group", "Your changes: %1", root.overrideFile)
             }
 
             Controls.ScrollView {
@@ -131,7 +132,7 @@ Kirigami.Page {
                     id: textArea
 
                     text: editor.contents
-                    placeholderText: root.isOverride ? i18nc("@info:placeholder", "Only add the settings you want to change, below their section name, for example [Service].") : ""
+                    placeholderText: root.isOverride ? KI18n.i18nc("@info:placeholder", "Only add the settings you want to change, below their section name, for example [Service].") : ""
                     textFormat: TextEdit.PlainText
                     wrapMode: TextEdit.Wrap
                     font: Kirigami.Theme.fixedWidthFont
@@ -153,7 +154,7 @@ Kirigami.Page {
             Kirigami.ListSectionHeader {
                 id: originalHeader
                 Layout.fillWidth: true
-                text: i18nc("@title:group", "Original (read-only): %1", root.file)
+                text: KI18n.i18nc("@title:group", "Original (read-only): %1", root.file)
             }
 
             Controls.ScrollView {
@@ -180,8 +181,8 @@ Kirigami.Page {
     Components.MessageDialog {
         id: unsavedDialog
         dialogType: Components.MessageDialog.Warning
-        title: i18nc("@title:window", "Unsaved Changes")
-        subtitle: i18nc("@info", "Do you want to save your changes to %1?", root.editedFile)
+        title: KI18n.i18nc("@title:window", "Unsaved Changes")
+        subtitle: KI18n.i18nc("@info", "Do you want to save your changes to %1?", root.editedFile)
         standardButtons: Controls.Dialog.Save | Controls.Dialog.Discard | Controls.Dialog.Cancel
         onAccepted: editor.save(textArea.text, root.Window.window)
         onDiscarded: {
@@ -194,12 +195,12 @@ Kirigami.Page {
     Components.MessageDialog {
         id: revertDialog
         dialogType: Components.MessageDialog.Warning
-        title: i18nc("@title:window", "Revert to Original")
-        subtitle: i18nc("@info", "This deletes your changes in %1.", root.overrideFile)
+        title: KI18n.i18nc("@title:window", "Revert to Original")
+        subtitle: KI18n.i18nc("@info", "This deletes your changes in %1.", root.overrideFile)
         standardButtons: Controls.Dialog.Ok | Controls.Dialog.Cancel
         onAboutToShow: {
             const button = standardButton(Controls.Dialog.Ok);
-            button.text = i18nc("@action:button", "Revert");
+            button.text = KI18n.i18nc("@action:button", "Revert");
             button.icon.name = "edit-undo-symbolic";
         }
         onAccepted: editor.save("", root.Window.window)
@@ -213,7 +214,7 @@ Kirigami.Page {
             background: null
 
             Controls.Button {
-                text: i18nc("@action:button", "Revert to Original…")
+                text: KI18n.i18nc("@action:button", "Revert to Original…")
                 icon.name: "edit-undo-symbolic"
                 visible: root.isOverride && editor.contents.length > 0
                 enabled: !editor.saving
@@ -223,7 +224,7 @@ Kirigami.Page {
 
             Controls.Button {
                 id: saveButton
-                text: i18nc("@action:button", "Save")
+                text: KI18n.i18nc("@action:button", "Save")
                 icon.name: "document-save-symbolic"
                 enabled: root.modified && !editor.saving
                 onClicked: editor.save(textArea.text, root.Window.window)
@@ -231,7 +232,7 @@ Kirigami.Page {
             }
 
             Controls.Button {
-                text: i18nc("@action:button", "Cancel")
+                text: KI18n.i18nc("@action:button", "Cancel")
                 icon.name: "dialog-cancel-symbolic"
                 enabled: !editor.saving
                 onClicked: root.close()
