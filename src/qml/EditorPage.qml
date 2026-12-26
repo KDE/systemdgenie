@@ -17,10 +17,21 @@ Kirigami.Page {
     property string overrideFile: ""
 
     readonly property bool isOverride: overrideFile.length > 0
+    readonly property string editedFile: isOverride ? overrideFile : file
 
     readonly property bool modified: editor.loaded && textArea.text !== editor.contents
 
+    property bool closeConfirmed: false
+
     signal saved()
+
+    function close(): void {
+        if (modified && !closeConfirmed) {
+            unsavedDialog.open();
+        } else {
+            Kirigami.PageStack.closeDialog();
+        }
+    }
 
     title: i18nc("@title:window", "Editing %1", file.split("/").pop())
     padding: 0
@@ -40,13 +51,26 @@ Kirigami.Page {
     Editor {
         id: editor
 
-        file: root.isOverride ? root.overrideFile : root.file
+        file: root.editedFile
         userUnit: root.userUnit
         isOverride: root.isOverride
 
         onSaved: {
             root.saved();
-            root.Kirigami.PageStack.closeDialog();
+            root.closeConfirmed = true;
+            root.close();
+        }
+    }
+
+    // Also covers Escape and the close button of the window
+    Connections {
+        target: root.Window.window
+
+        function onClosing(event: var): void {
+            if (root.modified && !root.closeConfirmed) {
+                event.accepted = false;
+                unsavedDialog.open();
+            }
         }
     }
 
@@ -153,6 +177,18 @@ Kirigami.Page {
     }
 
     Kirigami.PromptDialog {
+        id: unsavedDialog
+        title: i18nc("@title:window", "Unsaved Changes")
+        subtitle: i18nc("@info", "Do you want to save your changes to %1?", root.editedFile)
+        standardButtons: Kirigami.Dialog.Save | Kirigami.Dialog.Discard | Kirigami.Dialog.Cancel
+        onAccepted: editor.save(textArea.text, root.Window.window)
+        onDiscarded: {
+            root.closeConfirmed = true;
+            root.close();
+        }
+    }
+
+    Kirigami.PromptDialog {
         id: revertDialog
         title: i18nc("@title:window", "Revert to Original")
         subtitle: i18nc("@info", "This deletes your changes in %1.", root.overrideFile)
@@ -196,7 +232,7 @@ Kirigami.Page {
                 text: i18nc("@action:button", "Cancel")
                 icon.name: "dialog-cancel-symbolic"
                 enabled: !editor.saving
-                onClicked: root.Kirigami.PageStack.closeDialog()
+                onClicked: root.close()
                 Controls.DialogButtonBox.buttonRole: Controls.DialogButtonBox.RejectRole
             }
         }

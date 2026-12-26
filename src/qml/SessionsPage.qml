@@ -44,7 +44,12 @@ TablePage {
             id: sessionStop
             icon.name: 'media-playback-stop-symbolic'
             text: i18nc("@action", "Terminate Session")
-            onTriggered: sessionModel.executeAction(root.currentRow, "Terminate", root.Controls.ApplicationWindow.window);
+            onTriggered: {
+                terminateDialog.row = root.currentRow;
+                terminateDialog.sessionId = terminateDialog.value(SessionModel.SessionIdColumn);
+                terminateDialog.userName = terminateDialog.value(SessionModel.UserNameColumn);
+                terminateDialog.open();
+            }
             enabled: root.currentRow !== -1
         }
 
@@ -54,6 +59,35 @@ TablePage {
             text: i18nc("@action", "Lock Session")
             onTriggered: sessionModel.executeAction(root.currentRow, "Lock", root.Controls.ApplicationWindow.window);
             enabled: root.currentRow !== -1 && sessionModel.canLock(root.currentRow);
+        }
+    }
+
+    Kirigami.PromptDialog {
+        id: terminateDialog
+
+        property int row: -1
+        property string sessionId: ""
+        property string userName: ""
+
+        function value(column: int): string {
+            return sessionModel.data(sessionModel.index(row, column), Qt.DisplayRole) ?? "";
+        }
+
+        title: i18nc("@title:window", "Terminate Session")
+        subtitle: sessionModel.isCurrentSession(sessionId)
+            ? i18nc("@info", "This is your current session. You will be logged out, all your programs will be closed and unsaved work will be lost.")
+            : i18nc("@info %1 is a session id, %2 a user name", "All programs in session %1 of %2 will be closed and unsaved work will be lost.", sessionId, userName)
+        standardButtons: Kirigami.Dialog.Cancel
+        customFooterActions: Kirigami.Action {
+            text: i18nc("@action:button", "Terminate")
+            icon.name: "media-playback-stop-symbolic"
+            onTriggered: {
+                // The rows change when another session ends in the meantime
+                if (terminateDialog.row < sessionModel.rowCount() && terminateDialog.value(SessionModel.SessionIdColumn) === terminateDialog.sessionId) {
+                    sessionModel.executeAction(terminateDialog.row, "Terminate", root.Controls.ApplicationWindow.window);
+                }
+                terminateDialog.close();
+            }
         }
     }
 }

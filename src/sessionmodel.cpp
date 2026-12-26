@@ -269,6 +269,11 @@ void SessionModel::executeAction(int row, const QString &method, QWindow *window
     job->start();
 }
 
+bool SessionModel::isCurrentSession(const QString &sessionId) const
+{
+    return !sessionId.isEmpty() && sessionId == qEnvironmentVariable("XDG_SESSION_ID");
+}
+
 bool SessionModel::canLock(int row)
 {
     if (row == -1 || row >= (int)m_sessions.size()) {

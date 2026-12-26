@@ -43,6 +43,7 @@ public:
         SeatIdColumn,
         ColumnCount,
     };
+    Q_ENUM(Columns)
 
     explicit SessionModel(QObject *parent = nullptr);
     ~SessionModel() override;
@@ -55,6 +56,7 @@ public:
 
     Q_INVOKABLE void executeAction(int row, const QString &method, QWindow *window);
     Q_INVOKABLE bool canLock(int row);
+    Q_INVOKABLE bool isCurrentSession(const QString &sessionId) const;
 
 public Q_SLOTS:
     void slotRefreshSessionList();
