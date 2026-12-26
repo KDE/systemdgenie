@@ -4,9 +4,9 @@
 #pragma once
 
 #include <QAbstractTableModel>
+#include <QDateTime>
 #include <qqmlregistration.h>
 
-#include "systemd_timer_interface.h"
 #include "unitmodel.h"
 
 class TimerModel : public QAbstractTableModel
@@ -50,39 +50,11 @@ public:
 
     struct Timer {
         QString id;
+        QString path;
         QString unitToActivate;
-        std::unique_ptr<OrgFreedesktopSystemd1TimerInterface> interface;
-        bool system;
+        bool system = false;
         QDateTime last;
         QDateTime next;
-
-        Timer() noexcept
-            : interface(nullptr)
-        {
-        }
-
-        Timer(Timer &&other) noexcept
-            : id(std::move(other.id))
-            , unitToActivate(std::move(other.unitToActivate))
-            , interface(std::move(other.interface))
-            , system(other.system)
-            , last(std::move(other.last))
-            , next(std::move(other.next))
-        {
-        }
-
-        Timer &operator=(Timer &&other) noexcept
-        {
-            if (this != &other) {
-                id = std::move(other.id);
-                unitToActivate = std::move(other.unitToActivate);
-                interface = std::move(other.interface);
-                system = other.system;
-                last = std::move(other.last);
-                next = std::move(other.next);
-            }
-            return *this;
-        }
     };
 
 Q_SIGNALS:
@@ -90,10 +62,12 @@ Q_SIGNALS:
     void userModelChanged();
 
 private:
-    void slotRefreshTimerList();
-    void refreshData();
+    void refresh();
+    void setTimers(const QList<Timer> &timers);
 
     UnitModel *m_systemModel = nullptr;
     UnitModel *m_userModel = nullptr;
-    std::vector<Timer> m_timers;
+    QList<Timer> m_timers;
+    /// Identifies the latest refresh, so that older replies are ignored
+    int m_refreshId = 0;
 };

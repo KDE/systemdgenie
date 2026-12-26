@@ -13,7 +13,9 @@
 #include <QGuiApplication>
 #include <QIcon>
 #include <QScopeGuard>
+#include <QSet>
 #include <QStandardPaths>
+#include <QtConcurrentRun>
 
 #include <systemd/sd-journal.h>
 #include <unistd.h>
@@ -23,6 +25,80 @@
 
 using namespace Qt::StringLiterals;
 using namespace std::chrono_literals;
+
+static QStringList lastJrnlEntries(const QString &unit, bool userUnit)
+{
+    QString match1, match2;
+    int r, jflags;
+    QStringList reply;
+    const void *data;
+    size_t length;
+    uint64_t time;
+    sd_journal *journal = nullptr;
+
+    if (userUnit) {
+        match1 = QStringLiteral("USER_UNIT=%1").arg(unit);
+        jflags = (SD_JOURNAL_LOCAL_ONLY | SD_JOURNAL_CURRENT_USER);
+    } else {
+        match1 = QStringLiteral("_SYSTEMD_UNIT=%1").arg(unit);
+        match2 = QStringLiteral("UNIT=%1").arg(unit);
+        jflags = (SD_JOURNAL_LOCAL_ONLY | SD_JOURNAL_SYSTEM);
+    }
+
+    r = sd_journal_open(&journal, jflags);
+    if (r != 0) {
+        qDebug() << "Failed to open journal";
+        return reply;
+    }
+
+    // Ensure the journal is closed on all exit paths.
+    const auto closeJournal = qScopeGuard([journal]() {
+        sd_journal_close(journal);
+    });
+
+    sd_journal_flush_matches(journal);
+
+    r = sd_journal_add_match(journal, match1.toUtf8().constData(), 0);
+    if (r != 0)
+        return reply;
+
+    if (!match2.isEmpty()) {
+        sd_journal_add_disjunction(journal);
+        r = sd_journal_add_match(journal, match2.toUtf8().constData(), 0);
+        if (r != 0)
+            return reply;
+    }
+
+    r = sd_journal_seek_tail(journal);
+    if (r != 0)
+        return reply;
+
+    // Fetch the last 5 entries
+    for (int i = 0; i < 5; ++i) {
+        r = sd_journal_previous(journal);
+        if (r == 1) {
+            QString line;
+
+            // Get the date and time
+            r = sd_journal_get_realtime_usec(journal, &time);
+            if (r == 0) {
+                QDateTime date;
+                date.setMSecsSinceEpoch(time / 1000);
+                line.append(date.toString(QStringLiteral("yyyy.MM.dd hh:mm")));
+            }
+
+            // Get the message itself
+            r = sd_journal_get_data(journal, "MESSAGE", &data, &length);
+            if (r == 0) {
+                line.append(QStringLiteral(": %1").arg(QString::fromUtf8((const char *)data, length).section(QLatin1Char('='), 1)));
+                reply << line;
+            }
+        } else // previous failed, no more entries
+            return reply;
+    }
+
+    return reply;
+}
 
 UnitModel::UnitModel(QObject *parent)
     : QAbstractTableModel(parent)
@@ -36,7 +112,7 @@ UnitModel::UnitModel(QObject *parent)
         qDebug() << "Scheduled refresh of units list";
         slotRefreshUnitsList();
     });
-    m_periodicalRefreshTimer->setInterval(10s);
+    m_periodicalRefreshTimer->setInterval(1min);
     m_periodicalRefreshTimer->setSingleShot(false);
     connect(m_periodicalRefreshTimer, &QTimer::timeout, this, [this]() {
         qDebug() << "Periodical refresh of units list";
@@ -62,39 +138,34 @@ void UnitModel::setUnits(const QList<SystemdUnit> &units)
         m_units = units;
         endResetModel();
     } else {
-        auto removedUnits = QList<SystemdUnit>();
-        for (const auto &unit : m_units) {
-            auto it = std::ranges::find_if(units, [unit](const auto &existingUnit) {
-                return existingUnit.id == unit.id;
-            });
-
-            if (it == units.cend()) {
-                removedUnits << unit;
+        QSet<QString> newIds;
+        newIds.reserve(units.size());
+        for (const auto &unit : units) {
+            newIds.insert(unit.id);
+        }
+        for (int row = m_units.size() - 1; row >= 0; --row) {
+            if (!newIds.contains(m_units[row].id)) {
+                beginRemoveRows({}, row, row);
+                m_units.removeAt(row);
+                endRemoveRows();
             }
         }
 
-        for (auto unit : removedUnits) {
-            const size_t row = std::distance(std::begin(m_units), std::ranges::find_if(m_units, [unit](const auto &existingUnit) {
-                                                 return existingUnit.id == unit.id;
-                                             }));
-            beginRemoveRows({}, row, row);
-            m_units.removeOne(unit);
-            endRemoveRows();
+        QHash<QString, int> rows;
+        rows.reserve(m_units.size());
+        for (int row = 0; row < m_units.size(); ++row) {
+            rows.insert(m_units[row].id, row);
         }
-
         for (const auto &unit : units) {
-            auto it = std::ranges::find_if(m_units, [unit](const auto &existingUnit) {
-                return existingUnit.id == unit.id;
-            });
-            if (it == m_units.cend()) {
-                beginInsertRows({}, m_units.count(), m_units.count());
+            const auto it = rows.constFind(unit.id);
+            if (it == rows.cend()) {
+                const int row = m_units.size();
+                beginInsertRows({}, row, row);
                 m_units << unit;
                 endInsertRows();
-                continue;
-            }
-            if (it->update(unit)) {
-                const size_t row = std::distance(std::begin(m_units), it);
-                Q_EMIT dataChanged(index(row, 0), index(row, columnCount() - 1), {});
+                rows.insert(unit.id, row);
+            } else if (m_units[*it].update(unit)) {
+                Q_EMIT dataChanged(index(*it, 0), index(*it, columnCount() - 1), {});
             }
         }
     }
@@ -136,7 +207,6 @@ QHash<int, QByteArray> UnitModel::roleNames() const
         {IconNameRole, "iconName"},
         {ColorRole, "textColor"},
         {UnitPathRole, "unitPath"},
-        {Qt::ToolTipRole, "tooltip"},
     };
 }
 
@@ -216,106 +286,6 @@ QVariant UnitModel::data(const QModelIndex &index, int role) const
         } else {
             return QString{};
         }
-    case Qt::ToolTipRole: {
-        const QString selUnit = unit.id;
-        const QString selUnitPath = unit.unit_path.path();
-        const QString selUnitFile = unit.unit_file;
-
-        QString toolTipText;
-        toolTipText.append(QStringLiteral("<FONT>"));
-        toolTipText.append(QStringLiteral("<b>%1</b><hr>").arg(selUnit));
-
-        // Create a DBus interface
-        QDBusConnection bus(QDBusConnection::systemBus());
-        if (!m_userBus.isEmpty()) {
-            bus = QDBusConnection::connectToBus(m_userBus, QStringLiteral("org.freedesktop.systemd1"));
-        }
-        QDBusInterface *iface;
-
-        // Use the DBus interface to get unit properties
-        if (!selUnitPath.isEmpty()) {
-            // Unit has a valid path
-
-            iface = new QDBusInterface(QStringLiteral("org.freedesktop.systemd1"), selUnitPath, QStringLiteral("org.freedesktop.systemd1.Unit"), bus);
-            if (iface->isValid()) {
-                // Unit has a valid unit DBus object
-                toolTipText.append(i18n("<b>Description: </b>"));
-                toolTipText.append(iface->property("Description").toString());
-
-                const QString unitFilePath = iface->property("FragmentPath").toString();
-                if (!unitFilePath.isEmpty()) {
-                    toolTipText.append(i18n("<br><b>Unit file: </b>%1", unitFilePath));
-                    toolTipText.append(i18n("<br><b>Unit file state: </b>"));
-                    toolTipText.append(iface->property("UnitFileState").toString());
-                }
-
-                const QString sourcePath = iface->property("SourcePath").toString();
-                if (!sourcePath.isEmpty()) {
-                    toolTipText.append(i18n("<br><b>Source path: </b>%1", sourcePath));
-                }
-
-                qulonglong ActiveEnterTimestamp = iface->property("ActiveEnterTimestamp").toULongLong();
-                toolTipText.append(i18n("<br><b>Activated: </b>"));
-                if (ActiveEnterTimestamp == 0)
-                    toolTipText.append(QStringLiteral("n/a"));
-                else {
-                    QDateTime timeActivated;
-                    timeActivated.setMSecsSinceEpoch(ActiveEnterTimestamp / 1000);
-                    toolTipText.append(timeActivated.toString());
-                }
-
-                qulonglong InactiveEnterTimestamp = iface->property("InactiveEnterTimestamp").toULongLong();
-                toolTipText.append(i18n("<br><b>Deactivated: </b>"));
-                if (InactiveEnterTimestamp == 0)
-                    toolTipText.append(QStringLiteral("n/a"));
-                else {
-                    QDateTime timeDeactivated;
-                    timeDeactivated.setMSecsSinceEpoch(InactiveEnterTimestamp / 1000);
-                    toolTipText.append(timeDeactivated.toString());
-                }
-            }
-            delete iface;
-
-        } else {
-            // Unit does not have a valid unit DBus object (typically unloaded units).
-            // Retrieve UnitFileState from Manager object.
-
-            iface = new QDBusInterface(QStringLiteral("org.freedesktop.systemd1"),
-                                       QStringLiteral("/org/freedesktop/systemd1"),
-                                       QStringLiteral("org.freedesktop.systemd1.Manager"),
-                                       bus);
-            QList<QVariant> args;
-            args << selUnit;
-
-            toolTipText.append(i18n("<b>Unit file: </b>"));
-            if (!selUnitFile.isEmpty()) {
-                toolTipText.append(selUnitFile);
-            }
-
-            toolTipText.append(i18n("<br><b>Unit file state: </b>"));
-            if (!selUnitFile.isEmpty()) {
-                toolTipText.append(iface->callWithArgumentList(QDBus::AutoDetect, QStringLiteral("GetUnitFileState"), args).arguments().at(0).toString());
-            }
-
-            delete iface;
-        }
-
-        // Journal entries for units
-        toolTipText.append(i18n("<hr><b>Last log entries:</b>"));
-        QStringList log = lastJrnlEntries(selUnit);
-        if (log.isEmpty()) {
-            toolTipText.append(i18n("<br><i>No log entries found for this unit.</i>"));
-        } else {
-            for (int i = log.count() - 1; i >= 0; --i) {
-                if (!log.at(i).isEmpty())
-                    toolTipText.append(QStringLiteral("<br>%1").arg(log.at(i).toHtmlEscaped()));
-            }
-        }
-
-        toolTipText.append(QStringLiteral("</FONT"));
-
-        return toolTipText;
-    }
     default:
         return QVariant();
     }
@@ -354,78 +324,11 @@ void UnitModel::refreshServiceStatus(const QString &unit)
     });
 }
 
-QStringList UnitModel::lastJrnlEntries(const QString &unit) const
+void UnitModel::fetchLog(const QString &unit)
 {
-    QString match1, match2;
-    int r, jflags;
-    QStringList reply;
-    const void *data;
-    size_t length;
-    uint64_t time;
-    sd_journal *journal = nullptr;
-
-    if (!m_userBus.isEmpty()) {
-        match1 = QStringLiteral("USER_UNIT=%1").arg(unit);
-        jflags = (SD_JOURNAL_LOCAL_ONLY | SD_JOURNAL_CURRENT_USER);
-    } else {
-        match1 = QStringLiteral("_SYSTEMD_UNIT=%1").arg(unit);
-        match2 = QStringLiteral("UNIT=%1").arg(unit);
-        jflags = (SD_JOURNAL_LOCAL_ONLY | SD_JOURNAL_SYSTEM);
-    }
-
-    r = sd_journal_open(&journal, jflags);
-    if (r != 0) {
-        qDebug() << "Failed to open journal";
-        return reply;
-    }
-
-    // Ensure the journal is closed on all exit paths.
-    const auto closeJournal = qScopeGuard([journal]() {
-        sd_journal_close(journal);
+    QtConcurrent::run(lastJrnlEntries, unit, m_type == UserUnits).then(this, [this, unit](const QStringList &entries) {
+        Q_EMIT logFetched(unit, entries);
     });
-
-    sd_journal_flush_matches(journal);
-
-    r = sd_journal_add_match(journal, match1.toUtf8().constData(), 0);
-    if (r != 0)
-        return reply;
-
-    if (!match2.isEmpty()) {
-        sd_journal_add_disjunction(journal);
-        r = sd_journal_add_match(journal, match2.toUtf8().constData(), 0);
-        if (r != 0)
-            return reply;
-    }
-
-    r = sd_journal_seek_tail(journal);
-    if (r != 0)
-        return reply;
-
-    // Fetch the last 5 entries
-    for (int i = 0; i < 5; ++i) {
-        r = sd_journal_previous(journal);
-        if (r == 1) {
-            QString line;
-
-            // Get the date and time
-            r = sd_journal_get_realtime_usec(journal, &time);
-            if (r == 0) {
-                QDateTime date;
-                date.setMSecsSinceEpoch(time / 1000);
-                line.append(date.toString(QStringLiteral("yyyy.MM.dd hh:mm")));
-            }
-
-            // Get the message itself
-            r = sd_journal_get_data(journal, "MESSAGE", &data, &length);
-            if (r == 0) {
-                line.append(QStringLiteral(": %1").arg(QString::fromUtf8((const char *)data, length).section(QLatin1Char('='), 1)));
-                reply << line;
-            }
-        } else // previous failed, no more entries
-            return reply;
-    }
-
-    return reply;
 }
 
 void UnitModel::executeUnitAction(int row, const QString &method)
@@ -539,13 +442,18 @@ void UnitModel::setType(Type type)
 
 void UnitModel::slotRefreshUnitsList()
 {
-    if (!m_managerIface || m_refreshing) {
+    if (!m_managerIface) {
+        return;
+    }
+    if (m_refreshing) {
+        m_refreshAgain = true;
         return;
     }
 
     m_refreshing = true;
-    auto job = new UnitsFetchJob(m_managerIface);
-    connect(job, &UnitsFetchJob::finished, this, [this, job](KJob *) {
+    const int revision = m_unitFilesRevision;
+    auto job = new UnitsFetchJob(m_managerIface, m_unitFiles);
+    connect(job, &UnitsFetchJob::finished, this, [this, job, revision](KJob *) {
         m_refreshing = false;
         if (m_loading) {
             m_loading = false;
@@ -553,31 +461,50 @@ void UnitModel::slotRefreshUnitsList()
         }
         if (job->error()) {
             Q_EMIT errorOccurred(i18n("Unable to fetch units: %1", job->errorString()));
-            return;
+        } else {
+            if (revision == m_unitFilesRevision) {
+                m_unitFiles = job->unitFiles();
+            }
+            setUnits(job->units());
         }
-        setUnits(job->units());
+        if (m_refreshAgain) {
+            m_refreshAgain = false;
+            m_refreshTimer->start();
+        }
     });
     job->start();
+}
+
+void UnitModel::invalidateUnitFiles()
+{
+    m_unitFiles.reset();
+    ++m_unitFilesRevision;
 }
 
 void UnitModel::slotReloading(bool status)
 {
     qDebug() << "SystemD Signal: Reloading" << status;
     if (!status) {
+        invalidateUnitFiles();
         m_refreshTimer->start();
+        if (m_selectedUnit) {
+            m_selectedUnit->reload();
+        }
     }
 }
 
 void UnitModel::slotPropertiesChanged(const QString &iface, const QVariantMap &changedProps, const QStringList &invalidatedProps)
 {
-    Q_UNUSED(changedProps)
     Q_UNUSED(invalidatedProps)
-    Q_UNUSED(iface)
 
     const QString pathFull = message().path();
 
+    if (iface != "org.freedesktop.systemd1.Unit"_L1) {
+        return;
+    }
+
     if (m_selectedUnit && m_selectedUnit->path() == pathFull) {
-        m_selectedUnit->handlePropertiesChanged(iface, changedProps, invalidatedProps);
+        m_selectedUnit->update(changedProps);
     }
 
     auto it = std::ranges::find_if(m_units, [pathFull](const auto &unitObject) {
@@ -594,6 +521,11 @@ void UnitModel::slotPropertiesChanged(const QString &iface, const QVariantMap &c
         changed = true;
     }
 
+    if (changedProps.contains("SubState"_L1)) {
+        it->sub_state = changedProps["SubState"_L1].toString();
+        changed = true;
+    }
+
     if (changedProps.contains("LoadState"_L1)) {
         it->load_state = changedProps["LoadState"_L1].toString();
         changed = true;
@@ -606,49 +538,10 @@ void UnitModel::slotPropertiesChanged(const QString &iface, const QVariantMap &c
     }
 }
 
-void UnitModel::slotRefreshUnit(const QString &unit)
-{
-    const auto getUnit = [this](const QString &unit) {
-        return std::ranges::find_if(m_units, [unit](const auto &unitObject) {
-            return unitObject.id == unit;
-        });
-    };
-
-    const auto unitIt = getUnit(unit);
-    if (unitIt == std::cend(m_units)) {
-        qWarning() << "unit refreshed not found";
-        return;
-    }
-
-    auto reply = m_managerIface->GetUnit(unit);
-    QDBusPendingCallWatcher *watcher = new QDBusPendingCallWatcher(reply, this);
-    connect(watcher, &QDBusPendingCallWatcher::finished, this, [reply, watcher, unit, getUnit, this](QDBusPendingCallWatcher *) {
-        watcher->deleteLater();
-        if (reply.isError()) {
-            qWarning() << reply.error().message();
-            return;
-        }
-
-        const auto unitIt = getUnit(unit);
-        if (unitIt == std::cend(m_units)) {
-            qWarning() << "unit refreshed not found";
-            return;
-        }
-
-        OrgFreedesktopSystemd1UnitInterface interface(u"org.freedesktop.systemd1"_s, reply.value().path(), m_connection, nullptr);
-
-        unitIt->load_state = interface.loadState();
-        unitIt->active_state = interface.activeState();
-        Q_EMIT stateCountsChanged();
-        unitIt->unit_file_status = interface.unitFileState();
-        const size_t row = std::distance(std::begin(m_units), unitIt);
-        Q_EMIT dataChanged(index(row, 0), index(row, columnCount() - 1), {});
-    });
-}
-
 void UnitModel::slotUnitFilesChanged()
 {
     qDebug() << "SystemD Signal: Unit files changed";
+    invalidateUnitFiles();
     m_refreshTimer->start();
 }
 
@@ -667,26 +560,23 @@ bool UnitModel::loading() const
     return m_loading;
 }
 
-OrgFreedesktopSystemd1UnitInterface *UnitModel::unitObject(int row)
+UnitObject *UnitModel::unitObject(int row)
 {
-    auto &unit = m_units[row];
-    const auto &path = unit.unit_path;
-
-    if (path.path().isEmpty()) {
+    if (row < 0 || row >= m_units.size() || m_units[row].unit_path.path().isEmpty()) {
         return nullptr;
     }
 
-    auto interface = new OrgFreedesktopSystemd1UnitInterface(u"org.freedesktop.systemd1"_s, path.path(), m_connection, nullptr);
-
-    unit.load_state = interface->loadState();
-    unit.active_state = interface->activeState();
-    Q_EMIT stateCountsChanged();
-    unit.unit_file_status = interface->unitFileState();
-    Q_EMIT dataChanged(index(row, 0), index(row, columnCount() - 1), {});
-
-    m_selectedUnit = interface;
-
-    return interface;
+    const auto &unit = m_units[row];
+    m_selectedUnit = new UnitObject(unit.id,
+                                    unit.unit_path.path(),
+                                    m_connection,
+                                    {
+                                        {u"Description"_s, unit.description},
+                                        {u"ActiveState"_s, unit.active_state},
+                                        {u"UnitFileState"_s, unit.unit_file_status},
+                                        {u"FragmentPath"_s, unit.unit_file},
+                                    });
+    return m_selectedUnit;
 }
 
 QString UnitModel::unitFile(int row) const

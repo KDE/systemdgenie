@@ -5,13 +5,15 @@
 #ifndef UNITMODEL_H
 #define UNITMODEL_H
 
-#include "systemd_unit_interface.h"
 #include "systemdunit.h"
+#include "unitobject.h"
 
 #include <QAbstractTableModel>
 #include <QDBusConnection>
 #include <QDBusContext>
+#include <QPointer>
 #include <QTimer>
+#include <optional>
 #include <qqmlintegration.h>
 
 class OrgFreedesktopSystemd1ManagerInterface;
@@ -69,13 +71,14 @@ public:
     int failedUnitsCount() const;
     bool loading() const;
 
-    /// Caller take ownership of the returned OrgFreedesktopSystemd1ManagerInterface
-    Q_INVOKABLE OrgFreedesktopSystemd1UnitInterface *unitObject(int row);
+    /// Caller take ownership of the returned UnitObject
+    Q_INVOKABLE UnitObject *unitObject(int row);
 
     Q_INVOKABLE void refreshServiceStatus(const QString &unit);
     Q_INVOKABLE void restartService(const QString &unit);
     Q_INVOKABLE void copyLog(const QString &text) const;
-    Q_INVOKABLE QStringList lastJrnlEntries(const QString &unit) const;
+    /// Reads the last log entries in the background and emits logFetched
+    Q_INVOKABLE void fetchLog(const QString &unit);
     Q_INVOKABLE QString unitFile(int row) const;
     Q_INVOKABLE QString unitFileStatus(int row) const;
     /// The drop-in to edit instead of the unit file, or an empty string if the unit file belongs to the administrator or user
@@ -87,6 +90,7 @@ public Q_SLOTS:
 
 Q_SIGNALS:
     void serviceStatusChanged(const QString &unit, const QVariantMap &status);
+    void logFetched(const QString &unit, const QStringList &entries);
     void actionFeedback(const QString &message);
     void typeChanged();
     void unitsRefreshed();
@@ -97,11 +101,11 @@ Q_SIGNALS:
 private:
     void setUnits(const QList<SystemdUnit> &units);
     void slotUnitFilesChanged();
+    void invalidateUnitFiles();
     Q_SLOT void slotPropertiesChanged(const QString &iface, const QVariantMap &changedProps, const QStringList &invalidatedProps);
     void slotReloading(bool status);
     void slotUnitNew(const QString &id, const QDBusObjectPath &unit);
     void slotUnitRemoved(const QString &id, const QDBusObjectPath &unit);
-    void slotRefreshUnit(const QString &unit);
 
     QDBusConnection m_connection;
     QTimer *const m_refreshTimer;
@@ -110,9 +114,13 @@ private:
     QString m_userBus;
     Type m_type = Unknown;
     OrgFreedesktopSystemd1ManagerInterface *m_managerIface = nullptr;
-    QPointer<OrgFreedesktopSystemd1UnitInterface> m_selectedUnit;
+    QPointer<UnitObject> m_selectedUnit;
+    /// Reset when systemd reports that the unit files changed
+    std::optional<QList<UnitFile>> m_unitFiles;
+    int m_unitFilesRevision = 0;
     bool m_loading = true;
     bool m_refreshing = false;
+    bool m_refreshAgain = false;
 };
 
 #endif // UNITMODEL_H

@@ -42,8 +42,8 @@ set(systemdgenie_SRCS
     configfilemodel.h
     sessionmodel.cpp
     sessionmodel.h
-    types.cpp
-    types.h
+    unitobject.cpp
+    unitobject.h
     editor.cpp
     editor.h
     unitfile.cpp
@@ -57,11 +57,6 @@ set(systemdgenie_SRCS
     job/sessionsfetchjob.h
     job/unitsfetchjob.cpp
     job/unitsfetchjob.h
-
-    systemd_unit_interface.cpp
-    systemd_unit_interface.h
-    systemd_timer_interface.cpp
-    systemd_timer_interface.h
 
     ${systemd_DBUS_SRCS}
 )
@@ -87,6 +82,7 @@ qt_target_qml_sources(systemdgenie
 )
 
 target_link_libraries(systemdgenie PRIVATE
+    Qt::Concurrent
     Qt::Quick
     Qt::Qml
     KF6::AuthCore

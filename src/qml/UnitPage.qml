@@ -32,7 +32,7 @@ FormCard.FormCardPage {
         if (unitId.length === 0) {
             return;
         }
-        logText = model.lastJrnlEntries(unitId).join("\n")
+        model.fetchLog(unitId)
         model.refreshServiceStatus(unitId)
     }
 
@@ -40,6 +40,12 @@ FormCard.FormCardPage {
 
     Connections {
         target: root.model
+
+        function onLogFetched(unit: string, entries: list<string>): void {
+            if (unit === root.unitId) {
+                root.logText = entries.join("\n")
+            }
+        }
 
         function onServiceStatusChanged(unit: string, status: var): void {
             if (unit === root.unitId) {

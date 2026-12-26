@@ -5,8 +5,15 @@
 #include "timermodel.h"
 
 #include <KLocalizedString>
+#include <QDBusMessage>
+#include <QDBusPendingCallWatcher>
+#include <QDBusPendingReply>
 #include <QIcon>
 #include <qlocale.h>
+
+#include <algorithm>
+#include <ctime>
+#include <memory>
 
 using namespace Qt::StringLiterals;
 using namespace std::chrono_literals;
@@ -15,7 +22,7 @@ TimerModel::TimerModel(QObject *parent)
     : QAbstractTableModel(parent)
 {
     auto timer = new QTimer(this);
-    connect(timer, &QTimer::timeout, this, &TimerModel::refreshData);
+    connect(timer, &QTimer::timeout, this, &TimerModel::refresh);
     timer->setInterval(1min);
     timer->start();
 }
@@ -157,7 +164,7 @@ void TimerModel::setSystemModel(UnitModel *model)
     m_systemModel = model;
     Q_EMIT systemModelChanged();
 
-    connect(m_systemModel, &UnitModel::unitsRefreshed, this, &TimerModel::slotRefreshTimerList);
+    connect(m_systemModel, &UnitModel::unitsRefreshed, this, &TimerModel::refresh);
 }
 
 UnitModel *TimerModel::userModel() const
@@ -173,85 +180,100 @@ void TimerModel::setUserModel(UnitModel *model)
     m_userModel = model;
     Q_EMIT userModelChanged();
 
-    connect(m_userModel, &UnitModel::unitsRefreshed, this, &TimerModel::slotRefreshTimerList);
+    connect(m_userModel, &UnitModel::unitsRefreshed, this, &TimerModel::refresh);
 }
 
-static TimerModel::Timer buildTimerListRow(const SystemdUnit &unit, const QVector<SystemdUnit> &list, bool system, const QDBusConnection &connection)
+static void readProperties(TimerModel::Timer &timer, const QVariantMap &properties)
 {
-    TimerModel::Timer timer;
-    timer.id = unit.id;
-    timer.interface = std::make_unique<OrgFreedesktopSystemd1TimerInterface>(u"org.freedesktop.systemd1"_s, unit.unit_path.path(), connection, nullptr);
-    timer.system = system;
-    timer.unitToActivate = timer.interface->unit();
+    const auto msecs = [&properties](const QString &name) {
+        return qint64(properties.value(name).toULongLong() / 1000);
+    };
 
-    // use unit object to get last time for activated service
-    int index = list.indexOf(SystemdUnit(timer.id));
-    if (index != -1) {
-        const qlonglong lastTriggerMSec = timer.interface->lastTriggerUSec() / 1000;
-        const qlonglong inactivateExitTimestampMsec = timer.interface->inactiveExitTimestamp() / 1000;
+    timer.unitToActivate = properties.value(u"Unit"_s).toString();
 
-        if (inactivateExitTimestampMsec == 0) {
-            // The unit has not run in this boot
-            // Use LastTrigger to see if the timer is persistent
-            if (lastTriggerMSec == 0)
-                timer.last = {};
-            else {
-                timer.last.setMSecsSinceEpoch(lastTriggerMSec);
+    // LastTrigger is only needed for persistent timers which have not run in this boot
+    qint64 last = msecs(u"InactiveExitTimestamp"_s);
+    if (last == 0) {
+        last = msecs(u"LastTriggerUSec"_s);
+    }
+    timer.last = last == 0 ? QDateTime() : QDateTime::fromMSecsSinceEpoch(last);
+
+    const qint64 nextMonotonic = msecs(u"NextElapseUSecMonotonic"_s);
+    if (nextMonotonic == 0) {
+        timer.next = QDateTime::fromMSecsSinceEpoch(msecs(u"NextElapseUSecRealtime"_s));
+        return;
+    }
+    timespec now;
+    if (clock_gettime(CLOCK_MONOTONIC, &now) != 0) {
+        qWarning() << "Failed to get the monotonic system clock";
+        timer.next = {};
+        return;
+    }
+    timer.next = QDateTime::currentDateTime().addMSecs(nextMonotonic - (now.tv_sec * 1000LL + now.tv_nsec / 1000000));
+}
+
+void TimerModel::refresh()
+{
+    struct Request {
+        QList<Timer> timers;
+        qsizetype pending = 0;
+    };
+    auto request = std::make_shared<Request>();
+    const int id = ++m_refreshId;
+
+    for (const auto model : {m_systemModel, m_userModel}) {
+        if (!model) {
+            continue;
+        }
+        for (const SystemdUnit &unit : model->unitsConst()) {
+            if (unit.id.endsWith(".timer"_L1) && unit.load_state != "unloaded"_L1) {
+                request->timers.append(
+                    {.id = unit.id, .path = unit.unit_path.path(), .unitToActivate = {}, .system = model == m_systemModel, .last = {}, .next = {}});
             }
-        } else {
-            timer.last.setMSecsSinceEpoch(inactivateExitTimestampMsec);
         }
     }
 
-    return timer;
-}
-
-void TimerModel::slotRefreshTimerList()
-{
-    beginResetModel();
-    m_timers.clear();
-    // Iterate through system unitlist and add timers to the model
-    for (const SystemdUnit &unit : m_systemModel->unitsConst()) {
-        if (unit.id.endsWith(QLatin1String(".timer")) && unit.load_state != QLatin1String("unloaded")) {
-            auto timer = buildTimerListRow(unit, m_systemModel->unitsConst(), true, m_systemModel->connection());
-            m_timers.push_back(std::move(timer));
-        }
-    }
-
-    // Iterate through user unitlist and add timers to the model
-    for (const SystemdUnit &unit : m_userModel->unitsConst()) {
-        if (unit.id.endsWith(QLatin1String(".timer")) && unit.load_state != QLatin1String("unloaded")) {
-            m_timers.push_back(buildTimerListRow(unit, m_userModel->unitsConst(), false, m_userModel->connection()));
-        }
-    }
-    endResetModel();
-
-    refreshData();
-}
-
-void TimerModel::refreshData()
-{
-    if (m_timers.empty()) {
+    request->pending = request->timers.size();
+    if (request->pending == 0) {
+        setTimers({});
         return;
     }
 
-    for (auto &timer : m_timers) {
-        const qlonglong nextMonotonicMs = timer.interface->nextElapseUSecMonotonic() / 1000;
-        if (nextMonotonicMs == 0) {
-            timer.next.setMSecsSinceEpoch(timer.interface->nextElapseUSecRealtime() / 1000);
-            continue;
-        }
-
-        timespec now;
-        if (clock_gettime(CLOCK_MONOTONIC, &now) != 0) {
-            qWarning() << "Failed to get the monotonic system clock";
-            timer.next = {};
-            continue;
-        }
-        const qlonglong nowMonotonicMs = now.tv_sec * 1000LL + now.tv_nsec / 1000000;
-        timer.next = QDateTime::currentDateTime().addMSecs(nextMonotonicMs - nowMonotonicMs);
+    for (qsizetype i = 0; i < request->timers.size(); ++i) {
+        const auto &timer = request->timers.at(i);
+        // An empty interface returns the properties of both the unit and the timer
+        auto message = QDBusMessage::createMethodCall(u"org.freedesktop.systemd1"_s, timer.path, u"org.freedesktop.DBus.Properties"_s, u"GetAll"_s);
+        message << QString();
+        const auto connection = (timer.system ? m_systemModel : m_userModel)->connection();
+        auto watcher = new QDBusPendingCallWatcher(connection.asyncCall(message), this);
+        connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, request, id, i](QDBusPendingCallWatcher *call) {
+            call->deleteLater();
+            const QDBusPendingReply<QVariantMap> reply = *call;
+            if (reply.isError()) {
+                qWarning() << "Unable to read" << request->timers.at(i).id << reply.error().message();
+            } else {
+                readProperties(request->timers[i], reply.value());
+            }
+            if (--request->pending == 0 && id == m_refreshId) {
+                setTimers(request->timers);
+            }
+        });
     }
-    Q_EMIT dataChanged(index(0, LeftColumn), index(rowCount() - 1, LastColumn), {});
+}
+
+void TimerModel::setTimers(const QList<Timer> &timers)
+{
+    const bool sameRows = std::ranges::equal(timers, m_timers, [](const Timer &left, const Timer &right) {
+        return left.path == right.path && left.system == right.system;
+    });
+    if (!sameRows) {
+        beginResetModel();
+        m_timers = timers;
+        endResetModel();
+    } else if (!timers.isEmpty()) {
+        m_timers = timers;
+        Q_EMIT dataChanged(index(0, 0), index(rowCount() - 1, ColumnCount - 1));
+    }
 }
 
 #include "moc_timermodel.cpp"
