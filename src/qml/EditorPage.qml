@@ -5,24 +5,34 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as Controls
 import org.kde.kirigami as Kirigami
-import org.kde.kirigamiaddons.formcard as FormCard
 import org.kde.syntaxhighlighting as SyntaxHighlighting
 import org.kde.systemdgenie
 
-FormCard.FormCardPage {
+Kirigami.Page {
     id: root
 
     required property string file
     property bool userUnit: false
+    /// When set, this drop-in is edited and file is only shown for reference
+    property string overrideFile: ""
+
+    readonly property bool isOverride: overrideFile.length > 0
 
     readonly property bool modified: editor.loaded && textArea.text !== editor.contents
 
     signal saved()
 
     title: i18nc("@title:window", "Editing %1", file.split("/").pop())
+    padding: 0
+
+    Kirigami.Theme.colorSet: Kirigami.Theme.View
+    Kirigami.Theme.inherit: false
 
     Component.onCompleted: {
         editor.load();
+        if (isOverride) {
+            original.load();
+        }
         textArea.cursorPosition = 0;
         textArea.forceActiveFocus();
     }
@@ -30,13 +40,25 @@ FormCard.FormCardPage {
     Editor {
         id: editor
 
-        file: root.file
+        file: root.isOverride ? root.overrideFile : root.file
         userUnit: root.userUnit
+        isOverride: root.isOverride
 
         onSaved: {
             root.saved();
             root.Kirigami.PageStack.closeDialog();
         }
+    }
+
+    Editor {
+        id: original
+        file: root.file
+    }
+
+    SyntaxHighlighting.SyntaxHighlighter {
+        textEdit: originalTextArea
+        repository: SyntaxHighlighting.Repository
+        definition: "systemd unit"
     }
 
     SyntaxHighlighting.SyntaxHighlighter {
@@ -54,36 +76,93 @@ FormCard.FormCardPage {
     header: Kirigami.InlineMessage {
         position: Kirigami.InlineMessage.Position.Header
         type: Kirigami.MessageType.Error
-        text: editor.errorMessage
+        text: editor.errorMessage || original.errorMessage
         visible: text.length > 0
     }
 
-    FormCard.FormHeader {
-        id: pathHeader
-        title: root.file
+    Controls.SplitView {
+        anchors.fill: parent
+        orientation: Qt.Vertical
+
+        ColumnLayout {
+            spacing: 0
+
+            Controls.SplitView.fillHeight: !root.isOverride
+            Controls.SplitView.preferredHeight: root.height * 0.4
+            Controls.SplitView.minimumHeight: Kirigami.Units.gridUnit * 6
+
+            Kirigami.ListSectionHeader {
+                Layout.fillWidth: true
+                visible: root.isOverride
+                text: i18nc("@title:group", "Your changes: %1", root.overrideFile)
+            }
+
+            Controls.ScrollView {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                contentWidth: availableWidth
+
+                Controls.TextArea {
+                    id: textArea
+
+                    text: editor.contents
+                    placeholderText: root.isOverride ? i18nc("@info:placeholder", "Only add the settings you want to change, below their section name, for example [Service].") : ""
+                    textFormat: TextEdit.PlainText
+                    wrapMode: TextEdit.Wrap
+                    font: Kirigami.Theme.fixedWidthFont
+                    readOnly: !editor.loaded || editor.saving
+                    background: null
+
+                    Accessible.name: root.title
+                }
+            }
+        }
+
+        ColumnLayout {
+            spacing: 0
+            visible: root.isOverride
+
+            Controls.SplitView.fillHeight: root.isOverride
+            Controls.SplitView.minimumHeight: Kirigami.Units.gridUnit * 6
+
+            Kirigami.ListSectionHeader {
+                id: originalHeader
+                Layout.fillWidth: true
+                text: i18nc("@title:group", "Original (read-only): %1", root.file)
+            }
+
+            Controls.ScrollView {
+                Layout.fillWidth: true
+                Layout.fillHeight: true
+                contentWidth: availableWidth
+
+                Controls.TextArea {
+                    id: originalTextArea
+
+                    text: original.contents
+                    textFormat: TextEdit.PlainText
+                    wrapMode: TextEdit.Wrap
+                    font: Kirigami.Theme.fixedWidthFont
+                    readOnly: true
+                    background: null
+
+                    Accessible.name: originalHeader.text
+                }
+            }
+        }
     }
 
-    FormCard.FormCard {
-        id: card
-
-        Layout.preferredHeight: Math.max(Kirigami.Units.gridUnit * 8,
-            root.flickable.height - pathHeader.height - root.topPadding - root.bottomPadding)
-
-        Controls.ScrollView {
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-
-            Controls.TextArea {
-                id: textArea
-
-                text: editor.contents
-                textFormat: TextEdit.PlainText
-                wrapMode: TextEdit.Wrap
-                font: Kirigami.Theme.fixedWidthFont
-                readOnly: !editor.loaded || editor.saving
-                background: null
-
-                Accessible.name: root.title
+    Kirigami.PromptDialog {
+        id: revertDialog
+        title: i18nc("@title:window", "Revert to Original")
+        subtitle: i18nc("@info", "This deletes your changes in %1.", root.overrideFile)
+        standardButtons: Kirigami.Dialog.Cancel
+        customFooterActions: Kirigami.Action {
+            text: i18nc("@action:button", "Revert")
+            icon.name: "edit-undo-symbolic"
+            onTriggered: {
+                revertDialog.close();
+                editor.save("", root.Window.window);
             }
         }
     }
@@ -94,6 +173,15 @@ FormCard.FormCardPage {
         contentItem: Controls.DialogButtonBox {
             padding: 0
             background: null
+
+            Controls.Button {
+                text: i18nc("@action:button", "Revert to Original…")
+                icon.name: "edit-undo-symbolic"
+                visible: root.isOverride && editor.contents.length > 0
+                enabled: !editor.saving
+                onClicked: revertDialog.open()
+                Controls.DialogButtonBox.buttonRole: Controls.DialogButtonBox.ResetRole
+            }
 
             Controls.Button {
                 id: saveButton

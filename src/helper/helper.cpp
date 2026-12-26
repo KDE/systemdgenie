@@ -5,9 +5,9 @@
 */
 
 #include "helper.h"
+#include "../unitfile.h"
 
 #include <QFileInfo>
-#include <QSaveFile>
 #include <QtDBus>
 
 #include <KAuth/HelperSupport>
@@ -38,22 +38,33 @@ static bool isSupportedFile(const QString &path)
     if (file.absolutePath() == "/etc/systemd"_L1) {
         return configs.contains(file.fileName());
     }
-    return (file.absolutePath() == "/etc/systemd/system"_L1 || file.absolutePath() == "/usr/lib/systemd/system"_L1
-            || file.absolutePath() == "/usr/local/lib/systemd/system"_L1 || file.absolutePath() == "/lib/systemd/system"_L1)
-        && isUnitName(file.fileName());
+    return file.absolutePath() == "/etc/systemd/system"_L1 && isUnitName(file.fileName());
+}
+
+static bool isSupportedOverride(const QString &path)
+{
+    static const QRegularExpression pattern(uR"(\A(/etc/systemd/system/([^/]+)\.d)/override\.conf\z)"_s);
+    const auto match = pattern.match(path);
+    if (!match.hasMatch() || !isUnitName(match.captured(2))) {
+        return false;
+    }
+    const QFileInfo directory(match.captured(1));
+    const QFileInfo file(path);
+    return !directory.isSymLink() && (!directory.exists() || directory.isDir()) && !file.isSymLink() && (!file.exists() || file.isFile());
 }
 
 ActionReply Helper::saveunitfile(const QVariantMap &args)
 {
     const QString path = args.value(u"file"_s).toString();
-    if (!isSupportedFile(path) || args.value(u"contents"_s).metaType().id() != QMetaType::QString) {
+    const bool isOverride = isSupportedOverride(path);
+    if ((!isOverride && !isSupportedFile(path)) || args.value(u"contents"_s).metaType().id() != QMetaType::QString) {
         return ActionReply::HelperErrorReply();
     }
-    QSaveFile file(path);
-    const QByteArray contents = args[QStringLiteral("contents")].toString().toUtf8();
-    if (!file.open(QIODevice::WriteOnly) || file.write(contents) != contents.size() || !file.commit()) {
+    const QString contents = args.value(u"contents"_s).toString();
+    const QString error = isOverride ? UnitFileUtils::writeOverride(path, contents) : UnitFileUtils::write(path, contents);
+    if (!error.isEmpty()) {
         auto reply = ActionReply::HelperErrorReply();
-        reply.setErrorDescription(file.errorString());
+        reply.setErrorDescription(error);
         return reply;
     }
     return ActionReply::SuccessReply();

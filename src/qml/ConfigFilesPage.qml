@@ -59,7 +59,7 @@ TablePage {
             icon.name: 'document-edit-symbolic'
             text: i18nc("@action", "Open Configuration")
             enabled: confFile.length > 0
-            onTriggered: root.Controls.ApplicationWindow.window.openEditor(confFile, false)
+            onTriggered: root.Controls.ApplicationWindow.window.openEditor(confFile, false, "")
         }
     }
 }

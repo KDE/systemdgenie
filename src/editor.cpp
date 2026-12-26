@@ -2,13 +2,13 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 
 #include "editor.h"
+#include "unitfile.h"
 
 #include <KAuth/Action>
 #include <KAuth/ExecuteJob>
 #include <KLocalizedString>
 
 #include <QFile>
-#include <QSaveFile>
 
 using namespace Qt::StringLiterals;
 
@@ -58,6 +58,11 @@ void Editor::setErrorMessage(const QString &errorMessage)
 void Editor::load()
 {
     QFile file(m_file);
+    if (m_isOverride && !file.exists()) {
+        m_loaded = true;
+        Q_EMIT contentsChanged();
+        return;
+    }
     if (!file.open(QIODevice::ReadOnly)) {
         setErrorMessage(i18n("Unable to open %1: %2", m_file, file.errorString()));
         return;
@@ -81,10 +86,9 @@ void Editor::save(const QString &contents, QWindow *parentWindow)
     setErrorMessage({});
 
     if (m_userUnit) {
-        QSaveFile file(m_file);
-        const QByteArray data = contents.toUtf8();
-        if (!file.open(QIODevice::WriteOnly) || file.write(data) != data.size() || !file.commit()) {
-            setErrorMessage(i18n("Unable to save %1: %2", m_file, file.errorString()));
+        const QString error = m_isOverride ? UnitFileUtils::writeOverride(m_file, contents) : UnitFileUtils::write(m_file, contents);
+        if (!error.isEmpty()) {
+            setErrorMessage(i18n("Unable to save %1: %2", m_file, error));
             return;
         }
         Q_EMIT saved();

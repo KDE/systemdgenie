@@ -46,6 +46,8 @@ set(systemdgenie_SRCS
     types.h
     editor.cpp
     editor.h
+    unitfile.cpp
+    unitfile.h
     timermodel.cpp
     timermodel.h
     controller.cpp

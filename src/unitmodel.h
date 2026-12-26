@@ -78,6 +78,8 @@ public:
     Q_INVOKABLE QStringList lastJrnlEntries(const QString &unit) const;
     Q_INVOKABLE QString unitFile(int row) const;
     Q_INVOKABLE QString unitFileStatus(int row) const;
+    /// The drop-in to edit instead of the unit file, or an empty string if the unit file belongs to the administrator or user
+    Q_INVOKABLE QString overrideFile(int row) const;
 
 public Q_SLOTS:
     void executeUnitAction(int row, const QString &method);

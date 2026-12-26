@@ -13,6 +13,7 @@
 #include <QGuiApplication>
 #include <QIcon>
 #include <QScopeGuard>
+#include <QStandardPaths>
 
 #include <systemd/sd-journal.h>
 #include <unistd.h>
@@ -161,15 +162,12 @@ QVariant UnitModel::data(const QModelIndex &index, int role) const
         default:
             return {};
         }
-    case UnitPathRole: {
-        // Check if unit has a writable unit file, if not disable editing.
-        QString frpath = unit.unit_file;
-
-        QFileInfo fileInfo(frpath);
-        QStorageInfo storageInfo(frpath);
-        bool isUnitWritable = fileInfo.permission(QFile::WriteOwner) && !storageInfo.isReadOnly();
-        return isUnitWritable ? frpath : QString();
-    }
+    case UnitPathRole:
+        // Transient units vanish when stopped and masked units have nothing to edit
+        if (unit.unit_file.contains("/transient/"_L1) || unit.unit_file_status.startsWith("masked"_L1)) {
+            return QString();
+        }
+        return unit.unit_file;
     case Qt::ForegroundRole: {
         const KColorScheme scheme(QPalette::Normal);
         if (unit.active_state == QLatin1String("active"))
@@ -698,6 +696,29 @@ QString UnitModel::unitFile(int row) const
     }
     auto &unit = m_units[row];
     return unit.unit_file;
+}
+
+QString UnitModel::overrideFile(int row) const
+{
+    if (row < 0 || row >= m_units.size()) {
+        return {};
+    }
+    const auto &unit = m_units[row];
+    const QFileInfo file(unit.unit_file);
+
+    QString directory;
+    bool isEditable = false;
+    if (m_type == UserUnits) {
+        directory = QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + "/systemd/user"_L1;
+        isEditable = file.isWritable();
+    } else {
+        directory = u"/etc/systemd/system"_s;
+        isEditable = !file.isSymLink();
+    }
+    if (file.absolutePath() == directory && isEditable) {
+        return {};
+    }
+    return directory + '/'_L1 + unit.id + ".d/override.conf"_L1;
 }
 
 QString UnitModel::unitFileStatus(int row) const

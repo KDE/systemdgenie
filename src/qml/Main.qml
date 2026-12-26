@@ -38,17 +38,18 @@ Kirigami.ApplicationWindow {
 
     Component.onCompleted: systemUnitsAction.trigger();
 
-    function openEditor(file: string, userUnit: bool): void {
+    function openEditor(file: string, userUnit: bool, overrideFile: string): void {
         const page = pageStack.pushDialogLayer(Qt.resolvedUrl("EditorPage.qml"), {
             file: file,
-            userUnit: userUnit
+            userUnit: userUnit,
+            overrideFile: overrideFile
         })
-        if (page && !userUnit && !file.endsWith(".conf")) {
+        if (page && !file.endsWith(".conf")) {
             page.saved.connect(() => root.showPassiveNotification(
                 i18nc("@info", "Unit saved. Reload systemd to apply the new definition. Running services may also need a restart."),
                 "long",
                 i18nc("@action:button", "Reload systemd"),
-                () => Controller.executeSystemDaemonAction("Reload")
+                () => userUnit ? Controller.executeUserDaemonAction("Reload") : Controller.executeSystemDaemonAction("Reload")
             ))
         }
     }

@@ -238,9 +238,9 @@ TablePage {
             id: editUnit
             readonly property string unitFile: root.currentRow === -1 ? '' : unitModel.data(unitModel.index(root.currentRow, 0), UnitModel.UnitPathRole)
             icon.name: 'document-edit-symbolic'
-            text: i18nc("@action", "Edit Unit File…")
+            text: i18nc("@action", "Edit Unit…")
             enabled: unitFile.length > 0
-            onTriggered: root.Controls.ApplicationWindow.window.openEditor(unitFile, unitModel.type === UnitModel.UserUnits)
+            onTriggered: root.Controls.ApplicationWindow.window.openEditor(unitFile, unitModel.type === UnitModel.UserUnits, unitModel.overrideFile(root.currentRow))
         }
     }
 
