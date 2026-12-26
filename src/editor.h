@@ -19,5 +19,6 @@ public:
     Q_INVOKABLE void openEditor(const QString &file, QWindow *parentWindow, bool userUnit = false);
 
 Q_SIGNALS:
+    void systemUnitSaved();
     void errorOccurred(const QString &error);
 };

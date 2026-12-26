@@ -35,7 +35,6 @@ void Editor::openEditor(const QString &file, QWindow *parentWindow, bool userUni
     auto editorView = document->createView(dlgEditor);
 
     QDialogButtonBox *buttonBox = new QDialogButtonBox(QDialogButtonBox::Save | QDialogButtonBox::Cancel, dlgEditor);
-    connect(buttonBox, SIGNAL(accepted()), dlgEditor, SLOT(accept()));
     connect(buttonBox, SIGNAL(rejected()), dlgEditor, SLOT(reject()));
     buttonBox->button(QDialogButtonBox::Save)->setEnabled(false);
 
@@ -73,10 +72,12 @@ void Editor::openEditor(const QString &file, QWindow *parentWindow, bool userUni
         buttonBox->button(QDialogButtonBox::Save)->setEnabled(true);
     });
 
-    connect(dlgEditor, &QDialog::accepted, this, [this, file, document, userUnit]() {
+    connect(buttonBox, &QDialogButtonBox::accepted, dlgEditor, [this, dlgEditor, file, document, userUnit] {
         if (userUnit) {
             if (!document->save()) {
                 Q_EMIT errorOccurred(i18n("Failed to save the unit file: %1", file));
+            } else {
+                dlgEditor->accept();
             }
             return;
         }
@@ -91,10 +92,20 @@ void Editor::openEditor(const QString &file, QWindow *parentWindow, bool userUni
         action.setHelperId(QStringLiteral("org.kde.kcontrol.systemdgenie"));
         action.setArguments(helperArgs);
 
-        KAuth::ExecuteJob *job = action.execute();
-        if (!job->exec()) {
-            Q_EMIT errorOccurred(i18n("Unable to authenticate/execute the action: %1", job->errorString()));
-        }
+        dlgEditor->setEnabled(false);
+        auto job = action.execute();
+        connect(job, &KJob::result, dlgEditor, [this, dlgEditor, file](KJob *result) {
+            if (result->error()) {
+                dlgEditor->setEnabled(true);
+                Q_EMIT errorOccurred(i18n("Unable to save %1: %2", file, result->errorString()));
+                return;
+            }
+            dlgEditor->accept();
+            if (!file.endsWith(QLatin1String(".conf"))) {
+                Q_EMIT systemUnitSaved();
+            }
+        });
+        job->start();
     });
 
     dlgEditor->winId();
