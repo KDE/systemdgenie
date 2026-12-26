@@ -25,6 +25,7 @@ FormCard.FormCardPage {
     Kirigami.ColumnView.fillWidth: false
 
     readonly property string unitId: unitObject?.Id ?? ""
+    readonly property string activeState: unitObject?.ActiveState ?? ""
     property var serviceStatus: ({})
 
     function refresh(): void {
@@ -35,6 +36,7 @@ FormCard.FormCardPage {
     }
 
     Component.onCompleted: refresh()
+    onActiveStateChanged: refresh()
 
     Connections {
         target: root.model

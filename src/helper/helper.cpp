@@ -123,7 +123,12 @@ ActionReply Helper::dbusaction(const QVariantMap &args)
         reply.setErrorDescription(result.errorMessage());
         return reply;
     }
-    return ActionReply::SuccessReply();
+    auto reply = ActionReply::SuccessReply();
+    // Starting, stopping, restarting and reloading a unit return the queued job
+    if (const auto job = result.arguments().value(0); job.metaType() == QMetaType::fromType<QDBusObjectPath>()) {
+        reply.addData(u"job"_s, job.value<QDBusObjectPath>().path());
+    }
+    return reply;
 }
 
 KAUTH_HELPER_MAIN("org.kde.kcontrol.systemdgenie", Helper)

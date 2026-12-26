@@ -240,6 +240,93 @@ void UnitModel::refreshServiceStatus(const QString &unit)
     });
 }
 
+static QString progressText(const QString &method, const QString &unit)
+{
+    if (method == "StartUnit"_L1) {
+        return i18nc("@info", "Starting %1…", unit);
+    }
+    if (method == "StopUnit"_L1) {
+        return i18nc("@info", "Stopping %1…", unit);
+    }
+    if (method == "RestartUnit"_L1) {
+        return i18nc("@info", "Restarting %1…", unit);
+    }
+    if (method == "ReloadUnit"_L1) {
+        return i18nc("@info", "Reloading %1…", unit);
+    }
+    if (method == "EnableUnitFiles"_L1) {
+        return i18nc("@info", "Enabling %1…", unit);
+    }
+    if (method == "DisableUnitFiles"_L1) {
+        return i18nc("@info", "Disabling %1…", unit);
+    }
+    if (method == "MaskUnitFiles"_L1) {
+        return i18nc("@info", "Masking %1…", unit);
+    }
+    if (method == "UnmaskUnitFiles"_L1) {
+        return i18nc("@info", "Unmasking %1…", unit);
+    }
+    Q_UNREACHABLE_RETURN({});
+}
+
+static QString successText(const QString &method, const QString &unit)
+{
+    if (method == "StartUnit"_L1) {
+        return i18nc("@info", "%1 started", unit);
+    }
+    if (method == "StopUnit"_L1) {
+        return i18nc("@info", "%1 stopped", unit);
+    }
+    if (method == "RestartUnit"_L1) {
+        return i18nc("@info", "%1 restarted", unit);
+    }
+    if (method == "ReloadUnit"_L1) {
+        return i18nc("@info", "%1 reloaded", unit);
+    }
+    if (method == "EnableUnitFiles"_L1) {
+        return i18nc("@info", "%1 enabled", unit);
+    }
+    if (method == "DisableUnitFiles"_L1) {
+        return i18nc("@info", "%1 disabled", unit);
+    }
+    if (method == "MaskUnitFiles"_L1) {
+        return i18nc("@info", "%1 masked", unit);
+    }
+    if (method == "UnmaskUnitFiles"_L1) {
+        return i18nc("@info", "%1 unmasked", unit);
+    }
+    Q_UNREACHABLE_RETURN({});
+}
+
+static QString failureText(const QString &method, const QString &unit)
+{
+    if (method == "StartUnit"_L1) {
+        return i18nc("@info", "Unable to start %1", unit);
+    }
+    if (method == "StopUnit"_L1) {
+        return i18nc("@info", "Unable to stop %1", unit);
+    }
+    if (method == "RestartUnit"_L1) {
+        return i18nc("@info", "Unable to restart %1", unit);
+    }
+    if (method == "ReloadUnit"_L1) {
+        return i18nc("@info", "Unable to reload %1", unit);
+    }
+    if (method == "EnableUnitFiles"_L1) {
+        return i18nc("@info", "Unable to enable %1", unit);
+    }
+    if (method == "DisableUnitFiles"_L1) {
+        return i18nc("@info", "Unable to disable %1", unit);
+    }
+    if (method == "MaskUnitFiles"_L1) {
+        return i18nc("@info", "Unable to mask %1", unit);
+    }
+    if (method == "UnmaskUnitFiles"_L1) {
+        return i18nc("@info", "Unable to unmask %1", unit);
+    }
+    Q_UNREACHABLE_RETURN({});
+}
+
 void UnitModel::executeUnitAction(int row, const QString &method)
 {
     const auto idx = index(row, 0);
@@ -258,17 +345,19 @@ void UnitModel::executeUnitAction(int row, const QString &method)
         args = QVariantList{unit, QStringLiteral("replace")};
     }
 
+    const UnitAction action{unit, method};
+    Q_EMIT actionFeedback(progressText(method, unit));
+    ++m_pendingReplies;
+
     if (m_type == UserUnits) {
-        Q_EMIT actionFeedback(i18n("Sending %1 to %2…", method, unit));
-        auto pendingReply = m_managerIface->asyncCallWithArgumentList(method, args);
-        QDBusPendingCallWatcher *watcher = new QDBusPendingCallWatcher(pendingReply, this);
-        connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher, pendingReply, method, unit](QDBusPendingCallWatcher *) {
-            if (pendingReply.isError()) {
-                Q_EMIT errorOccurred(i18n("%1 on %2 failed: %3", method, unit, pendingReply.error().message()));
-            } else {
-                Q_EMIT actionFeedback(i18n("%1 accepted for %2", method, unit));
-            }
-            watcher->deleteLater();
+        auto watcher = new QDBusPendingCallWatcher(m_managerIface->asyncCallWithArgumentList(method, args), this);
+        connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, action](QDBusPendingCallWatcher *call) {
+            call->deleteLater();
+            const auto reply = call->reply();
+            const auto job = reply.arguments().value(0);
+            handleActionReply(action,
+                              job.metaType() == QMetaType::fromType<QDBusObjectPath>() ? job.value<QDBusObjectPath>().path() : QString(),
+                              call->isError() ? call->error().message() : QString());
         });
         return;
     }
@@ -285,17 +374,70 @@ void UnitModel::executeUnitAction(int row, const QString &method)
     serviceAction.setHelperId(QStringLiteral("org.kde.kcontrol.systemdgenie"));
     serviceAction.setArguments(helperArgs);
 
-    const QString target = unit;
-    Q_EMIT actionFeedback(i18n("Sending %1 to %2…", method, target));
     auto job = serviceAction.execute();
-    connect(job, &KJob::result, this, [this, target, method](KJob *result) {
-        if (result->error()) {
-            Q_EMIT errorOccurred(i18n("%1 on %2 failed: %3", method, target, result->errorString()));
-            return;
+    connect(job, &KJob::result, this, [this, action, job] {
+        QString error;
+        if (job->error()) {
+            error = job->errorString().isEmpty() ? i18n("Unknown error") : job->errorString();
         }
-        Q_EMIT actionFeedback(i18n("%1 accepted for %2", method, target));
+        handleActionReply(action, job->data().value(u"job"_s).toString(), error);
     });
     job->start();
+}
+
+void UnitModel::handleActionReply(const UnitAction &action, const QString &job, const QString &error)
+{
+    --m_pendingReplies;
+
+    const bool isJob = !action.method.endsWith("UnitFiles"_L1);
+    if (!error.isEmpty()) {
+        Q_EMIT errorOccurred(i18nc("@info %1 is a message like 'Unable to start foo.service'", "%1: %2", failureText(action.method, action.unit), error));
+    } else if (!isJob) {
+        Q_EMIT actionFeedback(successText(action.method, action.unit));
+    } else if (const auto result = m_finishedJobs.constFind(job); result != m_finishedJobs.cend()) {
+        reportJobResult(action, *result);
+    } else if (!job.isEmpty()) {
+        m_runningJobs.insert(job, action);
+    }
+
+    if (m_pendingReplies == 0) {
+        m_finishedJobs.clear();
+    }
+}
+
+void UnitModel::slotJobRemoved(uint id, const QDBusObjectPath &job, const QString &unit, const QString &result)
+{
+    Q_UNUSED(id)
+    Q_UNUSED(unit)
+
+    if (const auto it = m_runningJobs.constFind(job.path()); it != m_runningJobs.cend()) {
+        const auto action = *it;
+        m_runningJobs.erase(it);
+        reportJobResult(action, result);
+    } else if (m_pendingReplies > 0) {
+        m_finishedJobs.insert(job.path(), result);
+    }
+}
+
+void UnitModel::reportJobResult(const UnitAction &action, const QString &result)
+{
+    if (result == "done"_L1) {
+        Q_EMIT actionFeedback(successText(action.method, action.unit));
+        return;
+    }
+
+    const QString failure = failureText(action.method, action.unit);
+    if (result == "canceled"_L1) {
+        Q_EMIT actionFeedback(i18nc("@info %1 is a message like 'Unable to start foo.service'", "%1: replaced by another action", failure));
+    } else if (result == "skipped"_L1) {
+        Q_EMIT actionFeedback(i18nc("@info %1 is a message like 'Unable to start foo.service'", "%1: not possible in its current state", failure));
+    } else if (result == "timeout"_L1) {
+        Q_EMIT unitActionFailed(action.unit, i18nc("@info %1 is a message like 'Unable to start foo.service'", "%1: it took too long", failure));
+    } else if (result == "dependency"_L1) {
+        Q_EMIT unitActionFailed(action.unit, i18nc("@info %1 is a message like 'Unable to start foo.service'", "%1: a unit it depends on failed", failure));
+    } else {
+        Q_EMIT unitActionFailed(action.unit, failure);
+    }
 }
 
 UnitModel::Type UnitModel::type() const
@@ -336,6 +478,7 @@ void UnitModel::setType(Type type)
     m_managerIface->Subscribe();
     connect(m_managerIface, &OrgFreedesktopSystemd1ManagerInterface::Reloading, this, &UnitModel::slotReloading);
     connect(m_managerIface, &OrgFreedesktopSystemd1ManagerInterface::UnitFilesChanged, this, &UnitModel::slotUnitFilesChanged);
+    connect(m_managerIface, &OrgFreedesktopSystemd1ManagerInterface::JobRemoved, this, &UnitModel::slotJobRemoved);
     connect(m_managerIface, &OrgFreedesktopSystemd1ManagerInterface::UnitNew, this, &UnitModel::slotUnitNew);
     connect(m_managerIface, &OrgFreedesktopSystemd1ManagerInterface::UnitRemoved, this, &UnitModel::slotUnitRemoved);
     auto connected = m_managerIface->connection().connect(u"org.freedesktop.systemd1"_s,

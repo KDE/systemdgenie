@@ -54,6 +54,15 @@ Kirigami.ApplicationWindow {
         }
     }
 
+    function showUnitFailure(unit: string, message: string, userUnit: bool): void {
+        root.showPassiveNotification(message, "long", i18nc("@action:button", "View Logs"), () => {
+            pageStack.pushDialogLayer(Qt.resolvedUrl("LogPage.qml"), {
+                unit: unit,
+                userUnit: userUnit
+            });
+        });
+    }
+
     Connections {
         target: Controller
 
@@ -70,6 +79,7 @@ Kirigami.ApplicationWindow {
         id: systemUnitModel
         onActionFeedback: message => root.showPassiveNotification(message)
         onErrorOccurred: message => root.showPassiveNotification(message, "long")
+        onUnitActionFailed: (unit, message) => root.showUnitFailure(unit, message, false)
         type: UnitModel.SystemUnits
     }
 
@@ -77,6 +87,7 @@ Kirigami.ApplicationWindow {
         id: userUnitModel
         onActionFeedback: message => root.showPassiveNotification(message)
         onErrorOccurred: message => root.showPassiveNotification(message, "long")
+        onUnitActionFailed: (unit, message) => root.showUnitFailure(unit, message, true)
         type: UnitModel.UserUnits
     }
 
