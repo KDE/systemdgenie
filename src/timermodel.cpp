@@ -4,6 +4,7 @@
 
 #include "timermodel.h"
 
+#include <KFormat>
 #include <KLocalizedString>
 #include <QDBusMessage>
 #include <QDBusPendingCallWatcher>
@@ -64,6 +65,11 @@ QVariant TimerModel::headerData(int section, Qt::Orientation orientation, int ro
     }
 }
 
+static QString formatDuration(const QDateTime &from, const QDateTime &to)
+{
+    return KFormat().formatSpelloutDuration(std::max<qint64>(0, from.secsTo(to)) * 1000);
+}
+
 QVariant TimerModel::data(const QModelIndex &idx, int role) const
 {
     Q_ASSERT(checkIndex(idx, QAbstractItemModel::CheckIndexOption::IndexIsValid));
@@ -85,50 +91,16 @@ QVariant TimerModel::data(const QModelIndex &idx, int role) const
                 return i18nc("invalid", "n/a");
             }
             return QLocale().toString(timer.last, QLocale::ShortFormat);
-        case LeftColumn: {
+        case LeftColumn:
             if (!timer.next.isValid()) {
                 return i18nc("invalid", "n/a");
             }
-            const QDateTime current = QDateTime().currentDateTime();
-            const qlonglong leftSecs = current.secsTo(timer.next);
-
-            // todo port to kformat
-            if (leftSecs >= 31536000)
-                return QStringLiteral("%1 years").arg(leftSecs / 31536000);
-            else if (leftSecs >= 604800)
-                return QStringLiteral("%1 weeks").arg(leftSecs / 604800);
-            else if (leftSecs >= 86400)
-                return QStringLiteral("%1 days").arg(leftSecs / 86400);
-            else if (leftSecs >= 3600)
-                return QStringLiteral("%1 hr").arg(leftSecs / 3600);
-            else if (leftSecs >= 60)
-                return QStringLiteral("%1 min").arg(leftSecs / 60);
-            else if (leftSecs < 0)
-                return QStringLiteral("0 s");
-            else
-                return QStringLiteral("%1 s").arg(leftSecs);
-        }
-        case PassedColumn: {
+            return formatDuration(QDateTime::currentDateTime(), timer.next);
+        case PassedColumn:
             if (!timer.last.isValid()) {
                 return i18nc("invalid", "n/a");
             }
-            const QDateTime current = QDateTime().currentDateTime();
-            const qlonglong passedSecs = timer.last.secsTo(current);
-            if (passedSecs >= 31536000)
-                return QStringLiteral("%1 years").arg(passedSecs / 31536000);
-            else if (passedSecs >= 604800)
-                return QStringLiteral("%1 weeks").arg(passedSecs / 604800);
-            else if (passedSecs >= 86400)
-                return QStringLiteral("%1 days").arg(passedSecs / 86400);
-            else if (passedSecs >= 3600)
-                return QStringLiteral("%1 hr").arg(passedSecs / 3600);
-            else if (passedSecs >= 60)
-                return QStringLiteral("%1 min").arg(passedSecs / 60);
-            else if (passedSecs < 0)
-                return QStringLiteral("0 s");
-            else
-                return QStringLiteral("%1 s").arg(passedSecs);
-        }
+            return formatDuration(timer.last, QDateTime::currentDateTime());
         case ActivatesColumn:
             return timer.unitToActivate;
         default:
