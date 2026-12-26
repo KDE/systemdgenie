@@ -26,7 +26,6 @@ set(QT_MIN_VERSION 6.9.0)
 find_package(Qt6 ${QT_MIN_VERSION} CONFIG REQUIRED COMPONENTS
     DBus
     Gui
-    Widgets
     Quick
 )
 
@@ -35,7 +34,7 @@ find_package(KF6 REQUIRED COMPONENTS
     CoreAddons
     Crash
     I18n
-    TextEditor
+    ColorScheme
     KIO
 )
 

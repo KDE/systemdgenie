@@ -38,20 +38,18 @@ Kirigami.ApplicationWindow {
 
     Component.onCompleted: systemUnitsAction.trigger();
 
-    Connections {
-        target: Editor
-
-        function onSystemUnitSaved(): void {
-            root.showPassiveNotification(
+    function openEditor(file: string, userUnit: bool, systemUnit: bool): void {
+        const page = pageStack.pushDialogLayer(Qt.resolvedUrl("EditorPage.qml"), {
+            file: file,
+            userUnit: userUnit
+        })
+        if (page && systemUnit) {
+            page.saved.connect(() => root.showPassiveNotification(
                 i18nc("@info", "Unit saved. Reload systemd to apply the new definition. Running services may also need a restart."),
                 "long",
                 i18nc("@action:button", "Reload systemd"),
                 () => Controller.executeSystemDaemonAction("Reload")
-            )
-        }
-
-        function onErrorOccurred(error: string): void {
-            root.showPassiveNotification(error)
+            ))
         }
     }
 

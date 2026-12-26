@@ -11,14 +11,16 @@ class Editor : public QObject
 {
     Q_OBJECT
     QML_ELEMENT
-    QML_SINGLETON
 
 public:
     explicit Editor(QObject *parent = nullptr);
 
-    Q_INVOKABLE void openEditor(const QString &file, QWindow *parentWindow, bool userUnit = false);
+    Q_INVOKABLE void load(const QString &file);
+    Q_INVOKABLE void saveUserUnit(const QString &file, const QString &contents);
+    Q_INVOKABLE void save(const QString &file, const QString &contents, QWindow *parentWindow);
 
 Q_SIGNALS:
-    void systemUnitSaved();
+    void loaded(const QString &contents);
+    void saved();
     void errorOccurred(const QString &error);
 };

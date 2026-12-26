@@ -9,9 +9,9 @@
 #include <KLocalizedQmlContext>
 #include <KLocalizedString>
 
-#include <QApplication>
 #include <QCommandLineParser>
 #include <QDebug>
+#include <QGuiApplication>
 #include <QIcon>
 #include <QQmlApplicationEngine>
 #include <qdbusmetatype.h>
@@ -22,7 +22,7 @@
 
 int main(int argc, char *argv[])
 {
-    QApplication application(argc, argv);
+    QGuiApplication application(argc, argv);
 
     KCrash::initialize();
 

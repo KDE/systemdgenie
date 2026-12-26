@@ -75,6 +75,7 @@ qt_target_qml_sources(systemdgenie
     QML_FILES
         qml/Main.qml
         qml/ConfigFilesPage.qml
+        qml/EditorPage.qml
         qml/TableDelegate.qml
         qml/TablePage.qml
         qml/UnitsPage.qml
@@ -91,7 +92,7 @@ target_link_libraries(systemdgenie PRIVATE
     KF6::Crash
     KF6::I18n
     KF6::I18nQml
-    KF6::TextEditor
+    KF6::ColorScheme
     KF6::KIOGui
     PkgConfig::JOURNALD
 )
