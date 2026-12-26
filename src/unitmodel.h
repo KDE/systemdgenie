@@ -21,7 +21,9 @@ class UnitModel : public QAbstractTableModel, protected QDBusContext
     Q_OBJECT
     QML_ELEMENT
     Q_PROPERTY(Type type READ type WRITE setType NOTIFY typeChanged)
-    Q_PROPERTY(int activeUnitsCount READ activeUnitsCount NOTIFY unitsRefreshed)
+    Q_PROPERTY(int activeUnitsCount READ activeUnitsCount NOTIFY stateCountsChanged)
+    Q_PROPERTY(int failedUnitsCount READ failedUnitsCount NOTIFY stateCountsChanged)
+    Q_PROPERTY(bool loading READ loading NOTIFY loadingChanged)
     Q_PROPERTY(int count READ rowCount NOTIFY unitsRefreshed)
 
 public:
@@ -64,6 +66,8 @@ public:
     QDBusConnection connection() const;
 
     int activeUnitsCount() const;
+    int failedUnitsCount() const;
+    bool loading() const;
 
     /// Caller take ownership of the returned OrgFreedesktopSystemd1ManagerInterface
     Q_INVOKABLE OrgFreedesktopSystemd1UnitInterface *unitObject(int row);
@@ -80,6 +84,8 @@ Q_SIGNALS:
     void actionFeedback(const QString &message);
     void typeChanged();
     void unitsRefreshed();
+    void stateCountsChanged();
+    void loadingChanged();
     void errorOccurred(const QString &message);
 
 private:
@@ -99,7 +105,7 @@ private:
     Type m_type = Unknown;
     OrgFreedesktopSystemd1ManagerInterface *m_managerIface = nullptr;
     QPointer<OrgFreedesktopSystemd1UnitInterface> m_selectedUnit;
-    int m_activeUnitsCount;
+    bool m_loading = true;
     bool m_refreshing = false;
 };
 

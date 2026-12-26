@@ -96,12 +96,7 @@ void UnitModel::setUnits(const QList<SystemdUnit> &units)
         }
     }
 
-    m_activeUnitsCount = 0;
-    for (const SystemdUnit &unit : units) {
-        if (unit.active_state == "active"_L1) {
-            m_activeUnitsCount++;
-        }
-    }
+    Q_EMIT stateCountsChanged();
     Q_EMIT unitsRefreshed();
 }
 
@@ -503,6 +498,8 @@ void UnitModel::setType(Type type)
     }
 
     if (!m_managerIface) {
+        m_loading = false;
+        Q_EMIT loadingChanged();
         return;
     }
     m_managerIface->Subscribe();
@@ -531,6 +528,10 @@ void UnitModel::slotRefreshUnitsList()
     auto job = new UnitsFetchJob(m_managerIface);
     connect(job, &UnitsFetchJob::finished, this, [this, job](KJob *) {
         m_refreshing = false;
+        if (m_loading) {
+            m_loading = false;
+            Q_EMIT loadingChanged();
+        }
         if (job->error()) {
             Q_EMIT errorOccurred(i18n("Unable to fetch units: %1", job->errorString()));
             return;
@@ -580,6 +581,7 @@ void UnitModel::slotPropertiesChanged(const QString &iface, const QVariantMap &c
     }
 
     if (changed) {
+        Q_EMIT stateCountsChanged();
         const size_t row = std::distance(std::begin(m_units), it);
         Q_EMIT dataChanged(index(row, 0), index(row, columnCount() - 1), {});
     }
@@ -618,6 +620,7 @@ void UnitModel::slotRefreshUnit(const QString &unit)
 
         unitIt->load_state = interface.loadState();
         unitIt->active_state = interface.activeState();
+        Q_EMIT stateCountsChanged();
         unitIt->unit_file_status = interface.unitFileState();
         const size_t row = std::distance(std::begin(m_units), unitIt);
         Q_EMIT dataChanged(index(row, 0), index(row, columnCount() - 1), {});
@@ -632,7 +635,17 @@ void UnitModel::slotUnitFilesChanged()
 
 int UnitModel::activeUnitsCount() const
 {
-    return m_activeUnitsCount;
+    return std::ranges::count(m_units, "active"_L1, &SystemdUnit::active_state);
+}
+
+int UnitModel::failedUnitsCount() const
+{
+    return std::ranges::count(m_units, "failed"_L1, &SystemdUnit::active_state);
+}
+
+bool UnitModel::loading() const
+{
+    return m_loading;
 }
 
 OrgFreedesktopSystemd1UnitInterface *UnitModel::unitObject(int row)
@@ -648,6 +661,7 @@ OrgFreedesktopSystemd1UnitInterface *UnitModel::unitObject(int row)
 
     unit.load_state = interface->loadState();
     unit.active_state = interface->activeState();
+    Q_EMIT stateCountsChanged();
     unit.unit_file_status = interface->unitFileState();
     Q_EMIT dataChanged(index(row, 0), index(row, columnCount() - 1), {});
 

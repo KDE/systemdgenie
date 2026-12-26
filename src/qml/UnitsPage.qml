@@ -28,7 +28,7 @@ TablePage {
         id: sortFilter
 
         function updateFilter(): void {
-            addFilterRegExp(SortFilterUnitModel.ActiveState, checkInactiveUnits.checked ? "^active$" : "");
+            addFilterRegExp(SortFilterUnitModel.ActiveState, failedUnits.checked ? "^failed$" : checkInactiveUnits.checked ? "^active$" : "");
             addFilterRegExp(SortFilterUnitModel.LoadState, checkUnloadedUnits.checked ? "^(?!unloaded$)" : "");
             invalidate();
         }
@@ -36,7 +36,15 @@ TablePage {
 
     actions: [
         Kirigami.Action {
+            id: failedUnits
+            checkable: true
+            icon.name: "emblem-error"
+            text: i18nc("@action:button", "Failed (%1)", root.unitModel.failedUnitsCount)
+            onCheckedChanged: sortFilter.updateFilter()
+        },
+        Kirigami.Action {
             id: checkInactiveUnits
+            enabled: !failedUnits.checked
             checkable: true
             text: i18nc("@option:check", "Hide inactive")
             displayHint: Kirigami.DisplayHint.AlwaysHide
@@ -46,7 +54,7 @@ TablePage {
             id: checkUnloadedUnits
             checkable: true
             text: i18nc("@option:check", "Hide unloaded")
-            enabled: !checkInactiveUnits.checked
+            enabled: !failedUnits.checked && !checkInactiveUnits.checked
             onCheckedChanged: sortFilter.updateFilter();
             displayHint: Kirigami.DisplayHint.AlwaysHide
         },
@@ -240,7 +248,8 @@ TablePage {
         parent: root.tableView
         anchors.centerIn: parent
         width: parent.width - Kirigami.Units.gridUnit * 4
-        text: i18nc("@info:placeholder", "Loading")
+        text: root.unitModel.loading ? i18nc("@info:placeholder", "Loading…")
+                                    : i18nc("@info:placeholder", "No matching units")
         visible: root.tableView.rows === 0
     }
 }
