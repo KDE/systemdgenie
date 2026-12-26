@@ -47,7 +47,7 @@ msgstr "Žurnāla pārvaldnieka iestatījumi"
 #: src/configfilemodel.cpp:25
 #, kde-format
 msgid "Login manager configuration"
-msgstr "Ierakstīšanās pārvaldnieka konfigurācija"
+msgstr "Pierakstīšanās pārvaldnieka konfigurācija"
 
 #: src/configfilemodel.cpp:27
 #, kde-format
@@ -206,7 +206,7 @@ msgstr "<br><b>Attālināts lietotājs:</b> %1"
 #: src/sessionmodel.cpp:126
 #, kde-format
 msgid "<br><b>Service:</b> %1"
-msgstr "<br><b>Serviss:</b> %1"
+msgstr "<br><b>Pakalpojums:</b> %1"
 
 #: src/sessionmodel.cpp:127
 #, kde-format

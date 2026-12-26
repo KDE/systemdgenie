@@ -310,9 +310,7 @@ msgid "Unit State"
 msgstr "Stav jednotky"
 
 #: src/unitmodel.cpp:129
-#, fuzzy, kde-format
-#| msgctxt "@title:column"
-#| msgid "Description"
+#, kde-format
 msgid "Description"
 msgstr "Popis"
 
