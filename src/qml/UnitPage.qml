@@ -26,13 +26,11 @@ FormCard.FormCardPage {
 
     readonly property string unitId: unitObject?.Id ?? ""
     property var serviceStatus: ({})
-    property string logText: ""
 
     function refresh(): void {
         if (unitId.length === 0) {
             return;
         }
-        model.fetchLog(unitId)
         model.refreshServiceStatus(unitId)
     }
 
@@ -40,12 +38,6 @@ FormCard.FormCardPage {
 
     Connections {
         target: root.model
-
-        function onLogFetched(unit: string, entries: list<string>): void {
-            if (unit === root.unitId) {
-                root.logText = entries.join("\n")
-            }
-        }
 
         function onServiceStatusChanged(unit: string, status: var): void {
             if (unit === root.unitId) {
@@ -66,12 +58,6 @@ FormCard.FormCardPage {
             text: i18nc("@action:intoolbar", "Refresh")
             icon.name: "view-refresh"
             onTriggered: root.refresh()
-        },
-        Kirigami.Action {
-            text: i18nc("@action:intoolbar", "Copy logs")
-            icon.name: "edit-copy"
-            enabled: root.logText.length > 0
-            onTriggered: root.model.copyLog(root.logText)
         },
         Kirigami.Action {
             text: i18nc("@action:intoolbar", "Close")
@@ -152,12 +138,41 @@ FormCard.FormCardPage {
     }
 
     FormCard.FormCard {
+        Repeater {
+            model: LogModel {
+                id: logModel
+                unit: root.unitId
+                userUnit: root.model.type === UnitModel.UserUnits
+                maximumCount: 5
+            }
+
+            LogEntryLabel {
+                Layout.fillWidth: true
+                leftPadding: Kirigami.Units.largeSpacing
+                rightPadding: Kirigami.Units.largeSpacing
+                topPadding: Kirigami.Units.smallSpacing
+                bottomPadding: Kirigami.Units.smallSpacing
+            }
+        }
+
         Controls.Label {
             Layout.fillWidth: true
+            visible: logModel.count === 0
             padding: Kirigami.Units.largeSpacing
-            textFormat: Text.PlainText
             wrapMode: Text.Wrap
-            text: root.logText || i18nc("@info:placeholder", "No log entries found")
+            text: logModel.loading ? i18nc("@info:placeholder", "Loading…")
+                                   : logModel.errorMessage || i18nc("@info:placeholder", "No log entries found")
+        }
+
+        FormCard.FormDelegateSeparator {}
+
+        FormCard.FormButtonDelegate {
+            text: i18nc("@action:button", "View Logs")
+            icon.name: "view-list-text-symbolic"
+            onClicked: root.Controls.ApplicationWindow.window.pageStack.pushDialogLayer(Qt.resolvedUrl("LogPage.qml"), {
+                unit: root.unitId,
+                userUnit: root.model.type === UnitModel.UserUnits
+            })
         }
     }
 }

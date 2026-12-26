@@ -8,16 +8,11 @@
 #include <KLocalizedString>
 
 #include <KAuth/ExecuteJob>
-#include <QClipboard>
 #include <QColor>
-#include <QGuiApplication>
 #include <QIcon>
-#include <QScopeGuard>
 #include <QSet>
 #include <QStandardPaths>
-#include <QtConcurrentRun>
 
-#include <systemd/sd-journal.h>
 #include <unistd.h>
 
 #include "job/unitsfetchjob.h"
@@ -25,80 +20,6 @@
 
 using namespace Qt::StringLiterals;
 using namespace std::chrono_literals;
-
-static QStringList lastJrnlEntries(const QString &unit, bool userUnit)
-{
-    QString match1, match2;
-    int r, jflags;
-    QStringList reply;
-    const void *data;
-    size_t length;
-    uint64_t time;
-    sd_journal *journal = nullptr;
-
-    if (userUnit) {
-        match1 = QStringLiteral("USER_UNIT=%1").arg(unit);
-        jflags = (SD_JOURNAL_LOCAL_ONLY | SD_JOURNAL_CURRENT_USER);
-    } else {
-        match1 = QStringLiteral("_SYSTEMD_UNIT=%1").arg(unit);
-        match2 = QStringLiteral("UNIT=%1").arg(unit);
-        jflags = (SD_JOURNAL_LOCAL_ONLY | SD_JOURNAL_SYSTEM);
-    }
-
-    r = sd_journal_open(&journal, jflags);
-    if (r != 0) {
-        qDebug() << "Failed to open journal";
-        return reply;
-    }
-
-    // Ensure the journal is closed on all exit paths.
-    const auto closeJournal = qScopeGuard([journal]() {
-        sd_journal_close(journal);
-    });
-
-    sd_journal_flush_matches(journal);
-
-    r = sd_journal_add_match(journal, match1.toUtf8().constData(), 0);
-    if (r != 0)
-        return reply;
-
-    if (!match2.isEmpty()) {
-        sd_journal_add_disjunction(journal);
-        r = sd_journal_add_match(journal, match2.toUtf8().constData(), 0);
-        if (r != 0)
-            return reply;
-    }
-
-    r = sd_journal_seek_tail(journal);
-    if (r != 0)
-        return reply;
-
-    // Fetch the last 5 entries
-    for (int i = 0; i < 5; ++i) {
-        r = sd_journal_previous(journal);
-        if (r == 1) {
-            QString line;
-
-            // Get the date and time
-            r = sd_journal_get_realtime_usec(journal, &time);
-            if (r == 0) {
-                QDateTime date;
-                date.setMSecsSinceEpoch(time / 1000);
-                line.append(date.toString(QStringLiteral("yyyy.MM.dd hh:mm")));
-            }
-
-            // Get the message itself
-            r = sd_journal_get_data(journal, "MESSAGE", &data, &length);
-            if (r == 0) {
-                line.append(QStringLiteral(": %1").arg(QString::fromUtf8((const char *)data, length).section(QLatin1Char('='), 1)));
-                reply << line;
-            }
-        } else // previous failed, no more entries
-            return reply;
-    }
-
-    return reply;
-}
 
 UnitModel::UnitModel(QObject *parent)
     : QAbstractTableModel(parent)
@@ -291,11 +212,6 @@ QVariant UnitModel::data(const QModelIndex &index, int role) const
     }
 }
 
-void UnitModel::copyLog(const QString &text) const
-{
-    QGuiApplication::clipboard()->setText(text);
-}
-
 void UnitModel::restartService(const QString &unit)
 {
     const auto it = std::ranges::find(m_units, unit, &SystemdUnit::id);
@@ -321,13 +237,6 @@ void UnitModel::refreshServiceStatus(const QString &unit)
             return;
         }
         Q_EMIT serviceStatusChanged(unit, reply.value());
-    });
-}
-
-void UnitModel::fetchLog(const QString &unit)
-{
-    QtConcurrent::run(lastJrnlEntries, unit, m_type == UserUnits).then(this, [this, unit](const QStringList &entries) {
-        Q_EMIT logFetched(unit, entries);
     });
 }
 

@@ -42,6 +42,10 @@ set(systemdgenie_SRCS
     configfilemodel.h
     sessionmodel.cpp
     sessionmodel.h
+    journalreader.cpp
+    journalreader.h
+    logmodel.cpp
+    logmodel.h
     unitobject.cpp
     unitobject.h
     editor.cpp
@@ -73,6 +77,8 @@ qt_target_qml_sources(systemdgenie
         qml/Main.qml
         qml/ConfigFilesPage.qml
         qml/EditorPage.qml
+        qml/LogEntryLabel.qml
+        qml/LogPage.qml
         qml/TableDelegate.qml
         qml/TablePage.qml
         qml/UnitsPage.qml
@@ -82,7 +88,6 @@ qt_target_qml_sources(systemdgenie
 )
 
 target_link_libraries(systemdgenie PRIVATE
-    Qt::Concurrent
     Qt::Quick
     Qt::Qml
     KF6::AuthCore

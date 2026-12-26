@@ -76,9 +76,6 @@ public:
 
     Q_INVOKABLE void refreshServiceStatus(const QString &unit);
     Q_INVOKABLE void restartService(const QString &unit);
-    Q_INVOKABLE void copyLog(const QString &text) const;
-    /// Reads the last log entries in the background and emits logFetched
-    Q_INVOKABLE void fetchLog(const QString &unit);
     Q_INVOKABLE QString unitFile(int row) const;
     Q_INVOKABLE QString unitFileStatus(int row) const;
     /// The drop-in to edit instead of the unit file, or an empty string if the unit file belongs to the administrator or user
@@ -90,7 +87,6 @@ public Q_SLOTS:
 
 Q_SIGNALS:
     void serviceStatusChanged(const QString &unit, const QVariantMap &status);
-    void logFetched(const QString &unit, const QStringList &entries);
     void actionFeedback(const QString &message);
     void typeChanged();
     void unitsRefreshed();
