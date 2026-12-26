@@ -62,7 +62,7 @@ TablePage {
         }
     }
 
-    Kirigami.PromptDialog {
+    Components.MessageDialog {
         id: terminateDialog
 
         property int row: -1
@@ -73,20 +73,21 @@ TablePage {
             return sessionModel.data(sessionModel.index(row, column), Qt.DisplayRole) ?? "";
         }
 
+        dialogType: Components.MessageDialog.Warning
         title: i18nc("@title:window", "Terminate Session")
         subtitle: sessionModel.isCurrentSession(sessionId)
             ? i18nc("@info", "This is your current session. You will be logged out, all your programs will be closed and unsaved work will be lost.")
             : i18nc("@info %1 is a session id, %2 a user name", "All programs in session %1 of %2 will be closed and unsaved work will be lost.", sessionId, userName)
-        standardButtons: Kirigami.Dialog.Cancel
-        customFooterActions: Kirigami.Action {
-            text: i18nc("@action:button", "Terminate")
-            icon.name: "media-playback-stop-symbolic"
-            onTriggered: {
-                // The rows change when another session ends in the meantime
-                if (terminateDialog.row < sessionModel.rowCount() && terminateDialog.value(SessionModel.SessionIdColumn) === terminateDialog.sessionId) {
-                    sessionModel.executeAction(terminateDialog.row, "Terminate", root.Controls.ApplicationWindow.window);
-                }
-                terminateDialog.close();
+        standardButtons: Controls.Dialog.Ok | Controls.Dialog.Cancel
+        onAboutToShow: {
+            const button = standardButton(Controls.Dialog.Ok);
+            button.text = i18nc("@action:button", "Terminate");
+            button.icon.name = "media-playback-stop-symbolic";
+        }
+        onAccepted: {
+            // The rows change when another session ends in the meantime
+            if (row < sessionModel.rowCount() && value(SessionModel.SessionIdColumn) === sessionId) {
+                sessionModel.executeAction(row, "Terminate", root.Controls.ApplicationWindow.window);
             }
         }
     }

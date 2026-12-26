@@ -5,6 +5,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls as Controls
 import org.kde.kirigami as Kirigami
+import org.kde.kirigamiaddons.components as Components
 import org.kde.syntaxhighlighting as SyntaxHighlighting
 import org.kde.systemdgenie
 
@@ -176,31 +177,32 @@ Kirigami.Page {
         }
     }
 
-    Kirigami.PromptDialog {
+    Components.MessageDialog {
         id: unsavedDialog
+        dialogType: Components.MessageDialog.Warning
         title: i18nc("@title:window", "Unsaved Changes")
         subtitle: i18nc("@info", "Do you want to save your changes to %1?", root.editedFile)
-        standardButtons: Kirigami.Dialog.Save | Kirigami.Dialog.Discard | Kirigami.Dialog.Cancel
+        standardButtons: Controls.Dialog.Save | Controls.Dialog.Discard | Controls.Dialog.Cancel
         onAccepted: editor.save(textArea.text, root.Window.window)
         onDiscarded: {
+            unsavedDialog.close();
             root.closeConfirmed = true;
             root.close();
         }
     }
 
-    Kirigami.PromptDialog {
+    Components.MessageDialog {
         id: revertDialog
+        dialogType: Components.MessageDialog.Warning
         title: i18nc("@title:window", "Revert to Original")
         subtitle: i18nc("@info", "This deletes your changes in %1.", root.overrideFile)
-        standardButtons: Kirigami.Dialog.Cancel
-        customFooterActions: Kirigami.Action {
-            text: i18nc("@action:button", "Revert")
-            icon.name: "edit-undo-symbolic"
-            onTriggered: {
-                revertDialog.close();
-                editor.save("", root.Window.window);
-            }
+        standardButtons: Controls.Dialog.Ok | Controls.Dialog.Cancel
+        onAboutToShow: {
+            const button = standardButton(Controls.Dialog.Ok);
+            button.text = i18nc("@action:button", "Revert");
+            button.icon.name = "edit-undo-symbolic";
         }
+        onAccepted: editor.save("", root.Window.window)
     }
 
     footer: Controls.ToolBar {
