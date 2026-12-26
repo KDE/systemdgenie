@@ -7,6 +7,7 @@
 #include <KAuth/ExecuteJob>
 #include <KIO/ApplicationLauncherJob>
 #include <KIO/JobUiDelegateFactory>
+#include <KLocalizedString>
 #include <KService>
 #include <QDBusPendingCall>
 
@@ -45,8 +46,17 @@ void Controller::executeSystemDaemonAction(const QString &method)
     serviceAction.setHelperId(QStringLiteral("org.kde.kcontrol.systemdgenie"));
     serviceAction.setArguments(helperArgs);
 
-    KAuth::ExecuteJob *job = serviceAction.execute();
-    job->exec();
+    const QString target = i18n("System daemon");
+    Q_EMIT actionFeedback(i18n("Sending %1 to %2…", method, target));
+    auto job = serviceAction.execute();
+    connect(job, &KJob::result, this, [this, target, method](KJob *result) {
+        if (result->error()) {
+            Q_EMIT errorOccurred(i18n("%1 on %2 failed: %3", method, target, result->errorString()));
+            return;
+        }
+        Q_EMIT actionFeedback(i18n("%1 accepted for %2", method, target));
+    });
+    job->start();
 }
 
 bool Controller::userDaemonAvailable() const
@@ -59,17 +69,17 @@ void Controller::executeUserDaemonAction(const QString &method)
     if (!userDaemonAvailable()) {
         return;
     }
+    Q_EMIT actionFeedback(i18n("Sending %1 to the user daemon…", method));
     auto call = m_interfaceUser->asyncCallWithArgumentList(method, {});
     auto watcher = new QDBusPendingCallWatcher(call, this);
 
     connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, call, method](QDBusPendingCallWatcher *watcher) {
         watcher->deleteLater();
         if (call.isError()) {
+            Q_EMIT errorOccurred(i18n("%1 on the user daemon failed: %2", method, call.error().message()));
             return;
         }
-        if (QRegularExpression(QStringLiteral("EnableUnitFiles|DisableUnitFiles|MaskUnitFiles|UnmaskUnitFiles")).match(method).hasMatch()) {
-            m_interfaceUser->Reload();
-        }
+        Q_EMIT actionFeedback(i18n("%1 accepted for the user daemon", method));
     });
 }
 

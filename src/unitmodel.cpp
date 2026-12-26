@@ -433,14 +433,15 @@ void UnitModel::executeUnitAction(int row, const QString &method)
     }
 
     if (m_type == UserUnits) {
+        Q_EMIT actionFeedback(i18n("Sending %1 to %2…", method, unit));
         auto pendingReply = m_managerIface->asyncCallWithArgumentList(method, args);
         QDBusPendingCallWatcher *watcher = new QDBusPendingCallWatcher(pendingReply, this);
-        connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher, pendingReply](QDBusPendingCallWatcher *) {
+        connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, watcher, pendingReply, method, unit](QDBusPendingCallWatcher *) {
             if (pendingReply.isError()) {
-                qWarning() << pendingReply.error().message();
-                Q_EMIT errorOccurred(pendingReply.error().message());
+                Q_EMIT errorOccurred(i18n("%1 on %2 failed: %3", method, unit, pendingReply.error().message()));
+            } else {
+                Q_EMIT actionFeedback(i18n("%1 accepted for %2", method, unit));
             }
-            qWarning() << pendingReply.reply();
             watcher->deleteLater();
         });
         return;
@@ -458,14 +459,17 @@ void UnitModel::executeUnitAction(int row, const QString &method)
     serviceAction.setHelperId(QStringLiteral("org.kde.kcontrol.systemdgenie"));
     serviceAction.setArguments(helperArgs);
 
-    KAuth::ExecuteJob *job = serviceAction.execute();
-    job->exec();
-
-    if (!job->exec())
-        Q_EMIT errorOccurred(i18n("Unable to authenticate/execute the action: %1", job->errorString()));
-    else {
-        qDebug() << "DBus action successful.";
-    }
+    const QString target = unit;
+    Q_EMIT actionFeedback(i18n("Sending %1 to %2…", method, target));
+    auto job = serviceAction.execute();
+    connect(job, &KJob::result, this, [this, target, method](KJob *result) {
+        if (result->error()) {
+            Q_EMIT errorOccurred(i18n("%1 on %2 failed: %3", method, target, result->errorString()));
+            return;
+        }
+        Q_EMIT actionFeedback(i18n("%1 accepted for %2", method, target));
+    });
+    job->start();
 }
 
 UnitModel::Type UnitModel::type() const

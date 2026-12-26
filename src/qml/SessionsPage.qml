@@ -13,6 +13,8 @@ TablePage {
 
     model: SessionModel {
         id: sessionModel
+        onActionFeedback: message => root.Controls.ApplicationWindow.window.showPassiveNotification(message)
+        onErrorOccurred: message => root.Controls.ApplicationWindow.window.showPassiveNotification(message, "long")
     }
     delegate: TableDelegate {
         id: delegate

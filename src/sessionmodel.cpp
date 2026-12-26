@@ -256,13 +256,17 @@ void SessionModel::executeAction(int row, const QString &method, QWindow *window
     serviceAction.setArguments(helperArgs);
     serviceAction.setParentWindow(window);
 
-    KAuth::ExecuteJob *job = serviceAction.execute();
-    job->setUiDelegate(KIO::createDefaultJobUiDelegate(KJobUiDelegate::AutoHandlingEnabled, nullptr));
-    job->exec();
-
-    if (!job->exec()) {
-        Q_EMIT errorOccurred(i18n("Unable to authenticate/execute the action: %1", job->errorString()));
-    }
+    const QString target = i18n("Session %1", session.info.sessionId);
+    Q_EMIT actionFeedback(i18n("Sending %1 to %2…", method, target));
+    auto job = serviceAction.execute();
+    connect(job, &KJob::result, this, [this, target, method](KJob *result) {
+        if (result->error()) {
+            Q_EMIT errorOccurred(i18n("%1 on %2 failed: %3", method, target, result->errorString()));
+            return;
+        }
+        Q_EMIT actionFeedback(i18n("%1 accepted for %2", method, target));
+    });
+    job->start();
 }
 
 bool SessionModel::canLock(int row)

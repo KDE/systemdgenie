@@ -60,6 +60,7 @@ public Q_SLOTS:
     void slotRefreshSessionList();
 
 Q_SIGNALS:
+    void actionFeedback(const QString &message);
     void errorOccurred(const QString &text);
     void sessionsRefreshed();
 

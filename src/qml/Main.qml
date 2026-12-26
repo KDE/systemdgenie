@@ -46,13 +46,29 @@ Kirigami.ApplicationWindow {
         }
     }
 
+    Connections {
+        target: Controller
+
+        function onActionFeedback(message: string): void {
+            root.showPassiveNotification(message)
+        }
+
+        function onErrorOccurred(message: string): void {
+            root.showPassiveNotification(message, "long")
+        }
+    }
+
     UnitModel {
         id: systemUnitModel
+        onActionFeedback: message => root.showPassiveNotification(message)
+        onErrorOccurred: message => root.showPassiveNotification(message, "long")
         type: UnitModel.SystemUnits
     }
 
     UnitModel {
         id: userUnitModel
+        onActionFeedback: message => root.showPassiveNotification(message)
+        onErrorOccurred: message => root.showPassiveNotification(message, "long")
         type: UnitModel.UserUnits
     }
 

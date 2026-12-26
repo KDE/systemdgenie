@@ -25,6 +25,10 @@ public:
     bool userDaemonAvailable() const;
     bool canViewLogs() const;
 
+Q_SIGNALS:
+    void errorOccurred(const QString &message);
+    void actionFeedback(const QString &message);
+
 private:
     OrgFreedesktopSystemd1ManagerInterface *const m_interface;
     OrgFreedesktopSystemd1ManagerInterface *m_interfaceUser = nullptr;

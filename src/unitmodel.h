@@ -77,6 +77,7 @@ public Q_SLOTS:
     void slotRefreshUnitsList();
 
 Q_SIGNALS:
+    void actionFeedback(const QString &message);
     void typeChanged();
     void unitsRefreshed();
     void errorOccurred(const QString &message);
