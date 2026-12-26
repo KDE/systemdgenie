@@ -12,15 +12,40 @@ class Editor : public QObject
     Q_OBJECT
     QML_ELEMENT
 
+    Q_PROPERTY(QString file MEMBER m_file REQUIRED)
+    /// Whether the file belongs to the user and can be saved without authentication
+    Q_PROPERTY(bool userUnit MEMBER m_userUnit)
+    /// The contents of the file on disk
+    Q_PROPERTY(QString contents READ contents NOTIFY contentsChanged)
+    Q_PROPERTY(bool loaded READ loaded NOTIFY contentsChanged)
+    Q_PROPERTY(bool saving READ saving NOTIFY savingChanged)
+    Q_PROPERTY(QString errorMessage READ errorMessage NOTIFY errorMessageChanged)
+
 public:
     explicit Editor(QObject *parent = nullptr);
 
-    Q_INVOKABLE void load(const QString &file);
-    Q_INVOKABLE void saveUserUnit(const QString &file, const QString &contents);
-    Q_INVOKABLE void save(const QString &file, const QString &contents, QWindow *parentWindow);
+    [[nodiscard]] QString contents() const;
+    [[nodiscard]] bool loaded() const;
+    [[nodiscard]] bool saving() const;
+    [[nodiscard]] QString errorMessage() const;
+
+    Q_INVOKABLE void load();
+    Q_INVOKABLE void save(const QString &contents, QWindow *parentWindow);
 
 Q_SIGNALS:
-    void loaded(const QString &contents);
+    void contentsChanged();
+    void savingChanged();
+    void errorMessageChanged();
     void saved();
-    void errorOccurred(const QString &error);
+
+private:
+    void setSaving(bool saving);
+    void setErrorMessage(const QString &errorMessage);
+
+    QString m_file;
+    QString m_contents;
+    QString m_errorMessage;
+    bool m_userUnit = false;
+    bool m_loaded = false;
+    bool m_saving = false;
 };

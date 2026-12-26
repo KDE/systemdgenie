@@ -18,6 +18,7 @@ include(KDEGitCommitHooks)
 include(KDEClangFormat)
 include(ECMDeprecationSettings)
 
+include(ECMFindQmlModule)
 include(ECMQmlModule)
 
 set(CMAKE_CXX_STANDARD 20)
@@ -37,6 +38,8 @@ find_package(KF6 REQUIRED COMPONENTS
     ColorScheme
     KIO
 )
+
+ecm_find_qmlmodule(org.kde.syntaxhighlighting)
 
 include(ECMSetupVersion)
 ecm_setup_version(${PROJECT_VERSION}

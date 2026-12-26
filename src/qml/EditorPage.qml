@@ -6,100 +6,110 @@ import QtQuick.Layouts
 import QtQuick.Controls as Controls
 import org.kde.kirigami as Kirigami
 import org.kde.kirigamiaddons.formcard as FormCard
+import org.kde.syntaxhighlighting as SyntaxHighlighting
 import org.kde.systemdgenie
 
 FormCard.FormCardPage {
     id: root
 
     required property string file
-    required property bool userUnit
-    property bool saving: false
-    property bool loaded: false
-    property string originalText: ""
-    property string errorMessage: ""
+    property bool userUnit: false
+
+    readonly property bool modified: editor.loaded && textArea.text !== editor.contents
+
     signal saved()
 
     title: i18nc("@title:window", "Editing %1", file.split("/").pop())
 
-    function save(): void {
-        if (!saveAction.enabled) {
-            return;
-        }
-        errorMessage = "";
-        saving = true;
-        if (userUnit) {
-            editor.saveUserUnit(file, textArea.text);
-        } else {
-            editor.save(file, textArea.text, root.Controls.ApplicationWindow.window);
-        }
+    Component.onCompleted: {
+        editor.load();
+        textArea.cursorPosition = 0;
+        textArea.forceActiveFocus();
     }
-
-    actions: [
-        Kirigami.Action {
-            id: saveAction
-            text: i18nc("@action:button", "Save")
-            icon.name: "document-save"
-            shortcut: StandardKey.Save
-            enabled: root.loaded && !root.saving && textArea.text !== root.originalText
-            onTriggered: root.save()
-        },
-        Kirigami.Action {
-            text: i18nc("@action:button", "Cancel")
-            icon.name: "dialog-cancel"
-            enabled: !root.saving
-            onTriggered: root.Kirigami.PageStack.closeDialog()
-        }
-    ]
 
     Editor {
         id: editor
-        onLoaded: contents => {
-            textArea.text = contents;
-            root.originalText = textArea.text;
-            root.loaded = true;
-            textArea.forceActiveFocus();
-        }
+
+        file: root.file
+        userUnit: root.userUnit
+
         onSaved: {
             root.saved();
             root.Kirigami.PageStack.closeDialog();
         }
-        onErrorOccurred: error => {
-            root.saving = false;
-            root.errorMessage = error;
-        }
     }
 
-    Component.onCompleted: editor.load(file)
+    SyntaxHighlighting.SyntaxHighlighter {
+        textEdit: textArea
+        repository: SyntaxHighlighting.Repository
+        definition: root.file.endsWith(".conf") ? "INI Files" : "systemd unit"
+    }
+
+    Shortcut {
+        sequences: [StandardKey.Save]
+        enabled: saveButton.enabled
+        onActivated: saveButton.clicked()
+    }
+
+    header: Kirigami.InlineMessage {
+        position: Kirigami.InlineMessage.Position.Header
+        type: Kirigami.MessageType.Error
+        text: editor.errorMessage
+        visible: text.length > 0
+    }
+
+    FormCard.FormHeader {
+        id: pathHeader
+        title: root.file
+    }
 
     FormCard.FormCard {
-        FormCard.FormTextDelegate {
-            id: pathDelegate
-            text: root.file
-        }
+        id: card
 
-        Kirigami.InlineMessage {
-            id: errorBanner
-            Layout.fillWidth: true
-            type: Kirigami.MessageType.Error
-            visible: root.errorMessage.length > 0
-            text: root.errorMessage
-        }
-
-        FormCard.FormDelegateSeparator {}
+        Layout.preferredHeight: Math.max(Kirigami.Units.gridUnit * 8,
+            root.flickable.height - pathHeader.height - root.topPadding - root.bottomPadding)
 
         Controls.ScrollView {
             Layout.fillWidth: true
-            Layout.preferredHeight: Math.max(Kirigami.Units.gridUnit * 8,
-                root.height - pathDelegate.height - errorBanner.height - Kirigami.Units.gridUnit * 2)
-            contentWidth: availableWidth
+            Layout.fillHeight: true
 
             Controls.TextArea {
                 id: textArea
+
+                text: editor.contents
                 textFormat: TextEdit.PlainText
                 wrapMode: TextEdit.Wrap
-                font.family: "monospace"
-                selectByMouse: true
-                readOnly: !root.loaded || root.saving
+                font: Kirigami.Theme.fixedWidthFont
+                readOnly: !editor.loaded || editor.saving
+                background: null
+
+                Accessible.name: root.title
+            }
+        }
+    }
+
+    footer: Controls.ToolBar {
+        position: Controls.ToolBar.Footer
+
+        contentItem: Controls.DialogButtonBox {
+            padding: 0
+            background: null
+
+            Controls.Button {
+                id: saveButton
+                text: i18nc("@action:button", "Save")
+                icon.name: "document-save-symbolic"
+                enabled: root.modified && !editor.saving
+                onClicked: editor.save(textArea.text, root.Window.window)
+                Controls.DialogButtonBox.buttonRole: Controls.DialogButtonBox.ApplyRole
+            }
+
+            Controls.Button {
+                text: i18nc("@action:button", "Cancel")
+                icon.name: "dialog-cancel-symbolic"
+                enabled: !editor.saving
+                onClicked: root.Kirigami.PageStack.closeDialog()
+                Controls.DialogButtonBox.buttonRole: Controls.DialogButtonBox.RejectRole
             }
         }
     }

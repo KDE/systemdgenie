@@ -6,51 +6,102 @@
 #include <KAuth/Action>
 #include <KAuth/ExecuteJob>
 #include <KLocalizedString>
+
 #include <QFile>
 #include <QSaveFile>
+
+using namespace Qt::StringLiterals;
 
 Editor::Editor(QObject *parent)
     : QObject(parent)
 {
 }
 
-void Editor::load(const QString &file)
+QString Editor::contents() const
 {
-    QFile input(file);
-    if (!input.open(QIODevice::ReadOnly | QIODevice::Text)) {
-        Q_EMIT errorOccurred(i18n("Unable to open %1: %2", file, input.errorString()));
-        return;
-    }
-    const auto contents = input.readAll();
-    if (input.error() != QFileDevice::NoError) {
-        Q_EMIT errorOccurred(i18n("Unable to read %1: %2", file, input.errorString()));
-        return;
-    }
-    Q_EMIT loaded(QString::fromUtf8(contents));
+    return m_contents;
 }
 
-void Editor::saveUserUnit(const QString &file, const QString &contents)
+bool Editor::loaded() const
 {
-    QSaveFile output(file);
-    const auto bytes = contents.toUtf8();
-    if (!output.open(QIODevice::WriteOnly) || output.write(bytes) != bytes.size() || !output.commit()) {
-        Q_EMIT errorOccurred(i18n("Unable to save %1: %2", file, output.errorString()));
-        return;
-    }
-    Q_EMIT saved();
+    return m_loaded;
 }
 
-void Editor::save(const QString &file, const QString &contents, QWindow *parentWindow)
+bool Editor::saving() const
 {
-    KAuth::Action action(QStringLiteral("org.kde.kcontrol.systemdgenie.saveunitfile"));
-    action.setHelperId(QStringLiteral("org.kde.kcontrol.systemdgenie"));
+    return m_saving;
+}
+
+QString Editor::errorMessage() const
+{
+    return m_errorMessage;
+}
+
+void Editor::setSaving(bool saving)
+{
+    if (m_saving == saving) {
+        return;
+    }
+    m_saving = saving;
+    Q_EMIT savingChanged();
+}
+
+void Editor::setErrorMessage(const QString &errorMessage)
+{
+    if (m_errorMessage == errorMessage) {
+        return;
+    }
+    m_errorMessage = errorMessage;
+    Q_EMIT errorMessageChanged();
+}
+
+void Editor::load()
+{
+    QFile file(m_file);
+    if (!file.open(QIODevice::ReadOnly)) {
+        setErrorMessage(i18n("Unable to open %1: %2", m_file, file.errorString()));
+        return;
+    }
+    const QByteArray data = file.readAll();
+    if (file.error() != QFileDevice::NoError) {
+        setErrorMessage(i18n("Unable to read %1: %2", m_file, file.errorString()));
+        return;
+    }
+
+    m_contents = QString::fromUtf8(data);
+    m_loaded = true;
+    Q_EMIT contentsChanged();
+}
+
+void Editor::save(const QString &contents, QWindow *parentWindow)
+{
+    if (!m_loaded || m_saving) {
+        return;
+    }
+    setErrorMessage({});
+
+    if (m_userUnit) {
+        QSaveFile file(m_file);
+        const QByteArray data = contents.toUtf8();
+        if (!file.open(QIODevice::WriteOnly) || file.write(data) != data.size() || !file.commit()) {
+            setErrorMessage(i18n("Unable to save %1: %2", m_file, file.errorString()));
+            return;
+        }
+        Q_EMIT saved();
+        return;
+    }
+
+    KAuth::Action action(u"org.kde.kcontrol.systemdgenie.saveunitfile"_s);
+    action.setHelperId(u"org.kde.kcontrol.systemdgenie"_s);
     action.setParentWindow(parentWindow);
-    action.setArguments({{QStringLiteral("file"), file}, {QStringLiteral("contents"), contents}});
+    action.setArguments({{u"file"_s, m_file}, {u"contents"_s, contents}});
 
+    setSaving(true);
     auto job = action.execute();
-    connect(job, &KJob::result, this, [this, file](KJob *result) {
-        if (result->error()) {
-            Q_EMIT errorOccurred(i18n("Unable to save %1: %2", file, result->errorString()));
+    connect(job, &KJob::result, this, [this](KJob *job) {
+        setSaving(false);
+        if (job->error()) {
+            setErrorMessage(i18n("Unable to save %1: %2", m_file, job->errorString()));
             return;
         }
         Q_EMIT saved();
