@@ -8,7 +8,9 @@
 #include <KLocalizedString>
 
 #include <KAuth/ExecuteJob>
+#include <QClipboard>
 #include <QColor>
+#include <QGuiApplication>
 #include <QIcon>
 #include <QScopeGuard>
 
@@ -308,7 +310,7 @@ QVariant UnitModel::data(const QModelIndex &index, int role) const
         } else {
             for (int i = log.count() - 1; i >= 0; --i) {
                 if (!log.at(i).isEmpty())
-                    toolTipText.append(QStringLiteral("<br>%1").arg(log.at(i)));
+                    toolTipText.append(QStringLiteral("<br>%1").arg(log.at(i).toHtmlEscaped()));
             }
         }
 
@@ -319,6 +321,39 @@ QVariant UnitModel::data(const QModelIndex &index, int role) const
     default:
         return QVariant();
     }
+}
+
+void UnitModel::copyLog(const QString &text) const
+{
+    QGuiApplication::clipboard()->setText(text);
+}
+
+void UnitModel::restartService(const QString &unit)
+{
+    const auto it = std::ranges::find(m_units, unit, &SystemdUnit::id);
+    if (it != m_units.cend()) {
+        executeUnitAction(it - m_units.begin(), u"RestartUnit"_s);
+    }
+}
+
+void UnitModel::refreshServiceStatus(const QString &unit)
+{
+    const auto it = std::ranges::find(m_units, unit, &SystemdUnit::id);
+    if (it == m_units.cend() || it->unit_path.path().isEmpty() || !unit.endsWith(".service"_L1)) {
+        return;
+    }
+    auto message = QDBusMessage::createMethodCall(u"org.freedesktop.systemd1"_s, it->unit_path.path(), u"org.freedesktop.DBus.Properties"_s, u"GetAll"_s);
+    message << u"org.freedesktop.systemd1.Service"_s;
+    auto watcher = new QDBusPendingCallWatcher(m_connection.asyncCall(message), this);
+    connect(watcher, &QDBusPendingCallWatcher::finished, this, [this, unit](QDBusPendingCallWatcher *call) {
+        const QDBusPendingReply<QVariantMap> reply = *call;
+        call->deleteLater();
+        if (reply.isError()) {
+            Q_EMIT errorOccurred(i18n("Unable to read %1: %2", unit, reply.error().message()));
+            return;
+        }
+        Q_EMIT serviceStatusChanged(unit, reply.value());
+    });
 }
 
 QStringList UnitModel::lastJrnlEntries(const QString &unit) const
@@ -382,24 +417,10 @@ QStringList UnitModel::lastJrnlEntries(const QString &unit) const
                 line.append(date.toString(QStringLiteral("yyyy.MM.dd hh:mm")));
             }
 
-            // Color messages according to priority
-            r = sd_journal_get_data(journal, "PRIORITY", &data, &length);
-            if (r == 0) {
-                int prio = QString::fromUtf8((const char *)data, length).section(QLatin1Char('='), 1).toInt();
-                if (prio <= 3)
-                    line.append(QStringLiteral("<span style='color:tomato;'>"));
-                else if (prio == 4)
-                    line.append(QStringLiteral("<span style='color:khaki;'>"));
-                else
-                    line.append(QStringLiteral("<span style='color:palegreen;'>"));
-            }
-
             // Get the message itself
             r = sd_journal_get_data(journal, "MESSAGE", &data, &length);
             if (r == 0) {
-                line.append(QStringLiteral(": %1</span>").arg(QString::fromUtf8((const char *)data, length).section(QLatin1Char('='), 1)));
-                if (line.length() > 195)
-                    line = QStringLiteral("%1...</span>").arg(line.left(195));
+                line.append(QStringLiteral(": %1").arg(QString::fromUtf8((const char *)data, length).section(QLatin1Char('='), 1)));
                 reply << line;
             }
         } else // previous failed, no more entries

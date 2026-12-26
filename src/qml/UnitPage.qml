@@ -24,13 +24,57 @@ FormCard.FormCardPage {
 
     Kirigami.ColumnView.fillWidth: false
 
-    actions: Kirigami.Action {
-        text: i18nc("@action:intoolbar", "Close")
-        icon.name: 'dialog-close-symbolic'
-        displayHint: Kirigami.DisplayHint.IconOnly
+    readonly property string unitId: unitObject?.Id ?? ""
+    property var serviceStatus: ({})
+    property string logText: ""
 
-        onTriggered: root.Controls.ApplicationWindow.window.pageStack.pop()
+    function refresh(): void {
+        if (unitId.length === 0) {
+            return;
+        }
+        logText = model.lastJrnlEntries(unitId).join("\n")
+        model.refreshServiceStatus(unitId)
     }
+
+    Component.onCompleted: refresh()
+
+    Connections {
+        target: root.model
+
+        function onServiceStatusChanged(unit: string, status: var): void {
+            if (unit === root.unitId) {
+                root.serviceStatus = status
+            }
+        }
+    }
+
+    actions: [
+        Kirigami.Action {
+            text: i18nc("@action:intoolbar", "Restart")
+            icon.name: "view-refresh"
+            visible: root.unitId.endsWith(".service")
+            enabled: root.unitObject?.CanRestart ?? false
+            onTriggered: root.model.restartService(root.unitId)
+        },
+        Kirigami.Action {
+            text: i18nc("@action:intoolbar", "Refresh")
+            icon.name: "view-refresh"
+            onTriggered: root.refresh()
+        },
+        Kirigami.Action {
+            text: i18nc("@action:intoolbar", "Copy logs")
+            icon.name: "edit-copy"
+            enabled: root.logText.length > 0
+            onTriggered: root.model.copyLog(root.logText)
+        },
+        Kirigami.Action {
+            text: i18nc("@action:intoolbar", "Close")
+            icon.name: 'dialog-close-symbolic'
+            displayHint: Kirigami.DisplayHint.IconOnly
+
+            onTriggered: root.Controls.ApplicationWindow.window.pageStack.pop()
+        }
+    ]
 
     FormCard.FormHeader {
         title: i18nc("@title:group", "Information")
@@ -71,17 +115,43 @@ FormCard.FormCardPage {
         }
 
         FormCard.FormTextDelegate {
-            readonly property int enterTimestamp: unitObject ? unitObject.ActiveEnterTimestamp : 0
+            readonly property double enterTimestamp: unitObject ? unitObject.ActiveEnterTimestamp : 0
             text: i18nc("@label", "Activated:")
-            description: enterTimestamp === 0 ? i18nc("invalid", "n/a") : Date(enterTimestamp).toLocaleString()
+            description: enterTimestamp === 0 ? i18nc("invalid", "n/a") : new Date(enterTimestamp / 1000).toLocaleString()
         }
 
         FormCard.FormDelegateSeparator {}
 
         FormCard.FormTextDelegate {
-            readonly property int timestamp: unitObject ? unitObject.InactiveEnterTimestamp : 0
-            text: i18nc("@label", "Desactivated:")
-            description: timestamp === 0 ? i18nc("invalid", "n/a") : Date(timestamp).toLocaleString()
+            readonly property double timestamp: unitObject ? unitObject.InactiveEnterTimestamp : 0
+            text: i18nc("@label", "Deactivated:")
+            description: timestamp === 0 ? i18nc("invalid", "n/a") : new Date(timestamp / 1000).toLocaleString()
+        }
+    }
+
+    FormCard.FormHeader {
+        title: i18nc("@title:group", "Service status")
+        visible: root.unitId.endsWith(".service")
+    }
+
+    FormCard.FormCard {
+        visible: root.unitId.endsWith(".service")
+
+        FormCard.FormTextDelegate {
+            text: i18nc("@label", "State:")
+            description: root.unitObject?.ActiveState ?? ""
+        }
+
+        FormCard.FormTextDelegate {
+            text: i18nc("@label", "Result:")
+            description: root.serviceStatus.Result ?? ""
+            visible: description.length > 0
+        }
+
+        FormCard.FormTextDelegate {
+            text: i18nc("@label", "Main process exit status:")
+            visible: root.serviceStatus.ExecMainCode > 0
+            description: String(root.serviceStatus.ExecMainStatus ?? "")
         }
     }
 
@@ -90,11 +160,12 @@ FormCard.FormCardPage {
     }
 
     FormCard.FormCard {
-        FormCard.FormTextDelegate {
-            readonly property var entries: unitObject ? root.model.lastJrnlEntries(unitObject.Id) : [];
-
-            text: ''
-            description: entries.join('<br />');
+        Controls.Label {
+            Layout.fillWidth: true
+            padding: Kirigami.Units.largeSpacing
+            textFormat: Text.PlainText
+            wrapMode: Text.Wrap
+            text: root.logText || i18nc("@info:placeholder", "No log entries found")
         }
     }
 }
