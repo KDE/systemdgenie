@@ -11,6 +11,8 @@ import org.kde.systemdgenie
 TablePage {
     id: root
 
+    readonly property int currentRow: tableView.currentRow
+
     model: SessionModel {
         id: sessionModel
         onActionFeedback: message => root.Controls.ApplicationWindow.window.showPassiveNotification(message)
