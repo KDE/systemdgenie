@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: kcmsystemd\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-25 01:07+0000\n"
+"POT-Creation-Date: 2026-12-27 01:07+0000\n"
 "PO-Revision-Date: 2026-10-10 13:47+0200\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
@@ -94,30 +94,56 @@ msgstr ""
 "Izvršni fajl K‑centra-pomoći nije nađen u putanji. Instalirajte K‑centar-"
 "pomoći da biste vidjeli uputne stranice."
 
-#: src/editor.cpp:36
-#, kde-format
-msgid "Editing %1"
-msgstr "Uređivanje %1"
+#: src/controller.cpp:49
+#, fuzzy, kde-format
+#| msgid "systemdGenie"
+msgid "System daemon"
+msgstr "systemdGenie"
 
-#: src/editor.cpp:46
+#: src/controller.cpp:50 src/sessionmodel.cpp:260
 #, kde-format
-msgctxt "Editing file: <path to the edited file>"
-msgid "Editing file: <code>%1</code>"
-msgstr "Uređivanje fajla: <code>%1</code>"
-
-#: src/editor.cpp:71
-#, kde-format
-msgid ""
-"Failed to open the unit file:\n"
-"%1"
+msgid "Sending %1 to %2…"
 msgstr ""
-"Ne mogu da otvorim fajl jedinice:\n"
-"%1"
 
-#: src/editor.cpp:92 src/sessionmodel.cpp:265 src/unitmodel.cpp:465
+#: src/controller.cpp:54 src/sessionmodel.cpp:264
 #, kde-format
-msgid "Unable to authenticate/execute the action: %1"
-msgstr "Ne mogu da autentifikujem/izvršim radnju: %1"
+msgid "%1 on %2 failed: %3"
+msgstr ""
+
+#: src/controller.cpp:57 src/sessionmodel.cpp:267
+#, kde-format
+msgid "%1 accepted for %2"
+msgstr ""
+
+#: src/controller.cpp:72
+#, kde-format
+msgid "Sending %1 to the user daemon…"
+msgstr ""
+
+#: src/controller.cpp:79
+#, kde-format
+msgid "%1 on the user daemon failed: %2"
+msgstr ""
+
+#: src/controller.cpp:82
+#, kde-format
+msgid "%1 accepted for the user daemon"
+msgstr ""
+
+#: src/editor.cpp:67
+#, kde-format
+msgid "Unable to open %1: %2"
+msgstr ""
+
+#: src/editor.cpp:72 src/unitmodel.cpp:236
+#, kde-format
+msgid "Unable to read %1: %2"
+msgstr ""
+
+#: src/editor.cpp:91 src/editor.cpp:108
+#, kde-format
+msgid "Unable to save %1: %2"
+msgstr ""
 
 #: src/main.cpp:34
 #, kde-format
@@ -156,6 +182,598 @@ msgstr "Carl Schwan"
 #, kde-format
 msgid "Maintainer"
 msgstr "Održavalac"
+
+#: src/qml/ConfigFilesPage.qml:36
+#, fuzzy, kde-format
+#| msgid "Systemd daemon configuration"
+msgctxt "@action:intoolbar"
+msgid "Open Configuration"
+msgstr "Postava demona systemd‑a"
+
+#: src/qml/ConfigFilesPage.qml:41
+#, kde-format
+msgctxt "@action:intoolbar"
+msgid "Open Manual"
+msgstr ""
+
+#: src/qml/ConfigFilesPage.qml:52
+#, kde-format
+msgid "Open Man Page"
+msgstr ""
+
+#: src/qml/ConfigFilesPage.qml:61
+#, fuzzy, kde-format
+#| msgid "Systemd daemon configuration"
+msgctxt "@action"
+msgid "Open Configuration"
+msgstr "Postava demona systemd‑a"
+
+#: src/qml/EditorPage.qml:38
+#, fuzzy, kde-format
+#| msgid "Editing %1"
+msgctxt "@title:window"
+msgid "Editing %1"
+msgstr "Uređivanje %1"
+
+#: src/qml/EditorPage.qml:123
+#, fuzzy, kde-format
+#| msgctxt "NAME OF TRANSLATORS"
+#| msgid "Your names"
+msgctxt "@title:group"
+msgid "Your changes: %1"
+msgstr "Nemanja Hiršl"
+
+#: src/qml/EditorPage.qml:135
+#, kde-format
+msgctxt "@info:placeholder"
+msgid ""
+"Only add the settings you want to change, below their section name, for "
+"example [Service]."
+msgstr ""
+
+#: src/qml/EditorPage.qml:157
+#, kde-format
+msgctxt "@title:group"
+msgid "Original (read-only): %1"
+msgstr ""
+
+#: src/qml/EditorPage.qml:184
+#, kde-format
+msgctxt "@title:window"
+msgid "Unsaved Changes"
+msgstr ""
+
+#: src/qml/EditorPage.qml:185
+#, kde-format
+msgctxt "@info"
+msgid "Do you want to save your changes to %1?"
+msgstr ""
+
+#: src/qml/EditorPage.qml:198
+#, kde-format
+msgctxt "@title:window"
+msgid "Revert to Original"
+msgstr ""
+
+#: src/qml/EditorPage.qml:199
+#, kde-format
+msgctxt "@info"
+msgid "This deletes your changes in %1."
+msgstr ""
+
+#: src/qml/EditorPage.qml:203
+#, kde-format
+msgctxt "@action:button"
+msgid "Revert"
+msgstr ""
+
+#: src/qml/EditorPage.qml:217
+#, kde-format
+msgctxt "@action:button"
+msgid "Revert to Original…"
+msgstr ""
+
+#: src/qml/EditorPage.qml:227
+#, kde-format
+msgctxt "@action:button"
+msgid "Save"
+msgstr ""
+
+#: src/qml/EditorPage.qml:235
+#, kde-format
+msgctxt "@action:button"
+msgid "Cancel"
+msgstr ""
+
+#: src/qml/LogPage.qml:16
+#, kde-format
+msgctxt "@title:window"
+msgid "Logs of %1"
+msgstr ""
+
+#: src/qml/LogPage.qml:22
+#, kde-format
+msgctxt "@action:intoolbar"
+msgid "Copy Logs"
+msgstr ""
+
+#: src/qml/LogPage.qml:69 src/qml/UnitPage.qml:166 src/qml/UnitsPage.qml:252
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Loading…"
+msgstr ""
+
+#: src/qml/LogPage.qml:69 src/qml/UnitPage.qml:167
+#, fuzzy, kde-format
+#| msgid "<br><i>No log entries found for this unit.</i>"
+msgctxt "@info:placeholder"
+msgid "No log entries found"
+msgstr "<br/><i>Nisu nađeni unosi dnevnika za ovu jedinicu.</i>"
+
+#: src/qml/Main.qml:50
+#, kde-format
+msgctxt "@info"
+msgid ""
+"Unit saved. Reload systemd to apply the new definition. Running services may "
+"also need a restart."
+msgstr ""
+
+#: src/qml/Main.qml:52
+#, kde-format
+msgctxt "@action:button"
+msgid "Reload systemd"
+msgstr ""
+
+#: src/qml/Main.qml:59 src/qml/UnitPage.qml:173
+#, kde-format
+msgctxt "@action:button"
+msgid "View Logs"
+msgstr ""
+
+#: src/qml/Main.qml:105
+#, kde-format
+msgctxt "@action:button"
+msgid "System Units"
+msgstr ""
+
+#: src/qml/Main.qml:118
+#, kde-format
+msgctxt "@action:button"
+msgid "User Units"
+msgstr ""
+
+#: src/qml/Main.qml:131
+#, kde-format
+msgctxt "@action:button"
+msgid "Config Files"
+msgstr ""
+
+#: src/qml/Main.qml:142
+#, fuzzy, kde-format
+#| msgid "Session ID"
+msgctxt "@action:button"
+msgid "Sessions"
+msgstr "ID sesije"
+
+#: src/qml/Main.qml:152
+#, fuzzy, kde-format
+#| msgctxt "@title:column (name of the timer)"
+#| msgid "Timer"
+msgctxt "@action:button"
+msgid "Timers"
+msgstr "odbrojavač"
+
+#: src/qml/Main.qml:215
+#, kde-format
+msgctxt "@action:button"
+msgid "Open Menu"
+msgstr ""
+
+#: src/qml/Main.qml:222
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Reload systemd"
+msgstr ""
+
+#: src/qml/Main.qml:228
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Re-execute systemd"
+msgstr ""
+
+#: src/qml/Main.qml:234
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Reload user systemd"
+msgstr ""
+
+#: src/qml/Main.qml:241
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Re-execute user systemd"
+msgstr ""
+
+#: src/qml/Main.qml:248
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "View Logs"
+msgstr ""
+
+#: src/qml/Main.qml:259
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "About %1"
+msgstr ""
+
+#: src/qml/Main.qml:265
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "About KDE"
+msgstr ""
+
+#: src/qml/SessionsPage.qml:39
+#, fuzzy, kde-format
+#| msgctxt "@title:column (name of the service activated by the timer)"
+#| msgid "Activates"
+msgctxt "@action"
+msgid "Activate Session"
+msgstr "aktivira"
+
+#: src/qml/SessionsPage.qml:47
+#, kde-format
+msgctxt "@action"
+msgid "Terminate Session"
+msgstr ""
+
+#: src/qml/SessionsPage.qml:60
+#, fuzzy, kde-format
+#| msgid "Session ID"
+msgctxt "@action"
+msgid "Lock Session"
+msgstr "ID sesije"
+
+#: src/qml/SessionsPage.qml:78
+#, kde-format
+msgctxt "@title:window"
+msgid "Terminate Session"
+msgstr ""
+
+#: src/qml/SessionsPage.qml:80
+#, kde-format
+msgctxt "@info"
+msgid ""
+"This is your current session. You will be logged out, all your programs will "
+"be closed and unsaved work will be lost."
+msgstr ""
+
+#: src/qml/SessionsPage.qml:81
+#, kde-format
+msgctxt "@info %1 is a session id, %2 a user name"
+msgid ""
+"All programs in session %1 of %2 will be closed and unsaved work will be "
+"lost."
+msgstr ""
+
+#: src/qml/SessionsPage.qml:85
+#, kde-format
+msgctxt "@action:button"
+msgid "Terminate"
+msgstr ""
+
+#: src/qml/TimersPage.qml:33
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Loading"
+msgstr ""
+
+#: src/qml/UnitPage.qml:54
+#, kde-format
+msgctxt "@action:intoolbar"
+msgid "Restart"
+msgstr ""
+
+#: src/qml/UnitPage.qml:61
+#, kde-format
+msgctxt "@action:intoolbar"
+msgid "Refresh"
+msgstr ""
+
+#: src/qml/UnitPage.qml:66
+#, kde-format
+msgctxt "@action:intoolbar"
+msgid "Close"
+msgstr ""
+
+#: src/qml/UnitPage.qml:75
+#, kde-format
+msgctxt "@title:group"
+msgid "Information"
+msgstr ""
+
+#: src/qml/UnitPage.qml:82
+#, fuzzy, kde-format
+#| msgctxt "@title:column"
+#| msgid "Description"
+msgctxt "@label"
+msgid "Description:"
+msgstr "opis"
+
+#: src/qml/UnitPage.qml:88
+#, fuzzy, kde-format
+#| msgid "<b>Unit file: </b>"
+msgctxt "@label"
+msgid "Unit file:"
+msgstr "<b>Fajl jedinice: </b>"
+
+#: src/qml/UnitPage.qml:94
+#, fuzzy, kde-format
+#| msgid "<br><b>Source path: </b>%1"
+msgctxt "@label"
+msgid "Source path:"
+msgstr "<br/><b>Izvorna putanja: </b>%1"
+
+#: src/qml/UnitPage.qml:101
+#, fuzzy, kde-format
+#| msgctxt "@title:column (name of the service activated by the timer)"
+#| msgid "Activates"
+msgctxt "@label"
+msgid "Activated:"
+msgstr "aktivira"
+
+#: src/qml/UnitPage.qml:102 src/qml/UnitPage.qml:108 src/timermodel.cpp:86
+#: src/timermodel.cpp:91 src/timermodel.cpp:96 src/timermodel.cpp:101
+#, kde-format
+msgctxt "invalid"
+msgid "n/a"
+msgstr "n/d"
+
+#: src/qml/UnitPage.qml:107
+#, fuzzy, kde-format
+#| msgid "<br><b>Deactivated: </b>"
+msgctxt "@label"
+msgid "Deactivated:"
+msgstr "<br/><b>Deaktivirana: </b>"
+
+#: src/qml/UnitPage.qml:113
+#, kde-format
+msgctxt "@title:group"
+msgid "Service status"
+msgstr ""
+
+#: src/qml/UnitPage.qml:122
+#, fuzzy, kde-format
+#| msgid "State"
+msgctxt "@label"
+msgid "State:"
+msgstr "stanje"
+
+#: src/qml/UnitPage.qml:127
+#, kde-format
+msgctxt "@label"
+msgid "Result:"
+msgstr ""
+
+#: src/qml/UnitPage.qml:133
+#, kde-format
+msgctxt "@label"
+msgid "Main process exit status:"
+msgstr ""
+
+#: src/qml/UnitPage.qml:140
+#, fuzzy, kde-format
+#| msgid "<hr><b>Last log entries:</b>"
+msgctxt "@title:group"
+msgid "Last log entries"
+msgstr "<hr/><b>Posljednji unosi dnevnika:</b>"
+
+#: src/qml/UnitsPage.qml:43
+#, kde-format
+msgctxt "@action:button"
+msgid "Failed (%1)"
+msgstr ""
+
+#: src/qml/UnitsPage.qml:50
+#, kde-format
+msgctxt "@option:check"
+msgid "Hide inactive"
+msgstr ""
+
+#: src/qml/UnitsPage.qml:57
+#, kde-format
+msgctxt "@option:check"
+msgid "Hide unloaded"
+msgstr ""
+
+#: src/qml/UnitsPage.qml:65
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "All"
+msgstr ""
+
+#: src/qml/UnitsPage.qml:66
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Services"
+msgstr ""
+
+#: src/qml/UnitsPage.qml:67
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Automounts"
+msgstr ""
+
+#: src/qml/UnitsPage.qml:68
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Devices"
+msgstr ""
+
+#: src/qml/UnitsPage.qml:69
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Mounts"
+msgstr ""
+
+#: src/qml/UnitsPage.qml:70
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Paths"
+msgstr ""
+
+#: src/qml/UnitsPage.qml:71
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Scopes"
+msgstr ""
+
+#: src/qml/UnitsPage.qml:72
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Slices"
+msgstr ""
+
+#: src/qml/UnitsPage.qml:73
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Sockets"
+msgstr ""
+
+#: src/qml/UnitsPage.qml:74
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Swaps"
+msgstr ""
+
+#: src/qml/UnitsPage.qml:75
+#, kde-format
+msgctxt "@item:inlistbox"
+msgid "Targets"
+msgstr ""
+
+#: src/qml/UnitsPage.qml:76
+#, fuzzy, kde-format
+#| msgctxt "@title:column (name of the timer)"
+#| msgid "Timer"
+msgctxt "@item:inlistbox"
+msgid "Timers"
+msgstr "odbrojavač"
+
+#: src/qml/UnitsPage.qml:100
+#, kde-format
+msgctxt "@action:intoolbar"
+msgid "Start"
+msgstr ""
+
+#: src/qml/UnitsPage.qml:105
+#, kde-format
+msgctxt "@action:intoolbar"
+msgid "Stop"
+msgstr ""
+
+#: src/qml/UnitsPage.qml:110
+#, kde-format
+msgctxt "@action:intoolbar"
+msgid "Reload"
+msgstr ""
+
+#: src/qml/UnitsPage.qml:123
+#, kde-format
+msgctxt "First part of 'Total: %1, %2, %3'"
+msgid "1 unit"
+msgid_plural "%1 units"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+
+#: src/qml/UnitsPage.qml:124
+#, kde-format
+msgctxt "Second part of 'Total: %1, %2, %3'"
+msgid "1 active"
+msgid_plural "%1 active"
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+
+#: src/qml/UnitsPage.qml:125
+#, fuzzy, kde-format
+#| msgid " (display %1)"
+msgctxt "Third part of 'Total: %1, %2, %3'"
+msgid "1 displayed"
+msgid_plural "%1 displayed"
+msgstr[0] " (ekran %1)"
+msgstr[1] " (ekran %1)"
+msgstr[2] " (ekran %1)"
+msgstr[3] " (ekran %1)"
+
+#: src/qml/UnitsPage.qml:126
+#, kde-format
+msgctxt "%1 is '%1 units' and %2 is '%2 active' and %3 is '%3 displayed'"
+msgid "Total: %1, %2, %3"
+msgstr ""
+
+#: src/qml/UnitsPage.qml:164
+#, kde-format
+msgctxt "@action"
+msgid "Start Unit"
+msgstr ""
+
+#: src/qml/UnitsPage.qml:172
+#, fuzzy, kde-format
+#| msgid "Unit"
+msgctxt "@action"
+msgid "Stop Unit"
+msgstr "jedinica"
+
+#: src/qml/UnitsPage.qml:180
+#, kde-format
+msgctxt "@action"
+msgid "Restart Unit"
+msgstr ""
+
+#: src/qml/UnitsPage.qml:188
+#, kde-format
+msgctxt "@action"
+msgid "Reload Unit"
+msgstr ""
+
+#: src/qml/UnitsPage.qml:200
+#, kde-format
+msgctxt "@action"
+msgid "Enable Unit"
+msgstr ""
+
+#: src/qml/UnitsPage.qml:209
+#, kde-format
+msgctxt "@action"
+msgid "Disable Unit"
+msgstr ""
+
+#: src/qml/UnitsPage.qml:223
+#, fuzzy, kde-format
+#| msgid "Unit"
+msgctxt "@action"
+msgid "Mask Unit"
+msgstr "jedinica"
+
+#: src/qml/UnitsPage.qml:230
+#, kde-format
+msgctxt "@action"
+msgid "Unmask Unit"
+msgstr ""
+
+#: src/qml/UnitsPage.qml:242
+#, kde-format
+msgctxt "@action"
+msgid "Edit Unit…"
+msgstr ""
+
+#: src/qml/UnitsPage.qml:253
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "No matching units"
+msgstr ""
 
 #: src/sessionmodel.cpp:72
 #, kde-format
@@ -247,116 +865,286 @@ msgstr "<br/><b>Napravljena: </b>"
 msgid "Unable to fetch sessions list: %1"
 msgstr "Ne mogu da dobavim spisak sesija: %1"
 
-#: src/timermodel.cpp:43
+#: src/sessionmodel.cpp:259
+#, fuzzy, kde-format
+#| msgid "Session ID"
+msgid "Session %1"
+msgstr "ID sesije"
+
+#: src/timermodel.cpp:52
 #, kde-format
 msgctxt "@title:column (name of the timer)"
 msgid "Timer"
 msgstr "odbrojavač"
 
-#: src/timermodel.cpp:45
+#: src/timermodel.cpp:54
 #, kde-format
 msgctxt "@title:column (date of the next timer's activation)"
 msgid "Next"
 msgstr "sljedeće"
 
-#: src/timermodel.cpp:47
+#: src/timermodel.cpp:56
 #, kde-format
 msgctxt "@title:column (time left to the next timer's activation)"
 msgid "Left"
 msgstr "preostalo"
 
-#: src/timermodel.cpp:49
+#: src/timermodel.cpp:58
 #, kde-format
 msgctxt "@title:column (date of the previous timer's activation)"
 msgid "Last"
 msgstr "posljednje"
 
-#: src/timermodel.cpp:51
+#: src/timermodel.cpp:60
 #, kde-format
 msgctxt "@title:column (time passed since the previous timer's activation)"
 msgid "Passed"
 msgstr "prošlo"
 
-#: src/timermodel.cpp:53
+#: src/timermodel.cpp:62
 #, kde-format
 msgctxt "@title:column (name of the service activated by the timer)"
 msgid "Activates"
 msgstr "aktivira"
 
-#: src/timermodel.cpp:74 src/timermodel.cpp:99
-#, kde-format
-msgctxt "invalid"
-msgid "n/a"
-msgstr "n/d"
-
-#: src/unitmodel.cpp:121
+#: src/unitmodel.cpp:111
 #, kde-format
 msgid "Unit"
 msgstr "jedinica"
 
-#: src/unitmodel.cpp:123
+#: src/unitmodel.cpp:113
 #, kde-format
 msgid "Load State"
 msgstr "stanje učitavanja"
 
-#: src/unitmodel.cpp:125
+#: src/unitmodel.cpp:115
 #, kde-format
 msgid "Active State"
 msgstr "stanje aktivnosti"
 
-#: src/unitmodel.cpp:127
+#: src/unitmodel.cpp:117
 #, kde-format
 msgid "Unit State"
 msgstr "stanje jedinice"
 
-#: src/unitmodel.cpp:129
+#: src/unitmodel.cpp:119
 #, fuzzy, kde-format
 #| msgctxt "@title:column"
 #| msgid "Description"
 msgid "Description"
 msgstr "opis"
 
-#: src/unitmodel.cpp:247
+#: src/unitmodel.cpp:246
 #, kde-format
-msgid "<b>Description: </b>"
-msgstr "<b>Opis: </b>"
+msgctxt "@info"
+msgid "Starting %1…"
+msgstr ""
+
+#: src/unitmodel.cpp:249
+#, kde-format
+msgctxt "@info"
+msgid "Stopping %1…"
+msgstr ""
 
 #: src/unitmodel.cpp:252
 #, kde-format
-msgid "<br><b>Unit file: </b>%1"
-msgstr "<br/><b>Fajl jedinice: </b>%1"
+msgctxt "@info"
+msgid "Restarting %1…"
+msgstr ""
 
-#: src/unitmodel.cpp:253 src/unitmodel.cpp:300
+#: src/unitmodel.cpp:255
 #, kde-format
-msgid "<br><b>Unit file state: </b>"
-msgstr "<br/><b>Stanje fajla jedinice: </b>"
+msgctxt "@info"
+msgid "Reloading %1…"
+msgstr ""
 
-#: src/unitmodel.cpp:259
+#: src/unitmodel.cpp:258
 #, kde-format
-msgid "<br><b>Source path: </b>%1"
-msgstr "<br/><b>Izvorna putanja: </b>%1"
+msgctxt "@info"
+msgid "Enabling %1…"
+msgstr ""
 
-#: src/unitmodel.cpp:263
+#: src/unitmodel.cpp:261
 #, kde-format
-msgid "<br><b>Activated: </b>"
-msgstr "<br/><b>Aktivirana: </b>"
+msgctxt "@info"
+msgid "Disabling %1…"
+msgstr ""
 
-#: src/unitmodel.cpp:273
+#: src/unitmodel.cpp:264
 #, kde-format
-msgid "<br><b>Deactivated: </b>"
-msgstr "<br/><b>Deaktivirana: </b>"
+msgctxt "@info"
+msgid "Masking %1…"
+msgstr ""
 
-#: src/unitmodel.cpp:295
+#: src/unitmodel.cpp:267
 #, kde-format
-msgid "<b>Unit file: </b>"
-msgstr "<b>Fajl jedinice: </b>"
+msgctxt "@info"
+msgid "Unmasking %1…"
+msgstr ""
 
-#: src/unitmodel.cpp:309
+#: src/unitmodel.cpp:275
 #, kde-format
-msgid "<hr><b>Last log entries:</b>"
-msgstr "<hr/><b>Posljednji unosi dnevnika:</b>"
+msgctxt "@info"
+msgid "%1 started"
+msgstr ""
 
-#: src/unitmodel.cpp:312
+#: src/unitmodel.cpp:278
 #, kde-format
-msgid "<br><i>No log entries found for this unit.</i>"
-msgstr "<br/><i>Nisu nađeni unosi dnevnika za ovu jedinicu.</i>"
+msgctxt "@info"
+msgid "%1 stopped"
+msgstr ""
+
+#: src/unitmodel.cpp:281
+#, kde-format
+msgctxt "@info"
+msgid "%1 restarted"
+msgstr ""
+
+#: src/unitmodel.cpp:284
+#, kde-format
+msgctxt "@info"
+msgid "%1 reloaded"
+msgstr ""
+
+#: src/unitmodel.cpp:287
+#, kde-format
+msgctxt "@info"
+msgid "%1 enabled"
+msgstr ""
+
+#: src/unitmodel.cpp:290
+#, kde-format
+msgctxt "@info"
+msgid "%1 disabled"
+msgstr ""
+
+#: src/unitmodel.cpp:293
+#, kde-format
+msgctxt "@info"
+msgid "%1 masked"
+msgstr ""
+
+#: src/unitmodel.cpp:296
+#, kde-format
+msgctxt "@info"
+msgid "%1 unmasked"
+msgstr ""
+
+#: src/unitmodel.cpp:304
+#, kde-format
+msgctxt "@info"
+msgid "Unable to start %1"
+msgstr ""
+
+#: src/unitmodel.cpp:307
+#, fuzzy, kde-format
+#| msgid "Unable to fetch sessions list: %1"
+msgctxt "@info"
+msgid "Unable to stop %1"
+msgstr "Ne mogu da dobavim spisak sesija: %1"
+
+#: src/unitmodel.cpp:310
+#, fuzzy, kde-format
+#| msgid "Unable to fetch sessions list: %1"
+msgctxt "@info"
+msgid "Unable to restart %1"
+msgstr "Ne mogu da dobavim spisak sesija: %1"
+
+#: src/unitmodel.cpp:313
+#, kde-format
+msgctxt "@info"
+msgid "Unable to reload %1"
+msgstr ""
+
+#: src/unitmodel.cpp:316
+#, fuzzy, kde-format
+#| msgid "Unable to fetch sessions list: %1"
+msgctxt "@info"
+msgid "Unable to enable %1"
+msgstr "Ne mogu da dobavim spisak sesija: %1"
+
+#: src/unitmodel.cpp:319
+#, fuzzy, kde-format
+#| msgid "Unable to fetch sessions list: %1"
+msgctxt "@info"
+msgid "Unable to disable %1"
+msgstr "Ne mogu da dobavim spisak sesija: %1"
+
+#: src/unitmodel.cpp:322
+#, kde-format
+msgctxt "@info"
+msgid "Unable to mask %1"
+msgstr ""
+
+#: src/unitmodel.cpp:325
+#, kde-format
+msgctxt "@info"
+msgid "Unable to unmask %1"
+msgstr ""
+
+#: src/unitmodel.cpp:381
+#, kde-format
+msgid "Unknown error"
+msgstr ""
+
+#: src/unitmodel.cpp:394
+#, kde-format
+msgctxt "@info %1 is a message like 'Unable to start foo.service'"
+msgid "%1: %2"
+msgstr ""
+
+#: src/unitmodel.cpp:431
+#, kde-format
+msgctxt "@info %1 is a message like 'Unable to start foo.service'"
+msgid "%1: replaced by another action"
+msgstr ""
+
+#: src/unitmodel.cpp:433
+#, kde-format
+msgctxt "@info %1 is a message like 'Unable to start foo.service'"
+msgid "%1: not possible in its current state"
+msgstr ""
+
+#: src/unitmodel.cpp:435
+#, kde-format
+msgctxt "@info %1 is a message like 'Unable to start foo.service'"
+msgid "%1: it took too long"
+msgstr ""
+
+#: src/unitmodel.cpp:437
+#, kde-format
+msgctxt "@info %1 is a message like 'Unable to start foo.service'"
+msgid "%1: a unit it depends on failed"
+msgstr ""
+
+#: src/unitmodel.cpp:515
+#, fuzzy, kde-format
+#| msgid "Unable to fetch sessions list: %1"
+msgid "Unable to fetch units: %1"
+msgstr "Ne mogu da dobavim spisak sesija: %1"
+
+#~ msgctxt "Editing file: <path to the edited file>"
+#~ msgid "Editing file: <code>%1</code>"
+#~ msgstr "Uređivanje fajla: <code>%1</code>"
+
+#~ msgid ""
+#~ "Failed to open the unit file:\n"
+#~ "%1"
+#~ msgstr ""
+#~ "Ne mogu da otvorim fajl jedinice:\n"
+#~ "%1"
+
+#~ msgid "Unable to authenticate/execute the action: %1"
+#~ msgstr "Ne mogu da autentifikujem/izvršim radnju: %1"
+
+#~ msgid "<b>Description: </b>"
+#~ msgstr "<b>Opis: </b>"
+
+#~ msgid "<br><b>Unit file: </b>%1"
+#~ msgstr "<br/><b>Fajl jedinice: </b>%1"
+
+#~ msgid "<br><b>Unit file state: </b>"
+#~ msgstr "<br/><b>Stanje fajla jedinice: </b>"
+
+#~ msgid "<br><b>Activated: </b>"
+#~ msgstr "<br/><b>Aktivirana: </b>"
