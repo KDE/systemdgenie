@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: systemdgenie\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-27 01:07+0000\n"
-"PO-Revision-Date: 2026-12-25 07:35+0100\n"
+"PO-Revision-Date: 2026-12-27 08:47+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -96,25 +96,24 @@ msgstr ""
 "strani man namestite KHelpCenter."
 
 #: src/controller.cpp:49
-#, fuzzy, kde-format
-#| msgid "System Units"
+#, kde-format
 msgid "System daemon"
-msgstr "Sistemske enote"
+msgstr "Sistemski demon"
 
 #: src/controller.cpp:50 src/sessionmodel.cpp:260
 #, kde-format
 msgid "Sending %1 to %2…"
-msgstr ""
+msgstr "Pošiljanje %1 na %2…"
 
 #: src/controller.cpp:54 src/sessionmodel.cpp:264
 #, kde-format
 msgid "%1 on %2 failed: %3"
-msgstr ""
+msgstr "%1 na %2 ni uspelo: %3"
 
 #: src/controller.cpp:57 src/sessionmodel.cpp:267
 #, kde-format
 msgid "%1 accepted for %2"
-msgstr ""
+msgstr "%1 sprejeto za %2"
 
 #: src/controller.cpp:72
 #, kde-format

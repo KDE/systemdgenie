@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Lokalize 26.08.0\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -1117,10 +1117,17 @@ msgstr ""
 msgid "Unable to fetch units: %1"
 msgstr "Nelze načíst seznam sezení: %1"
 
+#, fuzzy
+#~| msgctxt "Editing file: <path to the edited file>"
+#~| msgid "Editing file: <code>%1</code>"
 #~ msgctxt "Editing file: <path to the edited file>"
 #~ msgid "Editing file: <code>%1</code>"
 #~ msgstr "Úprava souboru: <code>%1</code>"
 
+#, fuzzy
+#~| msgid ""
+#~| "Failed to open the unit file:\n"
+#~| "%1"
 #~ msgid ""
 #~ "Failed to open the unit file:\n"
 #~ "%1"
@@ -1128,17 +1135,27 @@ msgstr "Nelze načíst seznam sezení: %1"
 #~ "Nelze otevřít soubor jednotky:\n"
 #~ "%1"
 
+#, fuzzy
+#~| msgid "Unable to authenticate/execute the action: %1"
 #~ msgid "Unable to authenticate/execute the action: %1"
 #~ msgstr "Nelze ověřit/vykonat činnost: %1"
 
+#, fuzzy
+#~| msgid "<b>Description: </b>"
 #~ msgid "<b>Description: </b>"
 #~ msgstr "<b>Popis: </b>"
 
+#, fuzzy
+#~| msgid "<br><b>Unit file: </b>%1"
 #~ msgid "<br><b>Unit file: </b>%1"
 #~ msgstr "<br><b>Soubor jednotky: </b>%1"
 
+#, fuzzy
+#~| msgid "<br><b>Unit file state: </b>"
 #~ msgid "<br><b>Unit file state: </b>"
 #~ msgstr "<br><b>Soubor stavu jednotky: </b>"
 
+#, fuzzy
+#~| msgid "<br><b>Activated: </b>"
 #~ msgid "<br><b>Activated: </b>"
 #~ msgstr "<br><b>Aktivováno: </b>"

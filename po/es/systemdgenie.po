@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: systemdgenie\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-27 01:07+0000\n"
-"PO-Revision-Date: 2026-06-25 12:10+0100\n"
+"PO-Revision-Date: 2026-12-25 22:18+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 26.07.70\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -925,9 +925,7 @@ msgid "Unit State"
 msgstr "Estado de la unidad"
 
 #: src/unitmodel.cpp:119
-#, fuzzy, kde-format
-#| msgctxt "@title:column"
-#| msgid "Description"
+#, kde-format
 msgid "Description"
 msgstr "Descripción"
 
@@ -1119,29 +1117,3 @@ msgstr ""
 #| msgid "Unable to fetch sessions list: %1"
 msgid "Unable to fetch units: %1"
 msgstr "No se ha podido obtener la lista de sesiones: %1"
-
-#~ msgctxt "Editing file: <path to the edited file>"
-#~ msgid "Editing file: <code>%1</code>"
-#~ msgstr "Editando el archivo: <code>%1</code>"
-
-#~ msgid ""
-#~ "Failed to open the unit file:\n"
-#~ "%1"
-#~ msgstr ""
-#~ "Ha fallado la apertura del archivo de unidad:\n"
-#~ "%1"
-
-#~ msgid "Unable to authenticate/execute the action: %1"
-#~ msgstr "No se ha podido autenticar o ejecutar la acción: %1"
-
-#~ msgid "<b>Description: </b>"
-#~ msgstr "<b>Descripción: </b>"
-
-#~ msgid "<br><b>Unit file: </b>%1"
-#~ msgstr "<br><b>Archivo de la unidad: </b>%1"
-
-#~ msgid "<br><b>Unit file state: </b>"
-#~ msgstr "<br><b>Estado del archivo de la unidad: </b>"
-
-#~ msgid "<br><b>Activated: </b>"
-#~ msgstr "<br><b>Activado: </b>"

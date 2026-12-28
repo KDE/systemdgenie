@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-27 01:07+0000\n"
-"PO-Revision-Date: 2026-12-25 23:21+0100\n"
+"PO-Revision-Date: 2026-12-27 13:39+0100\n"
 "Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -95,30 +95,29 @@ msgstr ""
 "KHelpCenter om man-pagina's te bekijken."
 
 #: src/controller.cpp:49
-#, fuzzy, kde-format
-#| msgid "System Units"
+#, kde-format
 msgid "System daemon"
-msgstr "Systeemeenheden"
+msgstr "Systeem-daemon"
 
 #: src/controller.cpp:50 src/sessionmodel.cpp:260
 #, kde-format
 msgid "Sending %1 to %2…"
-msgstr ""
+msgstr "%1 wordt verzonden naar %2…"
 
 #: src/controller.cpp:54 src/sessionmodel.cpp:264
 #, kde-format
 msgid "%1 on %2 failed: %3"
-msgstr ""
+msgstr "%1 op %2 is mislukt: %3"
 
 #: src/controller.cpp:57 src/sessionmodel.cpp:267
 #, kde-format
 msgid "%1 accepted for %2"
-msgstr ""
+msgstr "%1 geaccepteerd voor %2"
 
 #: src/controller.cpp:72
 #, kde-format
 msgid "Sending %1 to the user daemon…"
-msgstr ""
+msgstr "%1 wordt verzonden naar de gebruikers-daemon…"
 
 #: src/controller.cpp:79
 #, kde-format
@@ -182,18 +181,16 @@ msgid "Maintainer"
 msgstr "Onderhouder"
 
 #: src/qml/ConfigFilesPage.qml:36
-#, fuzzy, kde-format
-#| msgid "Systemd daemon configuration"
+#, kde-format
 msgctxt "@action:intoolbar"
 msgid "Open Configuration"
-msgstr "Configuratie systemd-daemon"
+msgstr "Configuratie openen"
 
 #: src/qml/ConfigFilesPage.qml:41
-#, fuzzy, kde-format
-#| msgid "Open Man Page"
+#, kde-format
 msgctxt "@action:intoolbar"
 msgid "Open Manual"
-msgstr "Man-pagina openen"
+msgstr "Handleiding openen"
 
 #: src/qml/ConfigFilesPage.qml:52
 #, kde-format
@@ -201,26 +198,22 @@ msgid "Open Man Page"
 msgstr "Man-pagina openen"
 
 #: src/qml/ConfigFilesPage.qml:61
-#, fuzzy, kde-format
-#| msgid "Systemd daemon configuration"
+#, kde-format
 msgctxt "@action"
 msgid "Open Configuration"
-msgstr "Configuratie systemd-daemon"
+msgstr "Configuratie openen"
 
 #: src/qml/EditorPage.qml:38
-#, fuzzy, kde-format
-#| msgid "Editing %1"
+#, kde-format
 msgctxt "@title:window"
 msgid "Editing %1"
 msgstr "Bewerking van %1"
 
 #: src/qml/EditorPage.qml:123
-#, fuzzy, kde-format
-#| msgctxt "NAME OF TRANSLATORS"
-#| msgid "Your names"
+#, kde-format
 msgctxt "@title:group"
 msgid "Your changes: %1"
-msgstr "Freek de Kruijf - 2025 t/m 2026"
+msgstr "Uw wijzigingen: %1"
 
 #: src/qml/EditorPage.qml:135
 #, kde-format
@@ -303,11 +296,10 @@ msgid "Loading…"
 msgstr ""
 
 #: src/qml/LogPage.qml:69 src/qml/UnitPage.qml:167
-#, fuzzy, kde-format
-#| msgid "<br><i>No log entries found for this unit.</i>"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "No log entries found"
-msgstr "<br><i>Geen logregels voor deze eenheid gevonden.</i>"
+msgstr "Geen logregels gevonden"
 
 #: src/qml/Main.qml:50
 #, kde-format
@@ -318,81 +310,70 @@ msgid ""
 msgstr ""
 
 #: src/qml/Main.qml:52
-#, fuzzy, kde-format
-#| msgid "Re&load systemd"
+#, kde-format
 msgctxt "@action:button"
 msgid "Reload systemd"
-msgstr "Eenheid herladen"
+msgstr "Systemd opnieuw laden"
 
 #: src/qml/Main.qml:59 src/qml/UnitPage.qml:173
-#, fuzzy, kde-format
-#| msgid "View Logs"
+#, kde-format
 msgctxt "@action:button"
 msgid "View Logs"
 msgstr "Logs bekijken"
 
 #: src/qml/Main.qml:105
-#, fuzzy, kde-format
-#| msgid "System Units"
+#, kde-format
 msgctxt "@action:button"
 msgid "System Units"
 msgstr "Systeemeenheden"
 
 #: src/qml/Main.qml:118
-#, fuzzy, kde-format
-#| msgid "User Units"
+#, kde-format
 msgctxt "@action:button"
 msgid "User Units"
-msgstr "Eenheden van gebruikers"
+msgstr "Gebruikerseenheden"
 
 #: src/qml/Main.qml:131
-#, fuzzy, kde-format
-#| msgid "Config Files"
+#, kde-format
 msgctxt "@action:button"
 msgid "Config Files"
 msgstr "Configuratiebestanden"
 
 #: src/qml/Main.qml:142
-#, fuzzy, kde-format
-#| msgid "Sessions"
+#, kde-format
 msgctxt "@action:button"
 msgid "Sessions"
 msgstr "Sessies"
 
 #: src/qml/Main.qml:152
-#, fuzzy, kde-format
-#| msgid "Timers"
+#, kde-format
 msgctxt "@action:button"
 msgid "Timers"
 msgstr "Timers"
 
 #: src/qml/Main.qml:215
-#, fuzzy, kde-format
-#| msgid "Open Man Page"
+#, kde-format
 msgctxt "@action:button"
 msgid "Open Menu"
-msgstr "Man-pagina openen"
+msgstr "Menu openen"
 
 #: src/qml/Main.qml:222
-#, fuzzy, kde-format
-#| msgid "Re&load systemd"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Reload systemd"
-msgstr "Eenheid herladen"
+msgstr "Systemd opnieuw laden"
 
 #: src/qml/Main.qml:228
-#, fuzzy, kde-format
-#| msgid "Re-e&xecute systemd"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Re-execute systemd"
 msgstr "Systemd opnieuw uitvoeren"
 
 #: src/qml/Main.qml:234
-#, fuzzy, kde-format
-#| msgid "Re&load user systemd"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Reload user systemd"
-msgstr "Systemd van gebruiker her&laden"
+msgstr "Gebruikerssystemd opnieuw laden"
 
 #: src/qml/Main.qml:241
 #, fuzzy, kde-format

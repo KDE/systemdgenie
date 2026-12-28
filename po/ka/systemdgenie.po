@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: systemdgenie\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-27 01:07+0000\n"
-"PO-Revision-Date: 2026-12-25 07:33+0100\n"
+"PO-Revision-Date: 2026-12-27 06:39+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -96,55 +96,54 @@ msgstr ""
 "სანახავად KHelpCenter-ის დაყენება აუცილებელია."
 
 #: src/controller.cpp:49
-#, fuzzy, kde-format
-#| msgid "System Units"
+#, kde-format
 msgid "System daemon"
-msgstr "სისტემური სერვისები"
+msgstr "სისტემური დემონი"
 
 #: src/controller.cpp:50 src/sessionmodel.cpp:260
 #, kde-format
 msgid "Sending %1 to %2…"
-msgstr ""
+msgstr "%1-ის გაგზავნა %2-სთვის…"
 
 #: src/controller.cpp:54 src/sessionmodel.cpp:264
 #, kde-format
 msgid "%1 on %2 failed: %3"
-msgstr ""
+msgstr "%1 %2-ზე ჩავარდა: %3"
 
 #: src/controller.cpp:57 src/sessionmodel.cpp:267
 #, kde-format
 msgid "%1 accepted for %2"
-msgstr ""
+msgstr "%1 მიღებულია %2-სთვის"
 
 #: src/controller.cpp:72
 #, kde-format
 msgid "Sending %1 to the user daemon…"
-msgstr ""
+msgstr "%1-ის გაგზავნა მომხმარებლის დემონისთვის…"
 
 #: src/controller.cpp:79
 #, kde-format
 msgid "%1 on the user daemon failed: %2"
-msgstr ""
+msgstr "%1 მომხმარებლის დემონზე ჩავარდა: %2"
 
 #: src/controller.cpp:82
 #, kde-format
 msgid "%1 accepted for the user daemon"
-msgstr ""
+msgstr "%1 მიიღო მომხმარებლის დემონმა"
 
 #: src/editor.cpp:67
 #, kde-format
 msgid "Unable to open %1: %2"
-msgstr ""
+msgstr "%1-ის გახსნა შეუძლებელია: %2"
 
 #: src/editor.cpp:72 src/unitmodel.cpp:236
 #, kde-format
 msgid "Unable to read %1: %2"
-msgstr ""
+msgstr "%1-ის წაკითხვა შეუძლებელია: %2"
 
 #: src/editor.cpp:91 src/editor.cpp:108
 #, kde-format
 msgid "Unable to save %1: %2"
-msgstr ""
+msgstr "%1-ის შენახვა შეუძლებელია: %2"
 
 #: src/main.cpp:34
 #, kde-format
@@ -184,18 +183,16 @@ msgid "Maintainer"
 msgstr "წამყვანი პროგრამისტი"
 
 #: src/qml/ConfigFilesPage.qml:36
-#, fuzzy, kde-format
-#| msgid "Systemd daemon configuration"
+#, kde-format
 msgctxt "@action:intoolbar"
 msgid "Open Configuration"
-msgstr "Systemd-ის დემონის მორგება"
+msgstr "კონფიგურაციის გახსნა"
 
 #: src/qml/ConfigFilesPage.qml:41
-#, fuzzy, kde-format
-#| msgid "Open Man Page"
+#, kde-format
 msgctxt "@action:intoolbar"
 msgid "Open Manual"
-msgstr "სახელმძღვანელოს გვერდის გახსნა"
+msgstr "სახელმძღვანელოს გახსნა"
 
 #: src/qml/ConfigFilesPage.qml:52
 #, kde-format
@@ -203,26 +200,22 @@ msgid "Open Man Page"
 msgstr "სახელმძღვანელოს გვერდის გახსნა"
 
 #: src/qml/ConfigFilesPage.qml:61
-#, fuzzy, kde-format
-#| msgid "Systemd daemon configuration"
+#, kde-format
 msgctxt "@action"
 msgid "Open Configuration"
-msgstr "Systemd-ის დემონის მორგება"
+msgstr "კონფიგურაციის გახსნა"
 
 #: src/qml/EditorPage.qml:38
-#, fuzzy, kde-format
-#| msgid "Editing %1"
+#, kde-format
 msgctxt "@title:window"
 msgid "Editing %1"
 msgstr "%1-ის ჩასწორება"
 
 #: src/qml/EditorPage.qml:123
-#, fuzzy, kde-format
-#| msgctxt "NAME OF TRANSLATORS"
-#| msgid "Your names"
+#, kde-format
 msgctxt "@title:group"
 msgid "Your changes: %1"
-msgstr "Temuri Doghonadze"
+msgstr "თქვენი ცვლილებები: %1"
 
 #: src/qml/EditorPage.qml:135
 #, kde-format
@@ -231,85 +224,86 @@ msgid ""
 "Only add the settings you want to change, below their section name, for "
 "example [Service]."
 msgstr ""
+"დაამატეთ, მხოლოდ, პარამეტრები, რომლებიც გნებავთ, შეცვალოთ, მათი სექციის "
+"სახელის ქვემოთ. მაგ: [Service]."
 
 #: src/qml/EditorPage.qml:157
 #, kde-format
 msgctxt "@title:group"
 msgid "Original (read-only): %1"
-msgstr ""
+msgstr "ორიგინალი (მხოლოდ, წაკითხვადი): %1"
 
 #: src/qml/EditorPage.qml:184
 #, kde-format
 msgctxt "@title:window"
 msgid "Unsaved Changes"
-msgstr ""
+msgstr "შეუნახავი ცვლილებები"
 
 #: src/qml/EditorPage.qml:185
 #, kde-format
 msgctxt "@info"
 msgid "Do you want to save your changes to %1?"
-msgstr ""
+msgstr "გნებათ %1-ის თქვენი ცვლილებების შენახვა?"
 
 #: src/qml/EditorPage.qml:198
 #, kde-format
 msgctxt "@title:window"
 msgid "Revert to Original"
-msgstr ""
+msgstr "ორიგინალზე დაბრუნება"
 
 #: src/qml/EditorPage.qml:199
 #, kde-format
 msgctxt "@info"
 msgid "This deletes your changes in %1."
-msgstr ""
+msgstr "ეს წაშლის თქვენს ცვლილებებს %1-ში."
 
 #: src/qml/EditorPage.qml:203
 #, kde-format
 msgctxt "@action:button"
 msgid "Revert"
-msgstr ""
+msgstr "დაბრუნება"
 
 #: src/qml/EditorPage.qml:217
 #, kde-format
 msgctxt "@action:button"
 msgid "Revert to Original…"
-msgstr ""
+msgstr "ორიგინალზე დაბრუნება…"
 
 #: src/qml/EditorPage.qml:227
 #, kde-format
 msgctxt "@action:button"
 msgid "Save"
-msgstr ""
+msgstr "შენახვა"
 
 #: src/qml/EditorPage.qml:235
 #, kde-format
 msgctxt "@action:button"
 msgid "Cancel"
-msgstr ""
+msgstr "გაუქმება"
 
 #: src/qml/LogPage.qml:16
 #, kde-format
 msgctxt "@title:window"
 msgid "Logs of %1"
-msgstr ""
+msgstr "%1-ის ჟურნალი"
 
 #: src/qml/LogPage.qml:22
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Copy Logs"
-msgstr ""
+msgstr "ჟურნალის კოპირება"
 
 #: src/qml/LogPage.qml:69 src/qml/UnitPage.qml:166 src/qml/UnitsPage.qml:252
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Loading…"
-msgstr ""
+msgstr "ჩატვირთვა…"
 
 #: src/qml/LogPage.qml:69 src/qml/UnitPage.qml:167
-#, fuzzy, kde-format
-#| msgid "<br><i>No log entries found for this unit.</i>"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "No log entries found"
-msgstr "<br><i>ამ სერვისისთვის ჟურნალის ჩანაწერები არ არსებობსს.</i>"
+msgstr "ჟურნალის ჩანაწერები აღმოჩენილი არაა"
 
 #: src/qml/Main.qml:50
 #, kde-format
@@ -318,94 +312,83 @@ msgid ""
 "Unit saved. Reload systemd to apply the new definition. Running services may "
 "also need a restart."
 msgstr ""
+"ერთეული შენახულია. ჩატვირთეთ თავიდან systemd ახალი აღწერის გადასატარებლად. "
+"შეიძლება, ასევე დაგჭირდეთ გაშვებული სერვისების თავიდან გაშვება."
 
 #: src/qml/Main.qml:52
-#, fuzzy, kde-format
-#| msgid "Re&load systemd"
+#, kde-format
 msgctxt "@action:button"
 msgid "Reload systemd"
-msgstr "Systemd-ის გადატვირთვა"
+msgstr "Systemd-ის თავიდან ჩატვირთვა"
 
 #: src/qml/Main.qml:59 src/qml/UnitPage.qml:173
-#, fuzzy, kde-format
-#| msgid "View Logs"
+#, kde-format
 msgctxt "@action:button"
 msgid "View Logs"
 msgstr "ჟურნალის ნახვა"
 
 #: src/qml/Main.qml:105
-#, fuzzy, kde-format
-#| msgid "System Units"
+#, kde-format
 msgctxt "@action:button"
 msgid "System Units"
-msgstr "სისტემური სერვისები"
+msgstr "სისტემური ერთეულები"
 
 #: src/qml/Main.qml:118
-#, fuzzy, kde-format
-#| msgid "User Units"
+#, kde-format
 msgctxt "@action:button"
 msgid "User Units"
-msgstr "მომხმარებლის სერვისები"
+msgstr "მომხმარებლის ერთეულები"
 
 #: src/qml/Main.qml:131
-#, fuzzy, kde-format
-#| msgid "Config Files"
+#, kde-format
 msgctxt "@action:button"
 msgid "Config Files"
 msgstr "კონფიგურაციის ფაილები"
 
 #: src/qml/Main.qml:142
-#, fuzzy, kde-format
-#| msgid "Sessions"
+#, kde-format
 msgctxt "@action:button"
 msgid "Sessions"
 msgstr "სესიები"
 
 #: src/qml/Main.qml:152
-#, fuzzy, kde-format
-#| msgid "Timers"
+#, kde-format
 msgctxt "@action:button"
 msgid "Timers"
 msgstr "ტაიმერები"
 
 #: src/qml/Main.qml:215
-#, fuzzy, kde-format
-#| msgid "Open Man Page"
+#, kde-format
 msgctxt "@action:button"
 msgid "Open Menu"
-msgstr "სახელმძღვანელოს გვერდის გახსნა"
+msgstr "მენიუს გახსნა"
 
 #: src/qml/Main.qml:222
-#, fuzzy, kde-format
-#| msgid "Re&load systemd"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Reload systemd"
-msgstr "Systemd-ის გადატვირთვა"
+msgstr "Systemd-ის თავიდან ჩატვირთვა"
 
 #: src/qml/Main.qml:228
-#, fuzzy, kde-format
-#| msgid "Re-e&xecute systemd"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Re-execute systemd"
-msgstr "Systemd-ის თავიდან &გაშვება"
+msgstr "Systemd-ის თავიდან შესრულება"
 
 #: src/qml/Main.qml:234
-#, fuzzy, kde-format
-#| msgid "Re&load user systemd"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Reload user systemd"
-msgstr "მომხმარებლის Systemd-ის &თავიდან ჩატვირთვა"
+msgstr "მომხმარებლის Systemd-ის თავიდან ჩატვირთვა"
 
 #: src/qml/Main.qml:241
-#, fuzzy, kde-format
-#| msgid "Re-e&xecute user systemd"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Re-execute user systemd"
-msgstr "მოხმარებლის Systemd-ის თავიდან &გაშვება"
+msgstr "მოხმარებლის Systemd-ის თავიდან გაშვება"
 
 #: src/qml/Main.qml:248
-#, fuzzy, kde-format
-#| msgid "View Logs"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "View Logs"
 msgstr "ჟურნალის ნახვა"
@@ -414,41 +397,37 @@ msgstr "ჟურნალის ნახვა"
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "About %1"
-msgstr ""
+msgstr "%1-ის შესახებ"
 
 #: src/qml/Main.qml:265
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "About KDE"
-msgstr ""
+msgstr "KDE-ის შესახებ"
 
 #: src/qml/SessionsPage.qml:39
-#, fuzzy, kde-format
-#| msgid "Activate Session"
+#, kde-format
 msgctxt "@action"
 msgid "Activate Session"
 msgstr "სესიის აქტივაცია"
 
 #: src/qml/SessionsPage.qml:47
-#, fuzzy, kde-format
-#| msgid "Terminate Session"
+#, kde-format
 msgctxt "@action"
 msgid "Terminate Session"
-msgstr "სესიის დასრულება"
+msgstr "სესიის შეწყვეტა"
 
 #: src/qml/SessionsPage.qml:60
-#, fuzzy, kde-format
-#| msgid "Lock Session"
+#, kde-format
 msgctxt "@action"
 msgid "Lock Session"
 msgstr "სესიის ჩაკეტვა"
 
 #: src/qml/SessionsPage.qml:78
-#, fuzzy, kde-format
-#| msgid "Terminate Session"
+#, kde-format
 msgctxt "@title:window"
 msgid "Terminate Session"
-msgstr "სესიის დასრულება"
+msgstr "სესიის შეწყვეტა"
 
 #: src/qml/SessionsPage.qml:80
 #, kde-format
@@ -457,6 +436,8 @@ msgid ""
 "This is your current session. You will be logged out, all your programs will "
 "be closed and unsaved work will be lost."
 msgstr ""
+"ეს თქვენს მიმდინარე სესიაშია. თქვენ გახვალთ სესიიდან, თქვენი ყველა პროგრამა "
+"დაიხურება და ის, რაც არ შეგინახავთ, დაიკარგება."
 
 #: src/qml/SessionsPage.qml:81
 #, kde-format
@@ -465,31 +446,29 @@ msgid ""
 "All programs in session %1 of %2 will be closed and unsaved work will be "
 "lost."
 msgstr ""
+"ყველა პროგრამა სესიაში %1 %2-დან დაიხურება და ის, რაც არ შეგინახავთ, "
+"დაიკარგება."
 
 #: src/qml/SessionsPage.qml:85
-#, fuzzy, kde-format
-#| msgid "Terminate Session"
+#, kde-format
 msgctxt "@action:button"
 msgid "Terminate"
-msgstr "სესიის დასრულება"
+msgstr "შეწყვეტა"
 
 #: src/qml/TimersPage.qml:33
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Loading"
-msgstr ""
+msgstr "იტვირთება"
 
 #: src/qml/UnitPage.qml:54
-#, fuzzy, kde-format
-#| msgid "Restart Unit"
+#, kde-format
 msgctxt "@action:intoolbar"
 msgid "Restart"
-msgstr "სერვისის თავიდან გაშვება"
+msgstr "თავიდან გაშვება"
 
 #: src/qml/UnitPage.qml:61
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Refresh"
+#, kde-format
 msgctxt "@action:intoolbar"
 msgid "Refresh"
 msgstr "განახლება"
@@ -498,42 +477,37 @@ msgstr "განახლება"
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Close"
-msgstr ""
+msgstr "დახურვა"
 
 #: src/qml/UnitPage.qml:75
 #, kde-format
 msgctxt "@title:group"
 msgid "Information"
-msgstr ""
+msgstr "ინფორმაცია"
 
 #: src/qml/UnitPage.qml:82
-#, fuzzy, kde-format
-#| msgid "Description"
+#, kde-format
 msgctxt "@label"
 msgid "Description:"
-msgstr "აღწერა"
+msgstr "აღწერა:"
 
 #: src/qml/UnitPage.qml:88
-#, fuzzy, kde-format
-#| msgid "<b>Unit file: </b>"
+#, kde-format
 msgctxt "@label"
 msgid "Unit file:"
-msgstr "<b>სერვისის ფაილი: </b>"
+msgstr "ერთეულის ფაილი:"
 
 #: src/qml/UnitPage.qml:94
-#, fuzzy, kde-format
-#| msgid "<br><b>Source path: </b>%1"
+#, kde-format
 msgctxt "@label"
 msgid "Source path:"
-msgstr "<br><b>წყაროს ბილიკი: </b>%1"
+msgstr "წყაროს ბილიკი:"
 
 #: src/qml/UnitPage.qml:101
-#, fuzzy, kde-format
-#| msgctxt "@title:column (name of the service activated by the timer)"
-#| msgid "Activates"
+#, kde-format
 msgctxt "@label"
 msgid "Activated:"
-msgstr "გაააქტიურებს"
+msgstr "გააქტიურებულია:"
 
 #: src/qml/UnitPage.qml:102 src/qml/UnitPage.qml:108 src/timermodel.cpp:86
 #: src/timermodel.cpp:91 src/timermodel.cpp:96 src/timermodel.cpp:101
@@ -543,169 +517,148 @@ msgid "n/a"
 msgstr "n/a"
 
 #: src/qml/UnitPage.qml:107
-#, fuzzy, kde-format
-#| msgid "<br><b>Deactivated: </b>"
+#, kde-format
 msgctxt "@label"
 msgid "Deactivated:"
-msgstr "<br><b>დეაქტივირებულია: </b>"
+msgstr "დეაქტივირებულია:"
 
 #: src/qml/UnitPage.qml:113
-#, fuzzy, kde-format
-#| msgid "Services"
+#, kde-format
 msgctxt "@title:group"
 msgid "Service status"
-msgstr "სერვისები"
+msgstr "სერვისის სტატუსი"
 
 #: src/qml/UnitPage.qml:122
-#, fuzzy, kde-format
-#| msgid "State"
+#, kde-format
 msgctxt "@label"
 msgid "State:"
-msgstr "State"
+msgstr "მდგომარეობა:"
 
 #: src/qml/UnitPage.qml:127
 #, kde-format
 msgctxt "@label"
 msgid "Result:"
-msgstr ""
+msgstr "შედეგი:"
 
 #: src/qml/UnitPage.qml:133
 #, kde-format
 msgctxt "@label"
 msgid "Main process exit status:"
-msgstr ""
+msgstr "მთავარი პროცესის გასვლის სტატუსი:"
 
 #: src/qml/UnitPage.qml:140
-#, fuzzy, kde-format
-#| msgid "<hr><b>Last log entries:</b>"
+#, kde-format
 msgctxt "@title:group"
 msgid "Last log entries"
-msgstr "<hr><b>ჟურნალის ბოლო ჩანაწერები:</b>"
+msgstr "ჟურნალის ბოლო ჩანაწერები"
 
 #: src/qml/UnitsPage.qml:43
 #, kde-format
 msgctxt "@action:button"
 msgid "Failed (%1)"
-msgstr ""
+msgstr "ჩავარდა (%1)"
 
 #: src/qml/UnitsPage.qml:50
-#, fuzzy, kde-format
-#| msgid "Hide inactive"
+#, kde-format
 msgctxt "@option:check"
 msgid "Hide inactive"
 msgstr "არააქტიურების დამალვა"
 
 #: src/qml/UnitsPage.qml:57
-#, fuzzy, kde-format
-#| msgid "Hide unloaded"
+#, kde-format
 msgctxt "@option:check"
 msgid "Hide unloaded"
 msgstr "გამოტვირთულების დამალვა"
 
 #: src/qml/UnitsPage.qml:65
-#, fuzzy, kde-format
-#| msgid "All"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "All"
 msgstr "ყველა"
 
 #: src/qml/UnitsPage.qml:66
-#, fuzzy, kde-format
-#| msgid "Services"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Services"
 msgstr "სერვისები"
 
 #: src/qml/UnitsPage.qml:67
-#, fuzzy, kde-format
-#| msgid "Automounts"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Automounts"
 msgstr "ავტომიმაგრებები"
 
 #: src/qml/UnitsPage.qml:68
-#, fuzzy, kde-format
-#| msgid "Devices"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Devices"
-msgstr "მოწყობილობა"
+msgstr "მოწყობილობები"
 
 #: src/qml/UnitsPage.qml:69
-#, fuzzy, kde-format
-#| msgid "Mounts"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Mounts"
 msgstr "მიმაგრებები"
 
 #: src/qml/UnitsPage.qml:70
-#, fuzzy, kde-format
-#| msgid "Paths"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Paths"
-msgstr "კონტურები"
+msgstr "ბილიკები"
 
 #: src/qml/UnitsPage.qml:71
-#, fuzzy, kde-format
-#| msgid "Scopes"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Scopes"
-msgstr "ფარგლები"
+msgstr "შუალედები"
 
 #: src/qml/UnitsPage.qml:72
-#, fuzzy, kde-format
-#| msgid "Slices"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Slices"
 msgstr "ფენები"
 
 #: src/qml/UnitsPage.qml:73
-#, fuzzy, kde-format
-#| msgid "Sockets"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Sockets"
 msgstr "სოკეტები"
 
 #: src/qml/UnitsPage.qml:74
-#, fuzzy, kde-format
-#| msgid "Swaps"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Swaps"
 msgstr "სვოპები"
 
 #: src/qml/UnitsPage.qml:75
-#, fuzzy, kde-format
-#| msgid "Targets"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Targets"
 msgstr "სამიზნეები"
 
 #: src/qml/UnitsPage.qml:76
-#, fuzzy, kde-format
-#| msgid "Timers"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Timers"
 msgstr "ტაიმერები"
 
 #: src/qml/UnitsPage.qml:100
-#, fuzzy, kde-format
-#| msgid "Start Unit"
+#, kde-format
 msgctxt "@action:intoolbar"
 msgid "Start"
-msgstr "სერვისის გაშვება"
+msgstr "გაშვება"
 
 #: src/qml/UnitsPage.qml:105
-#, fuzzy, kde-format
-#| msgid "Stop Unit"
+#, kde-format
 msgctxt "@action:intoolbar"
 msgid "Stop"
-msgstr "სერვისის გაჩერება"
+msgstr "გაჩერება"
 
 #: src/qml/UnitsPage.qml:110
-#, fuzzy, kde-format
-#| msgid "Reload Unit"
+#, kde-format
 msgctxt "@action:intoolbar"
 msgid "Reload"
-msgstr "სერვისის თავიდან ჩატვირთვა"
+msgstr "თავიდან ჩატვირთვა"
 
 #: src/qml/UnitsPage.qml:123
 #, kde-format
@@ -738,73 +691,64 @@ msgid "Total: %1, %2, %3"
 msgstr "სულ: %1, %2, %3"
 
 #: src/qml/UnitsPage.qml:164
-#, fuzzy, kde-format
-#| msgid "Start Unit"
+#, kde-format
 msgctxt "@action"
 msgid "Start Unit"
-msgstr "სერვისის გაშვება"
+msgstr "ერთეულის გაშვება"
 
 #: src/qml/UnitsPage.qml:172
-#, fuzzy, kde-format
-#| msgid "Stop Unit"
+#, kde-format
 msgctxt "@action"
 msgid "Stop Unit"
-msgstr "სერვისის გაჩერება"
+msgstr "ერთეულის გაჩერება"
 
 #: src/qml/UnitsPage.qml:180
-#, fuzzy, kde-format
-#| msgid "Restart Unit"
+#, kde-format
 msgctxt "@action"
 msgid "Restart Unit"
-msgstr "სერვისის თავიდან გაშვება"
+msgstr "ერთეულის თავიდან გაშვება"
 
 #: src/qml/UnitsPage.qml:188
-#, fuzzy, kde-format
-#| msgid "Reload Unit"
+#, kde-format
 msgctxt "@action"
 msgid "Reload Unit"
-msgstr "სერვისის თავიდან ჩატვირთვა"
+msgstr "ერთეულის თავიდან ჩატვირთვა"
 
 #: src/qml/UnitsPage.qml:200
-#, fuzzy, kde-format
-#| msgid "Enable Unit"
+#, kde-format
 msgctxt "@action"
 msgid "Enable Unit"
-msgstr "სერვისის ჩართვა"
+msgstr "ერთეულის ჩართვა"
 
 #: src/qml/UnitsPage.qml:209
-#, fuzzy, kde-format
-#| msgid "Disable Unit"
+#, kde-format
 msgctxt "@action"
 msgid "Disable Unit"
-msgstr "სერვისის გამორთვა"
+msgstr "ერთეულის გათიშვა"
 
 #: src/qml/UnitsPage.qml:223
-#, fuzzy, kde-format
-#| msgid "Mask Unit"
+#, kde-format
 msgctxt "@action"
 msgid "Mask Unit"
-msgstr "სერვისის შენიღბვა"
+msgstr "ერთეულის შენიღბვა"
 
 #: src/qml/UnitsPage.qml:230
-#, fuzzy, kde-format
-#| msgid "Unmask Unit"
+#, kde-format
 msgctxt "@action"
 msgid "Unmask Unit"
-msgstr "სერვისის ნიღბის მოხსნა"
+msgstr "ერთეულის ნიღბის მოხსნა"
 
 #: src/qml/UnitsPage.qml:242
-#, fuzzy, kde-format
-#| msgid "Edit Unit File…"
+#, kde-format
 msgctxt "@action"
 msgid "Edit Unit…"
-msgstr "სერვისის ფაილის ჩასწორება…"
+msgstr "ერთეულის ჩასწორება…"
 
 #: src/qml/UnitsPage.qml:253
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No matching units"
-msgstr ""
+msgstr "შესაბამისი ერთეულების გარეშე"
 
 #: src/sessionmodel.cpp:72
 #, kde-format
@@ -897,10 +841,9 @@ msgid "Unable to fetch sessions list: %1"
 msgstr "შეუძლებელია სესიების სიის გამოთხოვა: %1"
 
 #: src/sessionmodel.cpp:259
-#, fuzzy, kde-format
-#| msgid "Session ID"
+#, kde-format
 msgid "Session %1"
-msgstr "სესიის ID"
+msgstr "სესია %1"
 
 #: src/timermodel.cpp:52
 #, kde-format
@@ -967,303 +910,182 @@ msgstr "აღწერა"
 #, kde-format
 msgctxt "@info"
 msgid "Starting %1…"
-msgstr ""
+msgstr "%1-ის გაშვება…"
 
 #: src/unitmodel.cpp:249
 #, kde-format
 msgctxt "@info"
 msgid "Stopping %1…"
-msgstr ""
+msgstr "%1-ის გაჩერება…"
 
 #: src/unitmodel.cpp:252
 #, kde-format
 msgctxt "@info"
 msgid "Restarting %1…"
-msgstr ""
+msgstr "%1-ის თავიდან გაშვება…"
 
 #: src/unitmodel.cpp:255
 #, kde-format
 msgctxt "@info"
 msgid "Reloading %1…"
-msgstr ""
+msgstr "%1-ის თავიდან ჩატვირთვა…"
 
 #: src/unitmodel.cpp:258
 #, kde-format
 msgctxt "@info"
 msgid "Enabling %1…"
-msgstr ""
+msgstr "%1 ირთვება…"
 
 #: src/unitmodel.cpp:261
 #, kde-format
 msgctxt "@info"
 msgid "Disabling %1…"
-msgstr ""
+msgstr "%1 ითიშება…"
 
 #: src/unitmodel.cpp:264
 #, kde-format
 msgctxt "@info"
 msgid "Masking %1…"
-msgstr ""
+msgstr "%1 ინიღბება…"
 
 #: src/unitmodel.cpp:267
 #, kde-format
 msgctxt "@info"
 msgid "Unmasking %1…"
-msgstr ""
+msgstr "%1-ის შენიღბვა უქმდება…"
 
 #: src/unitmodel.cpp:275
 #, kde-format
 msgctxt "@info"
 msgid "%1 started"
-msgstr ""
+msgstr "%1 გაეშვა"
 
 #: src/unitmodel.cpp:278
 #, kde-format
 msgctxt "@info"
 msgid "%1 stopped"
-msgstr ""
+msgstr "%1 გაცერდა"
 
 #: src/unitmodel.cpp:281
 #, kde-format
 msgctxt "@info"
 msgid "%1 restarted"
-msgstr ""
+msgstr "%1 თავიდან გაეშვა"
 
 #: src/unitmodel.cpp:284
 #, kde-format
 msgctxt "@info"
 msgid "%1 reloaded"
-msgstr ""
+msgstr "%1 თავიდან ჩაიტვირთა"
 
 #: src/unitmodel.cpp:287
 #, kde-format
 msgctxt "@info"
 msgid "%1 enabled"
-msgstr ""
+msgstr "%1 ჩაირთო"
 
 #: src/unitmodel.cpp:290
-#, fuzzy, kde-format
-#| msgctxt "Third part of 'Total: %1, %2, %3'"
-#| msgid "1 displayed"
-#| msgid_plural "%1 displayed"
+#, kde-format
 msgctxt "@info"
 msgid "%1 disabled"
-msgstr "1 ნაჩვენებია"
+msgstr "%1 გათიშულია"
 
 #: src/unitmodel.cpp:293
 #, kde-format
 msgctxt "@info"
 msgid "%1 masked"
-msgstr ""
+msgstr "%1 შეინიღბა"
 
 #: src/unitmodel.cpp:296
 #, kde-format
 msgctxt "@info"
 msgid "%1 unmasked"
-msgstr ""
+msgstr "%1-ის შენიღბვა მოიხსნა"
 
 #: src/unitmodel.cpp:304
 #, kde-format
 msgctxt "@info"
 msgid "Unable to start %1"
-msgstr ""
+msgstr "%1-ის გაშვება შეუძლებელია"
 
 #: src/unitmodel.cpp:307
-#, fuzzy, kde-format
-#| msgid "Unable to fetch sessions list: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Unable to stop %1"
-msgstr "შეუძლებელია სესიების სიის გამოთხოვა: %1"
+msgstr "%1-ის გაჩერება შეუძლებელია"
 
 #: src/unitmodel.cpp:310
-#, fuzzy, kde-format
-#| msgid "Unable to fetch sessions list: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Unable to restart %1"
-msgstr "შეუძლებელია სესიების სიის გამოთხოვა: %1"
+msgstr "%1-ის თავიდან გაშვება შეუძლებელია"
 
 #: src/unitmodel.cpp:313
 #, kde-format
 msgctxt "@info"
 msgid "Unable to reload %1"
-msgstr ""
+msgstr "%1-ის თავიდან ჩატვირთვა შეუძლებელია"
 
 #: src/unitmodel.cpp:316
-#, fuzzy, kde-format
-#| msgid "Unable to fetch sessions list: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Unable to enable %1"
-msgstr "შეუძლებელია სესიების სიის გამოთხოვა: %1"
+msgstr "%1-ის ჩართვა შეუძლებელია"
 
 #: src/unitmodel.cpp:319
-#, fuzzy, kde-format
-#| msgid "Unable to fetch sessions list: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Unable to disable %1"
-msgstr "შეუძლებელია სესიების სიის გამოთხოვა: %1"
+msgstr "%1-ის გათიშვა შეუძლებელია"
 
 #: src/unitmodel.cpp:322
 #, kde-format
 msgctxt "@info"
 msgid "Unable to mask %1"
-msgstr ""
+msgstr "%1-ის შენიღბვა შეუძლებელია"
 
 #: src/unitmodel.cpp:325
 #, kde-format
 msgctxt "@info"
 msgid "Unable to unmask %1"
-msgstr ""
+msgstr "%1-ის შენიღბვის გაუქმება შეუძლებელია"
 
 #: src/unitmodel.cpp:381
 #, kde-format
 msgid "Unknown error"
-msgstr ""
+msgstr "უცნობი შეცდომა"
 
 #: src/unitmodel.cpp:394
 #, kde-format
 msgctxt "@info %1 is a message like 'Unable to start foo.service'"
 msgid "%1: %2"
-msgstr ""
+msgstr "%1: %2"
 
 #: src/unitmodel.cpp:431
 #, kde-format
 msgctxt "@info %1 is a message like 'Unable to start foo.service'"
 msgid "%1: replaced by another action"
-msgstr ""
+msgstr "%1: ჩანაცვლდა სხვა ქმედებით"
 
 #: src/unitmodel.cpp:433
 #, kde-format
 msgctxt "@info %1 is a message like 'Unable to start foo.service'"
 msgid "%1: not possible in its current state"
-msgstr ""
+msgstr "%1: შეუძლებელია მის მიდინარე მდგომარეობაში"
 
 #: src/unitmodel.cpp:435
 #, kde-format
 msgctxt "@info %1 is a message like 'Unable to start foo.service'"
 msgid "%1: it took too long"
-msgstr ""
+msgstr "%1: მეტისმეტად დიდი დრო დასჭირდა"
 
 #: src/unitmodel.cpp:437
 #, kde-format
 msgctxt "@info %1 is a message like 'Unable to start foo.service'"
 msgid "%1: a unit it depends on failed"
-msgstr ""
+msgstr "%1: ერთეული, რომელზეც ის დამოკიდებულია, ჩავარდა"
 
 #: src/unitmodel.cpp:515
-#, fuzzy, kde-format
-#| msgid "Unable to fetch sessions list: %1"
+#, kde-format
 msgid "Unable to fetch units: %1"
-msgstr "შეუძლებელია სესიების სიის გამოთხოვა: %1"
-
-#~ msgctxt "Editing file: <path to the edited file>"
-#~ msgid "Editing file: <code>%1</code>"
-#~ msgstr "მიმდინარეობს ჩასწორება ფაილისთვის: <code>%1</code>"
-
-#~ msgid ""
-#~ "Failed to open the unit file:\n"
-#~ "%1"
-#~ msgstr ""
-#~ "სერვისის ფაილის გახსნის შეცდომა:\n"
-#~ "%1"
-
-#~ msgid "Unable to authenticate/execute the action: %1"
-#~ msgstr "ქმედების ავთენტიკაციის/გაშვების შეცდომა: %1"
-
-#~ msgid "<b>Description: </b>"
-#~ msgstr "<b>აღწერა: </b>"
-
-#~ msgid "<br><b>Unit file: </b>%1"
-#~ msgstr "<br><b>სერვისის ფაილი: </b>%1"
-
-#~ msgid "<br><b>Unit file state: </b>"
-#~ msgstr "<br><b>სერვისის ფაილის მდგომარეობა: </b>"
-
-#~ msgid "<br><b>Activated: </b>"
-#~ msgstr "<br><b>აქტივირებულია: </b>"
-
-#~ msgid "Unable to contact the systemd daemon. Quitting..."
-#~ msgstr "Systemd-ის დემონთან დაკავშირების შეცდომა. მუშაობის დასასრული..."
-
-#~ msgid "User dbus not found. Support for user units disabled."
-#~ msgstr ""
-#~ "მომხმარებლის dbus-ის პოვნა შეუძლებელია. მომხმარებლის სერვისების "
-#~ "მხარდაჭერა გაითიშება."
-
-#~ msgid "&Refresh"
-#~ msgstr "&განახლება"
-
-#~ msgctxt "@info:tooltip"
-#~ msgid "Click to reload all unit files"
-#~ msgstr "ყველა სერვისის ფაილის თავიდან ჩასატვირთად დააწკაპუნეთ"
-
-#~ msgctxt "@info:tooltip"
-#~ msgid "Click to re-execute the systemd daemon"
-#~ msgstr "Systemd-ის დემონის თავიდან გასაშვებად დააწკაპუნეთ"
-
-#~ msgctxt "@info:tooltip"
-#~ msgid "Click to reload all user unit files"
-#~ msgstr "მომხმარებლის ყველა სერვისის თავიდან ჩასატვირთად დააწკაპუნეთ"
-
-#~ msgctxt "@info:tooltip"
-#~ msgid "Click to re-execute the user systemd daemon"
-#~ msgstr "მომხმარებლის Systemd-ის დემონის თავიდან გასაშვებად დააწკაპუნეთ"
-
-#~ msgid "Edit Configuration File…"
-#~ msgstr "კონფიგურაციის ფაილის ჩასწორება…"
-
-#~ msgid "Services Manager"
-#~ msgstr "სერვისების მმართველი"
-
-#~ msgid "<html><head/><body><p>Filter unit types.</p></body></html>"
-#~ msgstr "<html><head/><body><p>სერვისის ტიპების გაფილტვრა.</p></body></html>"
-
-#~ msgid ""
-#~ "<html><head/><body><p>Toggle hiding inactive units.</p></body></html>"
-#~ msgstr ""
-#~ "<html><head/><body><p>არააქტიური ერთეულების დამალვის გადართვა.</p></"
-#~ "body></html>"
-
-#~ msgid ""
-#~ "<html><head/><body><p>Toggle hiding unloaded units.</p></body></html>"
-#~ msgstr ""
-#~ "<html><head/><body><p>ჩაუტვირთავი ერთეულების დამალვის გადართვა.</p></"
-#~ "body></html>"
-
-#~ msgid "Overall stats:"
-#~ msgstr "ზოგადი სტატისტიკა:"
-
-#~ msgid "&File"
-#~ msgstr "&ფაილი"
-
-#~ msgid "&View"
-#~ msgstr "&ხედი"
-
-#~ msgid "&Daemon"
-#~ msgstr "&დემონი"
-
-#~ msgid "&Unit"
-#~ msgstr "&ერთეული"
-
-#~ msgid "&Session"
-#~ msgstr "&სესია"
-
-#~ msgid "Unit Toolbar"
-#~ msgstr "სერვისის ხელსაწყოების ზოლი"
-
-#~ msgid "Config File Toolbar"
-#~ msgstr "კონფიგურაციის ფაილის ხელსაწყოების ზოლი"
-
-#~ msgid "%1: Systemd daemon reloaded..."
-#~ msgstr "%1: Systemd-ის დემონი გადაიტვირთა..."
-
-#~ msgid "%1: User daemon reloaded..."
-#~ msgstr "%1: მომხმარებლის დემონი გადაიტვირთა..."
-
-#~ msgid "%1: System units changed..."
-#~ msgstr "%1: სისტემური სერვისები შეიცვალა..."
-
-#~ msgid "%1: %2 successfully written..."
-#~ msgstr "%1: %2 წარმატებით ჩაიწერა..."
-
-#~ msgid "Systemd management utility"
-#~ msgstr "Systemd-ის მართვის ხელსაწყო"
+msgstr "ერთეულების გამოთხოვა შეუძლებელია: %1"

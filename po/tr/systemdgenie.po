@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: systemdgenie\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-27 01:07+0000\n"
-"PO-Revision-Date: 2026-12-25 22:53+0300\n"
+"PO-Revision-Date: 2026-12-27 17:19+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -97,55 +97,54 @@ msgstr ""
 "görüntülemek için K Yardım Merkezi’ni kurun."
 
 #: src/controller.cpp:49
-#, fuzzy, kde-format
-#| msgid "System Units"
+#, kde-format
 msgid "System daemon"
-msgstr "Sistem Birimleri"
+msgstr "Sistem art alan süreci"
 
 #: src/controller.cpp:50 src/sessionmodel.cpp:260
 #, kde-format
 msgid "Sending %1 to %2…"
-msgstr ""
+msgstr "%1, %2 konumuna gönderiliyor…"
 
 #: src/controller.cpp:54 src/sessionmodel.cpp:264
 #, kde-format
 msgid "%1 on %2 failed: %3"
-msgstr ""
+msgstr "%2 üzerinde %1 başarısız oldu: %3"
 
 #: src/controller.cpp:57 src/sessionmodel.cpp:267
 #, kde-format
 msgid "%1 accepted for %2"
-msgstr ""
+msgstr "%2 için %1 kabul edildi"
 
 #: src/controller.cpp:72
 #, kde-format
 msgid "Sending %1 to the user daemon…"
-msgstr ""
+msgstr "%1, kullanıcı art alan sürecine gönderiliyor…"
 
 #: src/controller.cpp:79
 #, kde-format
 msgid "%1 on the user daemon failed: %2"
-msgstr ""
+msgstr "Kullanıcı art alan sürecinde %1 başarısız oldu: %2"
 
 #: src/controller.cpp:82
 #, kde-format
 msgid "%1 accepted for the user daemon"
-msgstr ""
+msgstr "%1, kullanıcı art alan süreci için kabul edildi"
 
 #: src/editor.cpp:67
 #, kde-format
 msgid "Unable to open %1: %2"
-msgstr ""
+msgstr "%1 açılamıyor: %2"
 
 #: src/editor.cpp:72 src/unitmodel.cpp:236
 #, kde-format
 msgid "Unable to read %1: %2"
-msgstr ""
+msgstr "%1 okunamıyor: %2"
 
 #: src/editor.cpp:91 src/editor.cpp:108
 #, kde-format
 msgid "Unable to save %1: %2"
-msgstr ""
+msgstr "%1 kaydedilemiyor: %2"
 
 #: src/main.cpp:34
 #, kde-format
@@ -186,18 +185,16 @@ msgid "Maintainer"
 msgstr "Bakımcı"
 
 #: src/qml/ConfigFilesPage.qml:36
-#, fuzzy, kde-format
-#| msgid "Systemd daemon configuration"
+#, kde-format
 msgctxt "@action:intoolbar"
 msgid "Open Configuration"
-msgstr "Systemd art alan süreci yapılandırması"
+msgstr "Yapılandırmayı Aç"
 
 #: src/qml/ConfigFilesPage.qml:41
-#, fuzzy, kde-format
-#| msgid "Open Man Page"
+#, kde-format
 msgctxt "@action:intoolbar"
 msgid "Open Manual"
-msgstr "Kılavuz Sayfasını Aç"
+msgstr "Kılavuzu Aç"
 
 #: src/qml/ConfigFilesPage.qml:52
 #, kde-format
@@ -205,26 +202,22 @@ msgid "Open Man Page"
 msgstr "Kılavuz Sayfasını Aç"
 
 #: src/qml/ConfigFilesPage.qml:61
-#, fuzzy, kde-format
-#| msgid "Systemd daemon configuration"
+#, kde-format
 msgctxt "@action"
 msgid "Open Configuration"
-msgstr "Systemd art alan süreci yapılandırması"
+msgstr "Yapılandırmayı Aç"
 
 #: src/qml/EditorPage.qml:38
-#, fuzzy, kde-format
-#| msgid "Editing %1"
+#, kde-format
 msgctxt "@title:window"
 msgid "Editing %1"
 msgstr "%1 Düzenleniyor"
 
 #: src/qml/EditorPage.qml:123
-#, fuzzy, kde-format
-#| msgctxt "NAME OF TRANSLATORS"
-#| msgid "Your names"
+#, kde-format
 msgctxt "@title:group"
 msgid "Your changes: %1"
-msgstr "Kaan ÖZDİNÇER"
+msgstr "Değişiklikleriniz: %1"
 
 #: src/qml/EditorPage.qml:135
 #, kde-format

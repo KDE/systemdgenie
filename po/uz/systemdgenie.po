@@ -78,13 +78,13 @@ msgstr "Fayl"
 #, kde-format
 msgctxt "@title:column"
 msgid "Modified"
-msgstr "Özgargan"
+msgstr "Özgartirilgan"
 
 #: src/configfilemodel.cpp:113
 #, kde-format
 msgctxt "@title:column"
 msgid "Description"
-msgstr "Taʼrifi"
+msgstr "Tavsif"
 
 #: src/configfilemodel.cpp:136
 #, kde-format
@@ -96,55 +96,54 @@ msgstr ""
 "uçun KHelpCenterʼni örnating."
 
 #: src/controller.cpp:49
-#, fuzzy, kde-format
-#| msgid "systemdGenie"
+#, kde-format
 msgid "System daemon"
-msgstr "systemdGenie"
+msgstr "Tizim demoni"
 
 #: src/controller.cpp:50 src/sessionmodel.cpp:260
 #, kde-format
 msgid "Sending %1 to %2…"
-msgstr ""
+msgstr "%2 ga %1 yuborilmoqda…"
 
 #: src/controller.cpp:54 src/sessionmodel.cpp:264
 #, kde-format
 msgid "%1 on %2 failed: %3"
-msgstr ""
+msgstr "%2 da %1 bajarilmadi: %3"
 
 #: src/controller.cpp:57 src/sessionmodel.cpp:267
 #, kde-format
 msgid "%1 accepted for %2"
-msgstr ""
+msgstr "%2 uçun %1 qabul qilindi"
 
 #: src/controller.cpp:72
 #, kde-format
 msgid "Sending %1 to the user daemon…"
-msgstr ""
+msgstr "Foydalanuvçi demoniga %1 yuborilmoqda…"
 
 #: src/controller.cpp:79
 #, kde-format
 msgid "%1 on the user daemon failed: %2"
-msgstr ""
+msgstr "Foydalanuvçi demonida %1 bajarilmadi: %2"
 
 #: src/controller.cpp:82
 #, kde-format
 msgid "%1 accepted for the user daemon"
-msgstr ""
+msgstr "Foydalanuvçi demoni uçun %1 qabul qilindi"
 
 #: src/editor.cpp:67
 #, kde-format
 msgid "Unable to open %1: %2"
-msgstr ""
+msgstr "%1 ni oçib bölmadi: %2"
 
 #: src/editor.cpp:72 src/unitmodel.cpp:236
 #, kde-format
 msgid "Unable to read %1: %2"
-msgstr ""
+msgstr "%1 ni öqib bölmadi: %2"
 
 #: src/editor.cpp:91 src/editor.cpp:108
 #, kde-format
 msgid "Unable to save %1: %2"
-msgstr ""
+msgstr "%1 ni saqlab bölmadi: %2"
 
 #: src/main.cpp:34
 #, kde-format
@@ -185,44 +184,39 @@ msgid "Maintainer"
 msgstr "Taʼminotçi"
 
 #: src/qml/ConfigFilesPage.qml:36
-#, fuzzy, kde-format
-#| msgid "Systemd daemon configuration"
+#, kde-format
 msgctxt "@action:intoolbar"
 msgid "Open Configuration"
-msgstr "Systemd demoni konfiguratsiyasi"
+msgstr "Konfiguratsiyani oçiş"
 
 #: src/qml/ConfigFilesPage.qml:41
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Open Manual"
-msgstr ""
+msgstr "Qöllanmani oçiş"
 
 #: src/qml/ConfigFilesPage.qml:52
 #, kde-format
 msgid "Open Man Page"
-msgstr ""
+msgstr "Man sahifasini oçiş"
 
 #: src/qml/ConfigFilesPage.qml:61
-#, fuzzy, kde-format
-#| msgid "Systemd daemon configuration"
+#, kde-format
 msgctxt "@action"
 msgid "Open Configuration"
-msgstr "Systemd demoni konfiguratsiyasi"
+msgstr "Konfiguratsiyani oçiş"
 
 #: src/qml/EditorPage.qml:38
-#, fuzzy, kde-format
-#| msgid "Editing %1"
+#, kde-format
 msgctxt "@title:window"
 msgid "Editing %1"
 msgstr "%1 tahrirlanmoqda"
 
 #: src/qml/EditorPage.qml:123
-#, fuzzy, kde-format
-#| msgctxt "NAME OF TRANSLATORS"
-#| msgid "Your names"
+#, kde-format
 msgctxt "@title:group"
 msgid "Your changes: %1"
-msgstr "Mirzobek Idiyev"
+msgstr "Sizning özgartirişlaringiz: %1"
 
 #: src/qml/EditorPage.qml:135
 #, kde-format
@@ -231,85 +225,86 @@ msgid ""
 "Only add the settings you want to change, below their section name, for "
 "example [Service]."
 msgstr ""
+"Faqat özgartirmoqçi bölgan sozlamalaringizni ularning bölim nomi ostiga "
+"qöşing, masalan, [Service]."
 
 #: src/qml/EditorPage.qml:157
 #, kde-format
 msgctxt "@title:group"
 msgid "Original (read-only): %1"
-msgstr ""
+msgstr "Asl nusxasi (faqat öqiş uçun): %1"
 
 #: src/qml/EditorPage.qml:184
 #, kde-format
 msgctxt "@title:window"
 msgid "Unsaved Changes"
-msgstr ""
+msgstr "Saqlanmagan özgartirişlar"
 
 #: src/qml/EditorPage.qml:185
 #, kde-format
 msgctxt "@info"
 msgid "Do you want to save your changes to %1?"
-msgstr ""
+msgstr "%1 ga kiritilgan özgartirişlarni saqlamoqçimisiz?"
 
 #: src/qml/EditorPage.qml:198
 #, kde-format
 msgctxt "@title:window"
 msgid "Revert to Original"
-msgstr ""
+msgstr "Asl holiga qaytariş"
 
 #: src/qml/EditorPage.qml:199
 #, kde-format
 msgctxt "@info"
 msgid "This deletes your changes in %1."
-msgstr ""
+msgstr "Bu %1 dagi özgartirişlaringizni öçirib taşlaydi."
 
 #: src/qml/EditorPage.qml:203
 #, kde-format
 msgctxt "@action:button"
 msgid "Revert"
-msgstr ""
+msgstr "Qaytariş"
 
 #: src/qml/EditorPage.qml:217
 #, kde-format
 msgctxt "@action:button"
 msgid "Revert to Original…"
-msgstr ""
+msgstr "Asl holiga qaytariş…"
 
 #: src/qml/EditorPage.qml:227
 #, kde-format
 msgctxt "@action:button"
 msgid "Save"
-msgstr ""
+msgstr "Saqlaş"
 
 #: src/qml/EditorPage.qml:235
 #, kde-format
 msgctxt "@action:button"
 msgid "Cancel"
-msgstr ""
+msgstr "Bekor qiliş"
 
 #: src/qml/LogPage.qml:16
 #, kde-format
 msgctxt "@title:window"
 msgid "Logs of %1"
-msgstr ""
+msgstr "%1 jurnallari"
 
 #: src/qml/LogPage.qml:22
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Copy Logs"
-msgstr ""
+msgstr "Jurnallardan nusxa oliş"
 
 #: src/qml/LogPage.qml:69 src/qml/UnitPage.qml:166 src/qml/UnitsPage.qml:252
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Loading…"
-msgstr ""
+msgstr "Yuklanmoqda…"
 
 #: src/qml/LogPage.qml:69 src/qml/UnitPage.qml:167
-#, fuzzy, kde-format
-#| msgid "<br><i>No log entries found for this unit.</i>"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "No log entries found"
-msgstr "<br><i>Uşbu birlik uçun jurnal yozuvlari topilmadi.</i>"
+msgstr "Jurnal yozuvlari topilmadi"
 
 #: src/qml/Main.qml:50
 #, kde-format
@@ -318,126 +313,122 @@ msgid ""
 "Unit saved. Reload systemd to apply the new definition. Running services may "
 "also need a restart."
 msgstr ""
+"Birlik saqlandi. Yangi taʼrifni qöllaş uçun systemdʼni qayta yuklang. Işlab "
+"turgan xizmatlarni ham qayta işga tuşiriş kerak bölişi mumkin."
 
 #: src/qml/Main.qml:52
 #, kde-format
 msgctxt "@action:button"
 msgid "Reload systemd"
-msgstr ""
+msgstr "systemdʼni qayta yuklaş"
 
 #: src/qml/Main.qml:59 src/qml/UnitPage.qml:173
 #, kde-format
 msgctxt "@action:button"
 msgid "View Logs"
-msgstr ""
+msgstr "Jurnallarni köriş"
 
 #: src/qml/Main.qml:105
 #, kde-format
 msgctxt "@action:button"
 msgid "System Units"
-msgstr ""
+msgstr "Tizim birliklari"
 
 #: src/qml/Main.qml:118
 #, kde-format
 msgctxt "@action:button"
 msgid "User Units"
-msgstr ""
+msgstr "Foydalanuvçi birliklari"
 
 #: src/qml/Main.qml:131
 #, kde-format
 msgctxt "@action:button"
 msgid "Config Files"
-msgstr ""
+msgstr "Konfiguratsiya fayllari"
 
 #: src/qml/Main.qml:142
-#, fuzzy, kde-format
-#| msgid "Session ID"
+#, kde-format
 msgctxt "@action:button"
 msgid "Sessions"
-msgstr "Seans ID si"
+msgstr "Seanslar"
 
 #: src/qml/Main.qml:152
-#, fuzzy, kde-format
-#| msgctxt "@title:column (name of the timer)"
-#| msgid "Timer"
+#, kde-format
 msgctxt "@action:button"
 msgid "Timers"
-msgstr "Taymer"
+msgstr "Taymerlar"
 
 #: src/qml/Main.qml:215
 #, kde-format
 msgctxt "@action:button"
 msgid "Open Menu"
-msgstr ""
+msgstr "Menyuni oçiş"
 
 #: src/qml/Main.qml:222
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Reload systemd"
-msgstr ""
+msgstr "systemdʼni qayta yuklaş"
 
 #: src/qml/Main.qml:228
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Re-execute systemd"
-msgstr ""
+msgstr "systemdʼni qayta bajariş"
 
 #: src/qml/Main.qml:234
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Reload user systemd"
-msgstr ""
+msgstr "Foydalanuvçi systemdʼsini qayta yuklaş"
 
 #: src/qml/Main.qml:241
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Re-execute user systemd"
-msgstr ""
+msgstr "Foydalanuvçi systemdʼsini qayta bajariş"
 
 #: src/qml/Main.qml:248
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "View Logs"
-msgstr ""
+msgstr "Jurnallarni köriş"
 
 #: src/qml/Main.qml:259
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "About %1"
-msgstr ""
+msgstr "%1 haqida"
 
 #: src/qml/Main.qml:265
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "About KDE"
-msgstr ""
+msgstr "KDE haqida"
 
 #: src/qml/SessionsPage.qml:39
-#, fuzzy, kde-format
-#| msgctxt "@title:column (name of the service activated by the timer)"
-#| msgid "Activates"
+#, kde-format
 msgctxt "@action"
 msgid "Activate Session"
-msgstr "Faollaştiradi"
+msgstr "Seansni faollaştiriş"
 
 #: src/qml/SessionsPage.qml:47
 #, kde-format
 msgctxt "@action"
 msgid "Terminate Session"
-msgstr ""
+msgstr "Seansni tugatiş"
 
 #: src/qml/SessionsPage.qml:60
-#, fuzzy, kde-format
-#| msgid "Session ID"
+#, kde-format
 msgctxt "@action"
 msgid "Lock Session"
-msgstr "Seans ID si"
+msgstr "Seansni qulflaş"
 
 #: src/qml/SessionsPage.qml:78
 #, kde-format
 msgctxt "@title:window"
 msgid "Terminate Session"
-msgstr ""
+msgstr "Seansni tugatiş"
 
 #: src/qml/SessionsPage.qml:80
 #, kde-format
@@ -446,6 +437,8 @@ msgid ""
 "This is your current session. You will be logged out, all your programs will "
 "be closed and unsaved work will be lost."
 msgstr ""
+"Bu sizning joriy seansingiz. Siz tizimdan çiqarilasiz, barça dasturlaringiz "
+"yopiladi va saqlanmagan işlar yöqoladi."
 
 #: src/qml/SessionsPage.qml:81
 #, kde-format
@@ -454,72 +447,68 @@ msgid ""
 "All programs in session %1 of %2 will be closed and unsaved work will be "
 "lost."
 msgstr ""
+"%2 foydalanuvçisining %1 seansidagi barça dasturlar yopiladi va saqlanmagan "
+"işlar yöqoladi."
 
 #: src/qml/SessionsPage.qml:85
 #, kde-format
 msgctxt "@action:button"
 msgid "Terminate"
-msgstr ""
+msgstr "Tugatiş"
 
 #: src/qml/TimersPage.qml:33
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Loading"
-msgstr ""
+msgstr "Yuklanmoqda"
 
 #: src/qml/UnitPage.qml:54
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Restart"
-msgstr ""
+msgstr "Qayta işga tuşiriş"
 
 #: src/qml/UnitPage.qml:61
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Refresh"
-msgstr ""
+msgstr "Yangilaş"
 
 #: src/qml/UnitPage.qml:66
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Close"
-msgstr ""
+msgstr "Yopiş"
 
 #: src/qml/UnitPage.qml:75
 #, kde-format
 msgctxt "@title:group"
 msgid "Information"
-msgstr ""
+msgstr "Maʼlumot"
 
 #: src/qml/UnitPage.qml:82
-#, fuzzy, kde-format
-#| msgctxt "@title:column"
-#| msgid "Description"
+#, kde-format
 msgctxt "@label"
 msgid "Description:"
-msgstr "Taʼrifi"
+msgstr "Tavsif:"
 
 #: src/qml/UnitPage.qml:88
-#, fuzzy, kde-format
-#| msgid "<b>Unit file: </b>"
+#, kde-format
 msgctxt "@label"
 msgid "Unit file:"
-msgstr "<b>Birlik fayli: </b>"
+msgstr "Birlik fayli:"
 
 #: src/qml/UnitPage.qml:94
-#, fuzzy, kde-format
-#| msgid "<br><b>Source path: </b>%1"
+#, kde-format
 msgctxt "@label"
 msgid "Source path:"
-msgstr "<br><b>Manba yöli: </b>%1"
+msgstr "Manba yöli:"
 
 #: src/qml/UnitPage.qml:101
-#, fuzzy, kde-format
-#| msgctxt "@title:column (name of the service activated by the timer)"
-#| msgid "Activates"
+#, kde-format
 msgctxt "@label"
 msgid "Activated:"
-msgstr "Faollaştiradi"
+msgstr "Faollaştirilgan:"
 
 #: src/qml/UnitPage.qml:102 src/qml/UnitPage.qml:108 src/timermodel.cpp:86
 #: src/timermodel.cpp:91 src/timermodel.cpp:96 src/timermodel.cpp:101
@@ -529,246 +518,238 @@ msgid "n/a"
 msgstr "mavjud emas"
 
 #: src/qml/UnitPage.qml:107
-#, fuzzy, kde-format
-#| msgid "<br><b>Deactivated: </b>"
+#, kde-format
 msgctxt "@label"
 msgid "Deactivated:"
-msgstr "<br><b>Öçirilgan: </b>"
+msgstr "Öçirilgan:"
 
 #: src/qml/UnitPage.qml:113
 #, kde-format
 msgctxt "@title:group"
 msgid "Service status"
-msgstr ""
+msgstr "Xizmat holati"
 
 #: src/qml/UnitPage.qml:122
-#, fuzzy, kde-format
-#| msgid "State"
+#, kde-format
 msgctxt "@label"
 msgid "State:"
-msgstr "Holati"
+msgstr "Holati:"
 
 #: src/qml/UnitPage.qml:127
 #, kde-format
 msgctxt "@label"
 msgid "Result:"
-msgstr ""
+msgstr "Natija:"
 
 #: src/qml/UnitPage.qml:133
 #, kde-format
 msgctxt "@label"
 msgid "Main process exit status:"
-msgstr ""
+msgstr "Asosiy jarayon çiqiş holati:"
 
 #: src/qml/UnitPage.qml:140
-#, fuzzy, kde-format
-#| msgid "<hr><b>Last log entries:</b>"
+#, kde-format
 msgctxt "@title:group"
 msgid "Last log entries"
-msgstr "<hr><b>Oxirgi jurnal yozuvlari:</b>"
+msgstr "Oxirgi jurnal yozuvlari"
 
 #: src/qml/UnitsPage.qml:43
 #, kde-format
 msgctxt "@action:button"
 msgid "Failed (%1)"
-msgstr ""
+msgstr "Xatolik (%1)"
 
 #: src/qml/UnitsPage.qml:50
 #, kde-format
 msgctxt "@option:check"
 msgid "Hide inactive"
-msgstr ""
+msgstr "Nofaollarni yaşiriş"
 
 #: src/qml/UnitsPage.qml:57
 #, kde-format
 msgctxt "@option:check"
 msgid "Hide unloaded"
-msgstr ""
+msgstr "Yuklanmaganlarni yaşiriş"
 
 #: src/qml/UnitsPage.qml:65
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "All"
-msgstr ""
+msgstr "Barçasi"
 
 #: src/qml/UnitsPage.qml:66
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Services"
-msgstr ""
+msgstr "Xizmatlar"
 
 #: src/qml/UnitsPage.qml:67
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Automounts"
-msgstr ""
+msgstr "Avto-ulaşlar"
 
 #: src/qml/UnitsPage.qml:68
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Devices"
-msgstr ""
+msgstr "Qurilmalar"
 
 #: src/qml/UnitsPage.qml:69
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Mounts"
-msgstr ""
+msgstr "Ulaşlar"
 
 #: src/qml/UnitsPage.qml:70
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Paths"
-msgstr ""
+msgstr "Yöllar"
 
 #: src/qml/UnitsPage.qml:71
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Scopes"
-msgstr ""
+msgstr "Doiralar"
 
 #: src/qml/UnitsPage.qml:72
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Slices"
-msgstr ""
+msgstr "Kesimlar"
 
 #: src/qml/UnitsPage.qml:73
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Sockets"
-msgstr ""
+msgstr "Soketlar"
 
 #: src/qml/UnitsPage.qml:74
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Swaps"
-msgstr ""
+msgstr "Svoplar"
 
 #: src/qml/UnitsPage.qml:75
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Targets"
-msgstr ""
+msgstr "Maqsadlar"
 
 #: src/qml/UnitsPage.qml:76
-#, fuzzy, kde-format
-#| msgctxt "@title:column (name of the timer)"
-#| msgid "Timer"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Timers"
-msgstr "Taymer"
+msgstr "Taymerlar"
 
 #: src/qml/UnitsPage.qml:100
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Start"
-msgstr ""
+msgstr "Işga tuşiriş"
 
 #: src/qml/UnitsPage.qml:105
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Stop"
-msgstr ""
+msgstr "Töxtatiş"
 
 #: src/qml/UnitsPage.qml:110
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Reload"
-msgstr ""
+msgstr "Qayta yuklaş"
 
 #: src/qml/UnitsPage.qml:123
 #, kde-format
 msgctxt "First part of 'Total: %1, %2, %3'"
 msgid "1 unit"
 msgid_plural "%1 units"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "1 birlik"
+msgstr[1] "%1 birlik"
 
 #: src/qml/UnitsPage.qml:124
 #, kde-format
 msgctxt "Second part of 'Total: %1, %2, %3'"
 msgid "1 active"
 msgid_plural "%1 active"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "1 faol"
+msgstr[1] "%1 faol"
 
 #: src/qml/UnitsPage.qml:125
-#, fuzzy, kde-format
-#| msgid " (display %1)"
+#, kde-format
 msgctxt "Third part of 'Total: %1, %2, %3'"
 msgid "1 displayed"
 msgid_plural "%1 displayed"
-msgstr[0] " (displey %1)"
-msgstr[1] " (displey %1)"
+msgstr[0] "1 körsatilgan"
+msgstr[1] "%1 körsatilgan"
 
 #: src/qml/UnitsPage.qml:126
 #, kde-format
 msgctxt "%1 is '%1 units' and %2 is '%2 active' and %3 is '%3 displayed'"
 msgid "Total: %1, %2, %3"
-msgstr ""
+msgstr "Jami: %1, %2, %3"
 
 #: src/qml/UnitsPage.qml:164
 #, kde-format
 msgctxt "@action"
 msgid "Start Unit"
-msgstr ""
+msgstr "Birlikni işga tuşiriş"
 
 #: src/qml/UnitsPage.qml:172
-#, fuzzy, kde-format
-#| msgid "Unit"
+#, kde-format
 msgctxt "@action"
 msgid "Stop Unit"
-msgstr "Birlik"
+msgstr "Birlikni töxtatiş"
 
 #: src/qml/UnitsPage.qml:180
 #, kde-format
 msgctxt "@action"
 msgid "Restart Unit"
-msgstr ""
+msgstr "Birlikni qayta işga tuşiriş"
 
 #: src/qml/UnitsPage.qml:188
 #, kde-format
 msgctxt "@action"
 msgid "Reload Unit"
-msgstr ""
+msgstr "Birlikni qayta yuklaş"
 
 #: src/qml/UnitsPage.qml:200
 #, kde-format
 msgctxt "@action"
 msgid "Enable Unit"
-msgstr ""
+msgstr "Birlikni yoqiş"
 
 #: src/qml/UnitsPage.qml:209
 #, kde-format
 msgctxt "@action"
 msgid "Disable Unit"
-msgstr ""
+msgstr "Birlikni öçiriş"
 
 #: src/qml/UnitsPage.qml:223
-#, fuzzy, kde-format
-#| msgid "Unit"
+#, kde-format
 msgctxt "@action"
 msgid "Mask Unit"
-msgstr "Birlik"
+msgstr "Birlikni niqoblaş"
 
 #: src/qml/UnitsPage.qml:230
 #, kde-format
 msgctxt "@action"
 msgid "Unmask Unit"
-msgstr ""
+msgstr "Birlikdan niqobni olib taşlaş"
 
 #: src/qml/UnitsPage.qml:242
 #, kde-format
 msgctxt "@action"
 msgid "Edit Unit…"
-msgstr ""
+msgstr "Birlikni tahrirlaş…"
 
 #: src/qml/UnitsPage.qml:253
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No matching units"
-msgstr ""
+msgstr "Mos keluvçi birliklar yöq"
 
 #: src/sessionmodel.cpp:72
 #, kde-format
@@ -861,10 +842,9 @@ msgid "Unable to fetch sessions list: %1"
 msgstr "Seanslar röyxatini olib bölmadi: %1"
 
 #: src/sessionmodel.cpp:259
-#, fuzzy, kde-format
-#| msgid "Session ID"
+#, kde-format
 msgid "Session %1"
-msgstr "Seans ID si"
+msgstr "%1-seans"
 
 #: src/timermodel.cpp:52
 #, kde-format
@@ -923,200 +903,193 @@ msgid "Unit State"
 msgstr "Birlik holati"
 
 #: src/unitmodel.cpp:119
-#, fuzzy, kde-format
-#| msgctxt "@title:column"
-#| msgid "Description"
+#, kde-format
 msgid "Description"
-msgstr "Taʼrifi"
+msgstr "Tavsif"
 
 #: src/unitmodel.cpp:246
 #, kde-format
 msgctxt "@info"
 msgid "Starting %1…"
-msgstr ""
+msgstr "%1 işga tuşirilmoqda…"
 
 #: src/unitmodel.cpp:249
 #, kde-format
 msgctxt "@info"
 msgid "Stopping %1…"
-msgstr ""
+msgstr "%1 töxtatilmoqda…"
 
 #: src/unitmodel.cpp:252
 #, kde-format
 msgctxt "@info"
 msgid "Restarting %1…"
-msgstr ""
+msgstr "%1 qayta işga tuşirilmoqda…"
 
 #: src/unitmodel.cpp:255
 #, kde-format
 msgctxt "@info"
 msgid "Reloading %1…"
-msgstr ""
+msgstr "%1 qayta yuklanmoqda…"
 
 #: src/unitmodel.cpp:258
 #, kde-format
 msgctxt "@info"
 msgid "Enabling %1…"
-msgstr ""
+msgstr "%1 yoqilmoqda…"
 
 #: src/unitmodel.cpp:261
 #, kde-format
 msgctxt "@info"
 msgid "Disabling %1…"
-msgstr ""
+msgstr "%1 öçirilmoqda…"
 
 #: src/unitmodel.cpp:264
 #, kde-format
 msgctxt "@info"
 msgid "Masking %1…"
-msgstr ""
+msgstr "%1 niqoblanmoqda…"
 
 #: src/unitmodel.cpp:267
 #, kde-format
 msgctxt "@info"
 msgid "Unmasking %1…"
-msgstr ""
+msgstr "%1 dan niqob olib taşlanmoqda…"
 
 #: src/unitmodel.cpp:275
 #, kde-format
 msgctxt "@info"
 msgid "%1 started"
-msgstr ""
+msgstr "%1 işga tuşirildi"
 
 #: src/unitmodel.cpp:278
 #, kde-format
 msgctxt "@info"
 msgid "%1 stopped"
-msgstr ""
+msgstr "%1 töxtatildi"
 
 #: src/unitmodel.cpp:281
 #, kde-format
 msgctxt "@info"
 msgid "%1 restarted"
-msgstr ""
+msgstr "%1 qayta işga tuşirildi"
 
 #: src/unitmodel.cpp:284
 #, kde-format
 msgctxt "@info"
 msgid "%1 reloaded"
-msgstr ""
+msgstr "%1 qayta yuklandi"
 
 #: src/unitmodel.cpp:287
 #, kde-format
 msgctxt "@info"
 msgid "%1 enabled"
-msgstr ""
+msgstr "%1 yoqildi"
 
 #: src/unitmodel.cpp:290
 #, kde-format
 msgctxt "@info"
 msgid "%1 disabled"
-msgstr ""
+msgstr "%1 öçirildi"
 
 #: src/unitmodel.cpp:293
 #, kde-format
 msgctxt "@info"
 msgid "%1 masked"
-msgstr ""
+msgstr "%1 niqoblandi"
 
 #: src/unitmodel.cpp:296
 #, kde-format
 msgctxt "@info"
 msgid "%1 unmasked"
-msgstr ""
+msgstr "%1 dan niqob olib taşlandi"
 
 #: src/unitmodel.cpp:304
 #, kde-format
 msgctxt "@info"
 msgid "Unable to start %1"
-msgstr ""
+msgstr "%1 ni işga tuşirib bölmadi"
 
 #: src/unitmodel.cpp:307
-#, fuzzy, kde-format
-#| msgid "Unable to fetch sessions list: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Unable to stop %1"
-msgstr "Seanslar röyxatini olib bölmadi: %1"
+msgstr "%1 ni töxtatib bölmadi"
 
 #: src/unitmodel.cpp:310
-#, fuzzy, kde-format
-#| msgid "Unable to fetch sessions list: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Unable to restart %1"
-msgstr "Seanslar röyxatini olib bölmadi: %1"
+msgstr "%1 ni qayta işga tuşirib bölmadi"
 
 #: src/unitmodel.cpp:313
 #, kde-format
 msgctxt "@info"
 msgid "Unable to reload %1"
-msgstr ""
+msgstr "%1 ni qayta yuklab bölmadi"
 
 #: src/unitmodel.cpp:316
-#, fuzzy, kde-format
-#| msgid "Unable to fetch sessions list: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Unable to enable %1"
-msgstr "Seanslar röyxatini olib bölmadi: %1"
+msgstr "%1 ni yoqib bölmadi"
 
 #: src/unitmodel.cpp:319
-#, fuzzy, kde-format
-#| msgid "Unable to fetch sessions list: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Unable to disable %1"
-msgstr "Seanslar röyxatini olib bölmadi: %1"
+msgstr "%1 ni öçirib bölmadi"
 
 #: src/unitmodel.cpp:322
 #, kde-format
 msgctxt "@info"
 msgid "Unable to mask %1"
-msgstr ""
+msgstr "%1 ni niqoblab bölmadi"
 
 #: src/unitmodel.cpp:325
 #, kde-format
 msgctxt "@info"
 msgid "Unable to unmask %1"
-msgstr ""
+msgstr "%1 dan niqobni olib taşlab bölmadi"
 
 #: src/unitmodel.cpp:381
 #, kde-format
 msgid "Unknown error"
-msgstr ""
+msgstr "Nomaʼlum xato"
 
 #: src/unitmodel.cpp:394
 #, kde-format
 msgctxt "@info %1 is a message like 'Unable to start foo.service'"
 msgid "%1: %2"
-msgstr ""
+msgstr "%1: %2"
 
 #: src/unitmodel.cpp:431
 #, kde-format
 msgctxt "@info %1 is a message like 'Unable to start foo.service'"
 msgid "%1: replaced by another action"
-msgstr ""
+msgstr "%1: boşqa amal bilan almaştirildi"
 
 #: src/unitmodel.cpp:433
 #, kde-format
 msgctxt "@info %1 is a message like 'Unable to start foo.service'"
 msgid "%1: not possible in its current state"
-msgstr ""
+msgstr "%1: joriy holatida buning iloji yöq"
 
 #: src/unitmodel.cpp:435
 #, kde-format
 msgctxt "@info %1 is a message like 'Unable to start foo.service'"
 msgid "%1: it took too long"
-msgstr ""
+msgstr "%1: juda köp vaqt oldi"
 
 #: src/unitmodel.cpp:437
 #, kde-format
 msgctxt "@info %1 is a message like 'Unable to start foo.service'"
 msgid "%1: a unit it depends on failed"
-msgstr ""
+msgstr "%1: u boğliq bölgan birlikda xatolik yuz berdi"
 
 #: src/unitmodel.cpp:515
-#, fuzzy, kde-format
-#| msgid "Unable to fetch sessions list: %1"
+#, kde-format
 msgid "Unable to fetch units: %1"
-msgstr "Seanslar röyxatini olib bölmadi: %1"
+msgstr "Birliklar röyxatini olib bölmadi: %1"
 
 #~ msgctxt "Editing file: <path to the edited file>"
 #~ msgid "Editing file: <code>%1</code>"

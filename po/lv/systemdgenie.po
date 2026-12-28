@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: systemdgenie\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-27 01:07+0000\n"
-"PO-Revision-Date: 2026-12-13 10:32+0200\n"
+"PO-Revision-Date: 2026-12-27 17:20+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -97,55 +97,54 @@ msgstr ""
 "„KHelpCenter“, lai skatītu „man“ lapas."
 
 #: src/controller.cpp:49
-#, fuzzy, kde-format
-#| msgid "System Units"
+#, kde-format
 msgid "System daemon"
-msgstr "Sistēmas vienības"
+msgstr "Sistēmas dēmons"
 
 #: src/controller.cpp:50 src/sessionmodel.cpp:260
 #, kde-format
 msgid "Sending %1 to %2…"
-msgstr ""
+msgstr "Sūta „%1“ (%2)…"
 
 #: src/controller.cpp:54 src/sessionmodel.cpp:264
 #, kde-format
 msgid "%1 on %2 failed: %3"
-msgstr ""
+msgstr "„%1“ neizdevās (%2): %3"
 
 #: src/controller.cpp:57 src/sessionmodel.cpp:267
 #, kde-format
 msgid "%1 accepted for %2"
-msgstr ""
+msgstr "„%1“ ir pieņemts (%2)"
 
 #: src/controller.cpp:72
 #, kde-format
 msgid "Sending %1 to the user daemon…"
-msgstr ""
+msgstr "Sūta „%1“ lietotāja dēmonam…"
 
 #: src/controller.cpp:79
 #, kde-format
 msgid "%1 on the user daemon failed: %2"
-msgstr ""
+msgstr "„%1“ lietotāja dēmonā neizdevās: %2"
 
 #: src/controller.cpp:82
 #, kde-format
 msgid "%1 accepted for the user daemon"
-msgstr ""
+msgstr "Lietotāja dēmons pieņēma „%1“"
 
 #: src/editor.cpp:67
 #, kde-format
 msgid "Unable to open %1: %2"
-msgstr ""
+msgstr "Neizdodas atvērt „%1“: %2"
 
 #: src/editor.cpp:72 src/unitmodel.cpp:236
 #, kde-format
 msgid "Unable to read %1: %2"
-msgstr ""
+msgstr "Neizdodas nolasīt „%1“: %2"
 
 #: src/editor.cpp:91 src/editor.cpp:108
 #, kde-format
 msgid "Unable to save %1: %2"
-msgstr ""
+msgstr "Neizdodas saglabāt „%1“: %2"
 
 #: src/main.cpp:34
 #, kde-format
@@ -185,18 +184,16 @@ msgid "Maintainer"
 msgstr "Uzturētājs"
 
 #: src/qml/ConfigFilesPage.qml:36
-#, fuzzy, kde-format
-#| msgid "Systemd daemon configuration"
+#, kde-format
 msgctxt "@action:intoolbar"
 msgid "Open Configuration"
-msgstr "„Systemd“ dēmona konfigurācija"
+msgstr "Atvērt konfigurāciju"
 
 #: src/qml/ConfigFilesPage.qml:41
-#, fuzzy, kde-format
-#| msgid "Open Man Page"
+#, kde-format
 msgctxt "@action:intoolbar"
 msgid "Open Manual"
-msgstr "Atvērt „man“ lapu"
+msgstr "Atvērt rokasgrāmatu"
 
 #: src/qml/ConfigFilesPage.qml:52
 #, kde-format
@@ -204,26 +201,22 @@ msgid "Open Man Page"
 msgstr "Atvērt „man“ lapu"
 
 #: src/qml/ConfigFilesPage.qml:61
-#, fuzzy, kde-format
-#| msgid "Systemd daemon configuration"
+#, kde-format
 msgctxt "@action"
 msgid "Open Configuration"
-msgstr "„Systemd“ dēmona konfigurācija"
+msgstr "Atvērt konfigurāciju"
 
 #: src/qml/EditorPage.qml:38
-#, fuzzy, kde-format
-#| msgid "Editing %1"
+#, kde-format
 msgctxt "@title:window"
 msgid "Editing %1"
 msgstr "Rediģē „%1“"
 
 #: src/qml/EditorPage.qml:123
-#, fuzzy, kde-format
-#| msgctxt "NAME OF TRANSLATORS"
-#| msgid "Your names"
+#, kde-format
 msgctxt "@title:group"
 msgid "Your changes: %1"
-msgstr "Toms Trasūns"
+msgstr "Jūsu izmaiņas: %1"
 
 #: src/qml/EditorPage.qml:135
 #, kde-format
@@ -232,85 +225,86 @@ msgid ""
 "Only add the settings you want to change, below their section name, for "
 "example [Service]."
 msgstr ""
+"Pievienojiet tikai tos iestatījumus, kurus vēlaties mainīt, zem to sadaļas "
+"nosaukuma, piemēram, [Service]."
 
 #: src/qml/EditorPage.qml:157
 #, kde-format
 msgctxt "@title:group"
 msgid "Original (read-only): %1"
-msgstr ""
+msgstr "Oriģināls (tikai lasāms): %1"
 
 #: src/qml/EditorPage.qml:184
 #, kde-format
 msgctxt "@title:window"
 msgid "Unsaved Changes"
-msgstr ""
+msgstr "Nesaglabātas izmaiņas"
 
 #: src/qml/EditorPage.qml:185
 #, kde-format
 msgctxt "@info"
 msgid "Do you want to save your changes to %1?"
-msgstr ""
+msgstr "Vai vēlaties saglabāt savas „%1“ izmaiņas?"
 
 #: src/qml/EditorPage.qml:198
 #, kde-format
 msgctxt "@title:window"
 msgid "Revert to Original"
-msgstr ""
+msgstr "Atgriezt oriģinālu"
 
 #: src/qml/EditorPage.qml:199
 #, kde-format
 msgctxt "@info"
 msgid "This deletes your changes in %1."
-msgstr ""
+msgstr "Tiks dzēstas jūsu izmaiņas datnē „%1“."
 
 #: src/qml/EditorPage.qml:203
 #, kde-format
 msgctxt "@action:button"
 msgid "Revert"
-msgstr ""
+msgstr "Atgriezt"
 
 #: src/qml/EditorPage.qml:217
 #, kde-format
 msgctxt "@action:button"
 msgid "Revert to Original…"
-msgstr ""
+msgstr "Atgriezt oriģinālu…"
 
 #: src/qml/EditorPage.qml:227
 #, kde-format
 msgctxt "@action:button"
 msgid "Save"
-msgstr ""
+msgstr "Saglabāt"
 
 #: src/qml/EditorPage.qml:235
 #, kde-format
 msgctxt "@action:button"
 msgid "Cancel"
-msgstr ""
+msgstr "Atcelt"
 
 #: src/qml/LogPage.qml:16
 #, kde-format
 msgctxt "@title:window"
 msgid "Logs of %1"
-msgstr ""
+msgstr "„%1“ žurnāli"
 
 #: src/qml/LogPage.qml:22
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Copy Logs"
-msgstr ""
+msgstr "Kopēt žurnālus"
 
 #: src/qml/LogPage.qml:69 src/qml/UnitPage.qml:166 src/qml/UnitsPage.qml:252
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Loading…"
-msgstr ""
+msgstr "Ielādē…"
 
 #: src/qml/LogPage.qml:69 src/qml/UnitPage.qml:167
-#, fuzzy, kde-format
-#| msgid "<br><i>No log entries found for this unit.</i>"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "No log entries found"
-msgstr "<br><i>Šai vienībai nav atrasti žurnāla ieraksti.</i>"
+msgstr "Nav atrasts neviens žurnāla ieraksts"
 
 #: src/qml/Main.qml:50
 #, kde-format
@@ -319,86 +313,77 @@ msgid ""
 "Unit saved. Reload systemd to apply the new definition. Running services may "
 "also need a restart."
 msgstr ""
+"Vienība ir saglabāta. Pārlādējiet „systemd“, lai lietotu jauno definīciju. "
+"Var būt nepieciešams pārstartēt arī palaistos pakalpojumus."
 
 #: src/qml/Main.qml:52
-#, fuzzy, kde-format
-#| msgid "Re&load systemd"
+#, kde-format
 msgctxt "@action:button"
 msgid "Reload systemd"
-msgstr "Pār&lādēt „systemd“"
+msgstr "Pārlādēt „systemd“"
 
 #: src/qml/Main.qml:59 src/qml/UnitPage.qml:173
 #, kde-format
 msgctxt "@action:button"
 msgid "View Logs"
-msgstr ""
+msgstr "Skatīt žurnālus"
 
 #: src/qml/Main.qml:105
-#, fuzzy, kde-format
-#| msgid "System Units"
+#, kde-format
 msgctxt "@action:button"
 msgid "System Units"
 msgstr "Sistēmas vienības"
 
 #: src/qml/Main.qml:118
-#, fuzzy, kde-format
-#| msgid "User Units"
+#, kde-format
 msgctxt "@action:button"
 msgid "User Units"
 msgstr "Lietotāja vienības"
 
 #: src/qml/Main.qml:131
-#, fuzzy, kde-format
-#| msgid "Config Files"
+#, kde-format
 msgctxt "@action:button"
 msgid "Config Files"
 msgstr "Konfigurācijas datnes"
 
 #: src/qml/Main.qml:142
-#, fuzzy, kde-format
-#| msgid "Sessions"
+#, kde-format
 msgctxt "@action:button"
 msgid "Sessions"
 msgstr "Sesijas"
 
 #: src/qml/Main.qml:152
-#, fuzzy, kde-format
-#| msgid "Timers"
+#, kde-format
 msgctxt "@action:button"
 msgid "Timers"
 msgstr "Taimeri"
 
 #: src/qml/Main.qml:215
-#, fuzzy, kde-format
-#| msgid "Open Man Page"
+#, kde-format
 msgctxt "@action:button"
 msgid "Open Menu"
-msgstr "Atvērt „man“ lapu"
+msgstr "Atvērt izvēlni"
 
 #: src/qml/Main.qml:222
-#, fuzzy, kde-format
-#| msgid "Re&load systemd"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Reload systemd"
-msgstr "Pār&lādēt „systemd“"
+msgstr "Pārlādēt „systemd“"
 
 #: src/qml/Main.qml:228
-#, fuzzy, kde-format
-#| msgid "Re-e&xecute systemd"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Re-execute systemd"
-msgstr "No &jauna palaist „systemd“"
+msgstr "No jauna palaist „systemd“"
 
 #: src/qml/Main.qml:234
-#, fuzzy, kde-format
-#| msgid "Re&load user systemd"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Reload user systemd"
-msgstr "Pār&lādēt lietotāja „systemd“"
+msgstr "Pārlādēt lietotāja „systemd“"
 
 #: src/qml/Main.qml:241
-#, fuzzy, kde-format
-#| msgid "Re-e&xecute user systemd"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Re-execute user systemd"
 msgstr "No jauna palaist lietotāja „systemd“"
@@ -407,47 +392,43 @@ msgstr "No jauna palaist lietotāja „systemd“"
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "View Logs"
-msgstr ""
+msgstr "Skatīt žurnālus"
 
 #: src/qml/Main.qml:259
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "About %1"
-msgstr ""
+msgstr "Par „%1“"
 
 #: src/qml/Main.qml:265
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "About KDE"
-msgstr ""
+msgstr "Par KDE"
 
 #: src/qml/SessionsPage.qml:39
-#, fuzzy, kde-format
-#| msgid "Activate Session"
+#, kde-format
 msgctxt "@action"
 msgid "Activate Session"
 msgstr "Aktivēt sesiju"
 
 #: src/qml/SessionsPage.qml:47
-#, fuzzy, kde-format
-#| msgid "Terminate Session"
+#, kde-format
 msgctxt "@action"
 msgid "Terminate Session"
 msgstr "Izbeigt sesiju"
 
 #: src/qml/SessionsPage.qml:60
-#, fuzzy, kde-format
-#| msgid "Lock Session"
+#, kde-format
 msgctxt "@action"
 msgid "Lock Session"
 msgstr "Slēgt sesiju"
 
 #: src/qml/SessionsPage.qml:78
-#, fuzzy, kde-format
-#| msgid "Terminate Session"
+#, kde-format
 msgctxt "@title:window"
 msgid "Terminate Session"
-msgstr "Izbeigt sesiju"
+msgstr "Sesijas izbeigšana"
 
 #: src/qml/SessionsPage.qml:80
 #, kde-format
@@ -456,6 +437,8 @@ msgid ""
 "This is your current session. You will be logged out, all your programs will "
 "be closed and unsaved work will be lost."
 msgstr ""
+"Šī ir jūsu pašreizējā sesija. Notiks izrakstīšanās, visas jūsu programmas "
+"tiks aizvērtas un nesaglabātais darbs tiks zaudēts."
 
 #: src/qml/SessionsPage.qml:81
 #, kde-format
@@ -464,76 +447,68 @@ msgid ""
 "All programs in session %1 of %2 will be closed and unsaved work will be "
 "lost."
 msgstr ""
+"Visas programmas sesijā %1 (lietotājs %2) tiks aizvērtas un nesaglabātais "
+"darbs tiks zaudēts."
 
 #: src/qml/SessionsPage.qml:85
-#, fuzzy, kde-format
-#| msgid "Terminate Session"
+#, kde-format
 msgctxt "@action:button"
 msgid "Terminate"
-msgstr "Izbeigt sesiju"
+msgstr "Izbeigt"
 
 #: src/qml/TimersPage.qml:33
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Loading"
-msgstr ""
+msgstr "Ielādē"
 
 #: src/qml/UnitPage.qml:54
-#, fuzzy, kde-format
-#| msgid "Restart Unit"
+#, kde-format
 msgctxt "@action:intoolbar"
 msgid "Restart"
-msgstr "Pārstartēt vienību"
+msgstr "Pārstartēt"
 
 #: src/qml/UnitPage.qml:61
-#, fuzzy, kde-format
-#| msgctxt "@info:tooltip"
-#| msgid "Refresh"
+#, kde-format
 msgctxt "@action:intoolbar"
 msgid "Refresh"
-msgstr "Pārlādēt"
+msgstr "Atsvaidzināt"
 
 #: src/qml/UnitPage.qml:66
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Close"
-msgstr ""
+msgstr "Aizvērt"
 
 #: src/qml/UnitPage.qml:75
 #, kde-format
 msgctxt "@title:group"
 msgid "Information"
-msgstr ""
+msgstr "Informācija"
 
 #: src/qml/UnitPage.qml:82
-#, fuzzy, kde-format
-#| msgctxt "@title:column"
-#| msgid "Description"
+#, kde-format
 msgctxt "@label"
 msgid "Description:"
-msgstr "Apraksts"
+msgstr "Apraksts:"
 
 #: src/qml/UnitPage.qml:88
-#, fuzzy, kde-format
-#| msgid "<b>Unit file: </b>"
+#, kde-format
 msgctxt "@label"
 msgid "Unit file:"
-msgstr "<b>Vienības datne: </b>"
+msgstr "Vienības datne:"
 
 #: src/qml/UnitPage.qml:94
-#, fuzzy, kde-format
-#| msgid "<br><b>Source path: </b>%1"
+#, kde-format
 msgctxt "@label"
 msgid "Source path:"
-msgstr "<br><b>Avota ceļš: </b>%1"
+msgstr "Avota ceļš:"
 
 #: src/qml/UnitPage.qml:101
-#, fuzzy, kde-format
-#| msgctxt "@title:column (name of the service activated by the timer)"
-#| msgid "Activates"
+#, kde-format
 msgctxt "@label"
 msgid "Activated:"
-msgstr "Aktivizē"
+msgstr "Aktivēta:"
 
 #: src/qml/UnitPage.qml:102 src/qml/UnitPage.qml:108 src/timermodel.cpp:86
 #: src/timermodel.cpp:91 src/timermodel.cpp:96 src/timermodel.cpp:101
@@ -543,169 +518,148 @@ msgid "n/a"
 msgstr "n/p"
 
 #: src/qml/UnitPage.qml:107
-#, fuzzy, kde-format
-#| msgid "<br><b>Deactivated: </b>"
+#, kde-format
 msgctxt "@label"
 msgid "Deactivated:"
-msgstr "<br><b>Deaktivēta: </b>"
+msgstr "Deaktivēta:"
 
 #: src/qml/UnitPage.qml:113
-#, fuzzy, kde-format
-#| msgid "Services"
+#, kde-format
 msgctxt "@title:group"
 msgid "Service status"
-msgstr "Servisi"
+msgstr "Pakalpojuma statuss"
 
 #: src/qml/UnitPage.qml:122
-#, fuzzy, kde-format
-#| msgid "State"
+#, kde-format
 msgctxt "@label"
 msgid "State:"
-msgstr "Stāvoklis"
+msgstr "Stāvoklis:"
 
 #: src/qml/UnitPage.qml:127
 #, kde-format
 msgctxt "@label"
 msgid "Result:"
-msgstr ""
+msgstr "Rezultāts:"
 
 #: src/qml/UnitPage.qml:133
 #, kde-format
 msgctxt "@label"
 msgid "Main process exit status:"
-msgstr ""
+msgstr "Galvenā procesa izpildes statuss:"
 
 #: src/qml/UnitPage.qml:140
-#, fuzzy, kde-format
-#| msgid "<hr><b>Last log entries:</b>"
+#, kde-format
 msgctxt "@title:group"
 msgid "Last log entries"
-msgstr "<hr><b>Pēdējie žurnāla ieraksti:</b>"
+msgstr "Pēdējie žurnāla ieraksti"
 
 #: src/qml/UnitsPage.qml:43
 #, kde-format
 msgctxt "@action:button"
 msgid "Failed (%1)"
-msgstr ""
+msgstr "Neizdevušās (%1)"
 
 #: src/qml/UnitsPage.qml:50
-#, fuzzy, kde-format
-#| msgid "Hide inactive"
+#, kde-format
 msgctxt "@option:check"
 msgid "Hide inactive"
 msgstr "Slēpt neaktīvās"
 
 #: src/qml/UnitsPage.qml:57
-#, fuzzy, kde-format
-#| msgid "Hide unloaded"
+#, kde-format
 msgctxt "@option:check"
 msgid "Hide unloaded"
-msgstr "Slēpt izlādētās"
+msgstr "Slēpt neielādētās"
 
 #: src/qml/UnitsPage.qml:65
-#, fuzzy, kde-format
-#| msgid "All"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "All"
-msgstr "Visi"
+msgstr "Visas"
 
 #: src/qml/UnitsPage.qml:66
-#, fuzzy, kde-format
-#| msgid "Services"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Services"
-msgstr "Servisi"
+msgstr "Pakalpojumi"
 
 #: src/qml/UnitsPage.qml:67
-#, fuzzy, kde-format
-#| msgid "Automounts"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Automounts"
-msgstr "Automātiskā piemontēšana"
+msgstr "Automātiskie montējumi"
 
 #: src/qml/UnitsPage.qml:68
-#, fuzzy, kde-format
-#| msgid "Devices"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Devices"
 msgstr "Ierīces"
 
 #: src/qml/UnitsPage.qml:69
-#, fuzzy, kde-format
-#| msgid "Mounts"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Mounts"
-msgstr "Piemontēšana"
+msgstr "Montējumi"
 
 #: src/qml/UnitsPage.qml:70
-#, fuzzy, kde-format
-#| msgid "Paths"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Paths"
-msgstr "Ceļš"
+msgstr "Ceļi"
 
 #: src/qml/UnitsPage.qml:71
-#, fuzzy, kde-format
-#| msgid "Scopes"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Scopes"
 msgstr "Tvērumi"
 
 #: src/qml/UnitsPage.qml:72
-#, fuzzy, kde-format
-#| msgid "Slices"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Slices"
-msgstr "Šķēlumi"
+msgstr "Šķēles"
 
 #: src/qml/UnitsPage.qml:73
-#, fuzzy, kde-format
-#| msgid "Sockets"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Sockets"
 msgstr "Ligzdas"
 
 #: src/qml/UnitsPage.qml:74
-#, fuzzy, kde-format
-#| msgid "Swaps"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Swaps"
-msgstr "Mijmaiņas datnes"
+msgstr "Maiņatmiņas"
 
 #: src/qml/UnitsPage.qml:75
-#, fuzzy, kde-format
-#| msgid "Targets"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Targets"
 msgstr "Mērķi"
 
 #: src/qml/UnitsPage.qml:76
-#, fuzzy, kde-format
-#| msgid "Timers"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Timers"
 msgstr "Taimeri"
 
 #: src/qml/UnitsPage.qml:100
-#, fuzzy, kde-format
-#| msgid "Start Unit"
+#, kde-format
 msgctxt "@action:intoolbar"
 msgid "Start"
-msgstr "Sākt vienību"
+msgstr "Palaist"
 
 #: src/qml/UnitsPage.qml:105
-#, fuzzy, kde-format
-#| msgid "Stop Unit"
+#, kde-format
 msgctxt "@action:intoolbar"
 msgid "Stop"
-msgstr "Apturēt vienību"
+msgstr "Apturēt"
 
 #: src/qml/UnitsPage.qml:110
-#, fuzzy, kde-format
-#| msgid "Reload Unit"
+#, kde-format
 msgctxt "@action:intoolbar"
 msgid "Reload"
-msgstr "Pārlādēt vienību"
+msgstr "Pārlādēt"
 
 #: src/qml/UnitsPage.qml:123
 #, kde-format
@@ -741,73 +695,64 @@ msgid "Total: %1, %2, %3"
 msgstr "Kopā: %1, %2, %3"
 
 #: src/qml/UnitsPage.qml:164
-#, fuzzy, kde-format
-#| msgid "Start Unit"
+#, kde-format
 msgctxt "@action"
 msgid "Start Unit"
-msgstr "Sākt vienību"
+msgstr "Palaist vienību"
 
 #: src/qml/UnitsPage.qml:172
-#, fuzzy, kde-format
-#| msgid "Stop Unit"
+#, kde-format
 msgctxt "@action"
 msgid "Stop Unit"
 msgstr "Apturēt vienību"
 
 #: src/qml/UnitsPage.qml:180
-#, fuzzy, kde-format
-#| msgid "Restart Unit"
+#, kde-format
 msgctxt "@action"
 msgid "Restart Unit"
 msgstr "Pārstartēt vienību"
 
 #: src/qml/UnitsPage.qml:188
-#, fuzzy, kde-format
-#| msgid "Reload Unit"
+#, kde-format
 msgctxt "@action"
 msgid "Reload Unit"
 msgstr "Pārlādēt vienību"
 
 #: src/qml/UnitsPage.qml:200
-#, fuzzy, kde-format
-#| msgid "Enable Unit"
+#, kde-format
 msgctxt "@action"
 msgid "Enable Unit"
 msgstr "Ieslēgt vienību"
 
 #: src/qml/UnitsPage.qml:209
-#, fuzzy, kde-format
-#| msgid "Disable Unit"
+#, kde-format
 msgctxt "@action"
 msgid "Disable Unit"
 msgstr "Izslēgt vienību"
 
 #: src/qml/UnitsPage.qml:223
-#, fuzzy, kde-format
-#| msgid "Mask Unit"
+#, kde-format
 msgctxt "@action"
 msgid "Mask Unit"
 msgstr "Maskēt vienību"
 
 #: src/qml/UnitsPage.qml:230
-#, fuzzy, kde-format
-#| msgid "Unmask Unit"
+#, kde-format
 msgctxt "@action"
 msgid "Unmask Unit"
-msgstr "Noņemt vienības masku"
+msgstr "Atmaskēt vienību"
 
 #: src/qml/UnitsPage.qml:242
-#, fuzzy, kde-format
-#| msgid "Edit Unit File…"
+#, kde-format
 msgctxt "@action"
 msgid "Edit Unit…"
-msgstr "Rediģēt vienības datni…"
+msgstr "Rediģēt vienību…"
 
 #: src/qml/UnitsPage.qml:253
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No matching units"
-msgstr ""
+msgstr "Nav atbilstošu vienību"
 
 #: src/sessionmodel.cpp:72
 #, kde-format
@@ -900,10 +845,9 @@ msgid "Unable to fetch sessions list: %1"
 msgstr "Neizdodas izgūt sesiju sarakstu: %1"
 
 #: src/sessionmodel.cpp:259
-#, fuzzy, kde-format
-#| msgid "Session ID"
+#, kde-format
 msgid "Session %1"
-msgstr "Sesijas ID"
+msgstr "Sesija %1"
 
 #: src/timermodel.cpp:52
 #, kde-format
@@ -962,9 +906,7 @@ msgid "Unit State"
 msgstr "Vienības stāvoklis"
 
 #: src/unitmodel.cpp:119
-#, fuzzy, kde-format
-#| msgctxt "@title:column"
-#| msgid "Description"
+#, kde-format
 msgid "Description"
 msgstr "Apraksts"
 
@@ -972,193 +914,185 @@ msgstr "Apraksts"
 #, kde-format
 msgctxt "@info"
 msgid "Starting %1…"
-msgstr ""
+msgstr "Palaiž „%1“…"
 
 #: src/unitmodel.cpp:249
 #, kde-format
 msgctxt "@info"
 msgid "Stopping %1…"
-msgstr ""
+msgstr "Aptur „%1“…"
 
 #: src/unitmodel.cpp:252
 #, kde-format
 msgctxt "@info"
 msgid "Restarting %1…"
-msgstr ""
+msgstr "Pārstartē „%1“…"
 
 #: src/unitmodel.cpp:255
 #, kde-format
 msgctxt "@info"
 msgid "Reloading %1…"
-msgstr ""
+msgstr "Pārlādē „%1“…"
 
 #: src/unitmodel.cpp:258
 #, kde-format
 msgctxt "@info"
 msgid "Enabling %1…"
-msgstr ""
+msgstr "Ieslēdz „%1“…"
 
 #: src/unitmodel.cpp:261
 #, kde-format
 msgctxt "@info"
 msgid "Disabling %1…"
-msgstr ""
+msgstr "Izslēdz „%1“…"
 
 #: src/unitmodel.cpp:264
 #, kde-format
 msgctxt "@info"
 msgid "Masking %1…"
-msgstr ""
+msgstr "Maskē „%1“…"
 
 #: src/unitmodel.cpp:267
 #, kde-format
 msgctxt "@info"
 msgid "Unmasking %1…"
-msgstr ""
+msgstr "Atmaskē „%1“…"
 
 #: src/unitmodel.cpp:275
 #, kde-format
 msgctxt "@info"
 msgid "%1 started"
-msgstr ""
+msgstr "„%1“ ir palaista"
 
 #: src/unitmodel.cpp:278
 #, kde-format
 msgctxt "@info"
 msgid "%1 stopped"
-msgstr ""
+msgstr "„%1“ ir apturēta"
 
 #: src/unitmodel.cpp:281
 #, kde-format
 msgctxt "@info"
 msgid "%1 restarted"
-msgstr ""
+msgstr "„%1“ ir pārstartēta"
 
 #: src/unitmodel.cpp:284
 #, kde-format
 msgctxt "@info"
 msgid "%1 reloaded"
-msgstr ""
+msgstr "„%1“ ir pārlādēta"
 
 #: src/unitmodel.cpp:287
 #, kde-format
 msgctxt "@info"
 msgid "%1 enabled"
-msgstr ""
+msgstr "„%1“ ir ieslēgta"
 
 #: src/unitmodel.cpp:290
-#, fuzzy, kde-format
-#| msgctxt "Third part of 'Total: %1, %2, %3'"
-#| msgid "1 displayed"
-#| msgid_plural "%1 displayed"
+#, kde-format
 msgctxt "@info"
 msgid "%1 disabled"
-msgstr "%1 parādīta"
+msgstr "„%1“ ir izslēgta"
 
 #: src/unitmodel.cpp:293
 #, kde-format
 msgctxt "@info"
 msgid "%1 masked"
-msgstr ""
+msgstr "„%1“ ir maskēta"
 
 #: src/unitmodel.cpp:296
 #, kde-format
 msgctxt "@info"
 msgid "%1 unmasked"
-msgstr ""
+msgstr "„%1“ ir atmaskēta"
 
 #: src/unitmodel.cpp:304
 #, kde-format
 msgctxt "@info"
 msgid "Unable to start %1"
-msgstr ""
+msgstr "Neizdodas palaist „%1“"
 
 #: src/unitmodel.cpp:307
-#, fuzzy, kde-format
-#| msgid "Unable to fetch sessions list: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Unable to stop %1"
-msgstr "Neizdodas izgūt sesiju sarakstu: %1"
+msgstr "Neizdodas apturēt „%1“"
 
 #: src/unitmodel.cpp:310
-#, fuzzy, kde-format
-#| msgid "Unable to fetch sessions list: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Unable to restart %1"
-msgstr "Neizdodas izgūt sesiju sarakstu: %1"
+msgstr "Neizdodas pārstartēt „%1“"
 
 #: src/unitmodel.cpp:313
 #, kde-format
 msgctxt "@info"
 msgid "Unable to reload %1"
-msgstr ""
+msgstr "Neizdodas pārlādēt „%1“"
 
 #: src/unitmodel.cpp:316
-#, fuzzy, kde-format
-#| msgid "Unable to fetch sessions list: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Unable to enable %1"
-msgstr "Neizdodas izgūt sesiju sarakstu: %1"
+msgstr "Neizdodas ieslēgt „%1“"
 
 #: src/unitmodel.cpp:319
-#, fuzzy, kde-format
-#| msgid "Unable to fetch sessions list: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Unable to disable %1"
-msgstr "Neizdodas izgūt sesiju sarakstu: %1"
+msgstr "Neizdodas izslēgt „%1“"
 
 #: src/unitmodel.cpp:322
 #, kde-format
 msgctxt "@info"
 msgid "Unable to mask %1"
-msgstr ""
+msgstr "Neizdodas maskēt „%1“"
 
 #: src/unitmodel.cpp:325
 #, kde-format
 msgctxt "@info"
 msgid "Unable to unmask %1"
-msgstr ""
+msgstr "Neizdodas atmaskēt „%1“"
 
 #: src/unitmodel.cpp:381
 #, kde-format
 msgid "Unknown error"
-msgstr ""
+msgstr "Nezināma kļūda"
 
 #: src/unitmodel.cpp:394
 #, kde-format
 msgctxt "@info %1 is a message like 'Unable to start foo.service'"
 msgid "%1: %2"
-msgstr ""
+msgstr "%1: %2"
 
 #: src/unitmodel.cpp:431
 #, kde-format
 msgctxt "@info %1 is a message like 'Unable to start foo.service'"
 msgid "%1: replaced by another action"
-msgstr ""
+msgstr "%1: aizstāja cita darbība"
 
 #: src/unitmodel.cpp:433
 #, kde-format
 msgctxt "@info %1 is a message like 'Unable to start foo.service'"
 msgid "%1: not possible in its current state"
-msgstr ""
+msgstr "%1: pašreizējā stāvoklī nav iespējams"
 
 #: src/unitmodel.cpp:435
 #, kde-format
 msgctxt "@info %1 is a message like 'Unable to start foo.service'"
 msgid "%1: it took too long"
-msgstr ""
+msgstr "%1: tas prasīja pārāk ilgu laiku"
 
 #: src/unitmodel.cpp:437
 #, kde-format
 msgctxt "@info %1 is a message like 'Unable to start foo.service'"
 msgid "%1: a unit it depends on failed"
-msgstr ""
+msgstr "%1: neizdevās vienība, no kuras tā ir atkarīga"
 
 #: src/unitmodel.cpp:515
-#, fuzzy, kde-format
-#| msgid "Unable to fetch sessions list: %1"
+#, kde-format
 msgid "Unable to fetch units: %1"
-msgstr "Neizdodas izgūt sesiju sarakstu: %1"
+msgstr "Neizdodas izgūt vienības: %1"
 
 #~ msgctxt "Editing file: <path to the edited file>"
 #~ msgid "Editing file: <code>%1</code>"
