@@ -202,8 +202,7 @@ msgid "Open Manual"
 msgstr "Ouvrir une page de manuel"
 
 #: src/qml/ConfigFilesPage.qml:52
-#, fuzzy, kde-format
-#| msgid "Open Man Page"
+#, kde-format
 msgid "Open Man Page"
 msgstr "Ouvrir une page de manuel"
 
@@ -716,10 +715,7 @@ msgid "Reload"
 msgstr "Recharger l'unité"
 
 #: src/qml/UnitsPage.qml:123
-#, fuzzy, kde-format
-#| msgctxt "First part of 'Total: %1, %2, %3'"
-#| msgid "1 unit"
-#| msgid_plural "%1 units"
+#, kde-format
 msgctxt "First part of 'Total: %1, %2, %3'"
 msgid "1 unit"
 msgid_plural "%1 units"
@@ -727,10 +723,7 @@ msgstr[0] "1 unité"
 msgstr[1] "%1 unités"
 
 #: src/qml/UnitsPage.qml:124
-#, fuzzy, kde-format
-#| msgctxt "Second part of 'Total: %1, %2, %3'"
-#| msgid "1 active"
-#| msgid_plural "%1 active"
+#, kde-format
 msgctxt "Second part of 'Total: %1, %2, %3'"
 msgid "1 active"
 msgid_plural "%1 active"
@@ -738,10 +731,7 @@ msgstr[0] "1 activé"
 msgstr[1] "%1 activés"
 
 #: src/qml/UnitsPage.qml:125
-#, fuzzy, kde-format
-#| msgctxt "Third part of 'Total: %1, %2, %3'"
-#| msgid "1 displayed"
-#| msgid_plural "%1 displayed"
+#, kde-format
 msgctxt "Third part of 'Total: %1, %2, %3'"
 msgid "1 displayed"
 msgid_plural "%1 displayed"
@@ -749,9 +739,7 @@ msgstr[0] "1 affiché"
 msgstr[1] "%1 affichés"
 
 #: src/qml/UnitsPage.qml:126
-#, fuzzy, kde-format
-#| msgctxt "%1 is '%1 units' and %2 is '%2 active' and %3 is '%3 displayed'"
-#| msgid "Total: %1, %2, %3"
+#, kde-format
 msgctxt "%1 is '%1 units' and %2 is '%2 active' and %3 is '%3 displayed'"
 msgid "Total: %1, %2, %3"
 msgstr "Total : %1, %2, %3"
