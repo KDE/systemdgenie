@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: systemdgenie\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-27 01:07+0000\n"
-"PO-Revision-Date: 2026-12-25 22:18+0100\n"
+"PO-Revision-Date: 2026-12-28 17:50+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -105,7 +105,7 @@ msgstr "systemdGenie"
 #: src/controller.cpp:50 src/sessionmodel.cpp:260
 #, kde-format
 msgid "Sending %1 to %2…"
-msgstr ""
+msgstr "Enviando %1 a %2…"
 
 #: src/controller.cpp:54 src/sessionmodel.cpp:264
 #, kde-format
@@ -115,7 +115,7 @@ msgstr ""
 #: src/controller.cpp:57 src/sessionmodel.cpp:267
 #, kde-format
 msgid "%1 accepted for %2"
-msgstr ""
+msgstr "%1 aceptado para %2"
 
 #: src/controller.cpp:72
 #, kde-format
@@ -135,17 +135,17 @@ msgstr ""
 #: src/editor.cpp:67
 #, kde-format
 msgid "Unable to open %1: %2"
-msgstr ""
+msgstr "No se puede abrir %1: %2"
 
 #: src/editor.cpp:72 src/unitmodel.cpp:236
 #, kde-format
 msgid "Unable to read %1: %2"
-msgstr ""
+msgstr "No se puede leer %1: %2"
 
 #: src/editor.cpp:91 src/editor.cpp:108
 #, kde-format
 msgid "Unable to save %1: %2"
-msgstr ""
+msgstr "No se puede guardar %1: %2"
 
 #: src/main.cpp:34
 #, kde-format
@@ -186,44 +186,39 @@ msgid "Maintainer"
 msgstr "Responsable"
 
 #: src/qml/ConfigFilesPage.qml:36
-#, fuzzy, kde-format
-#| msgid "Systemd daemon configuration"
+#, kde-format
 msgctxt "@action:intoolbar"
 msgid "Open Configuration"
-msgstr "Configuración del demonio systemd"
+msgstr "Abrir configuración"
 
 #: src/qml/ConfigFilesPage.qml:41
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Open Manual"
-msgstr ""
+msgstr "Abrir manual"
 
 #: src/qml/ConfigFilesPage.qml:52
 #, kde-format
 msgid "Open Man Page"
-msgstr ""
+msgstr "Abrir página de manual"
 
 #: src/qml/ConfigFilesPage.qml:61
-#, fuzzy, kde-format
-#| msgid "Systemd daemon configuration"
+#, kde-format
 msgctxt "@action"
 msgid "Open Configuration"
-msgstr "Configuración del demonio systemd"
+msgstr "Abrir configuración"
 
 #: src/qml/EditorPage.qml:38
-#, fuzzy, kde-format
-#| msgid "Editing %1"
+#, kde-format
 msgctxt "@title:window"
 msgid "Editing %1"
 msgstr "Editando %1"
 
 #: src/qml/EditorPage.qml:123
-#, fuzzy, kde-format
-#| msgctxt "NAME OF TRANSLATORS"
-#| msgid "Your names"
+#, kde-format
 msgctxt "@title:group"
 msgid "Your changes: %1"
-msgstr "Eloy Cuadra"
+msgstr "Sus cambios: %1"
 
 #: src/qml/EditorPage.qml:135
 #, kde-format
@@ -237,81 +232,79 @@ msgstr ""
 #, kde-format
 msgctxt "@title:group"
 msgid "Original (read-only): %1"
-msgstr ""
+msgstr "Original (solo lectura): %1"
 
 #: src/qml/EditorPage.qml:184
 #, kde-format
 msgctxt "@title:window"
 msgid "Unsaved Changes"
-msgstr ""
+msgstr "Cambios sin guardar"
 
 #: src/qml/EditorPage.qml:185
 #, kde-format
 msgctxt "@info"
 msgid "Do you want to save your changes to %1?"
-msgstr ""
+msgstr "¿Desea guardar los cambios en %1?"
 
 #: src/qml/EditorPage.qml:198
 #, kde-format
 msgctxt "@title:window"
 msgid "Revert to Original"
-msgstr ""
+msgstr "Revertir al original"
 
 #: src/qml/EditorPage.qml:199
 #, kde-format
 msgctxt "@info"
 msgid "This deletes your changes in %1."
-msgstr ""
+msgstr "Esto borra sus cambios en %1."
 
 #: src/qml/EditorPage.qml:203
 #, kde-format
 msgctxt "@action:button"
 msgid "Revert"
-msgstr ""
+msgstr "Revertir"
 
 #: src/qml/EditorPage.qml:217
 #, kde-format
 msgctxt "@action:button"
 msgid "Revert to Original…"
-msgstr ""
+msgstr "Revertir al original…"
 
 #: src/qml/EditorPage.qml:227
 #, kde-format
 msgctxt "@action:button"
 msgid "Save"
-msgstr ""
+msgstr "Guardar"
 
 #: src/qml/EditorPage.qml:235
 #, kde-format
 msgctxt "@action:button"
 msgid "Cancel"
-msgstr ""
+msgstr "Cancelar"
 
 #: src/qml/LogPage.qml:16
 #, kde-format
 msgctxt "@title:window"
 msgid "Logs of %1"
-msgstr ""
+msgstr "Registros de %1"
 
 #: src/qml/LogPage.qml:22
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Copy Logs"
-msgstr ""
+msgstr "Copiar registros"
 
 #: src/qml/LogPage.qml:69 src/qml/UnitPage.qml:166 src/qml/UnitsPage.qml:252
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Loading…"
-msgstr ""
+msgstr "Cargando…"
 
 #: src/qml/LogPage.qml:69 src/qml/UnitPage.qml:167
-#, fuzzy, kde-format
-#| msgid "<br><i>No log entries found for this unit.</i>"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "No log entries found"
-msgstr ""
-"<br><i>No se han encontrado entradas del registro para esta unidad.</i>"
+msgstr "No se han encontrado entradas de registro"
 
 #: src/qml/Main.qml:50
 #, kde-format
@@ -325,64 +318,61 @@ msgstr ""
 #, kde-format
 msgctxt "@action:button"
 msgid "Reload systemd"
-msgstr ""
+msgstr "Volver a cargar systemd"
 
 #: src/qml/Main.qml:59 src/qml/UnitPage.qml:173
 #, kde-format
 msgctxt "@action:button"
 msgid "View Logs"
-msgstr ""
+msgstr "Ver registros"
 
 #: src/qml/Main.qml:105
 #, kde-format
 msgctxt "@action:button"
 msgid "System Units"
-msgstr ""
+msgstr "Unidades del sistema"
 
 #: src/qml/Main.qml:118
 #, kde-format
 msgctxt "@action:button"
 msgid "User Units"
-msgstr ""
+msgstr "Unidades del usuario"
 
 #: src/qml/Main.qml:131
 #, kde-format
 msgctxt "@action:button"
 msgid "Config Files"
-msgstr ""
+msgstr "Archivos de configuración"
 
 #: src/qml/Main.qml:142
-#, fuzzy, kde-format
-#| msgid "Session ID"
+#, kde-format
 msgctxt "@action:button"
 msgid "Sessions"
-msgstr "ID de la sesión"
+msgstr "Sesiones"
 
 #: src/qml/Main.qml:152
-#, fuzzy, kde-format
-#| msgctxt "@title:column (name of the timer)"
-#| msgid "Timer"
+#, kde-format
 msgctxt "@action:button"
 msgid "Timers"
-msgstr "Temporizador"
+msgstr "Temporizadores"
 
 #: src/qml/Main.qml:215
 #, kde-format
 msgctxt "@action:button"
 msgid "Open Menu"
-msgstr ""
+msgstr "Abrir menú"
 
 #: src/qml/Main.qml:222
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Reload systemd"
-msgstr ""
+msgstr "Volver a cargar systemd"
 
 #: src/qml/Main.qml:228
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Re-execute systemd"
-msgstr ""
+msgstr "Volver a ejecutar systemd"
 
 #: src/qml/Main.qml:234
 #, kde-format
@@ -400,46 +390,43 @@ msgstr ""
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "View Logs"
-msgstr ""
+msgstr "Ver registros"
 
 #: src/qml/Main.qml:259
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "About %1"
-msgstr ""
+msgstr "Acerca de %1"
 
 #: src/qml/Main.qml:265
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "About KDE"
-msgstr ""
+msgstr "Acerca de KDE"
 
 #: src/qml/SessionsPage.qml:39
-#, fuzzy, kde-format
-#| msgctxt "@title:column (name of the service activated by the timer)"
-#| msgid "Activates"
+#, kde-format
 msgctxt "@action"
 msgid "Activate Session"
-msgstr "Activa"
+msgstr "Activar sesión"
 
 #: src/qml/SessionsPage.qml:47
 #, kde-format
 msgctxt "@action"
 msgid "Terminate Session"
-msgstr ""
+msgstr "Terminar sesión"
 
 #: src/qml/SessionsPage.qml:60
-#, fuzzy, kde-format
-#| msgid "Session ID"
+#, kde-format
 msgctxt "@action"
 msgid "Lock Session"
-msgstr "ID de la sesión"
+msgstr "Bloquear sesión"
 
 #: src/qml/SessionsPage.qml:78
 #, kde-format
 msgctxt "@title:window"
 msgid "Terminate Session"
-msgstr ""
+msgstr "Terminar sesión"
 
 #: src/qml/SessionsPage.qml:80
 #, kde-format
@@ -461,45 +448,43 @@ msgstr ""
 #, kde-format
 msgctxt "@action:button"
 msgid "Terminate"
-msgstr ""
+msgstr "Terminar"
 
 #: src/qml/TimersPage.qml:33
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Loading"
-msgstr ""
+msgstr "Cargando"
 
 #: src/qml/UnitPage.qml:54
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Restart"
-msgstr ""
+msgstr "Reiniciar"
 
 #: src/qml/UnitPage.qml:61
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Refresh"
-msgstr ""
+msgstr "Actualizar"
 
 #: src/qml/UnitPage.qml:66
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Close"
-msgstr ""
+msgstr "Cerrar"
 
 #: src/qml/UnitPage.qml:75
 #, kde-format
 msgctxt "@title:group"
 msgid "Information"
-msgstr ""
+msgstr "Información"
 
 #: src/qml/UnitPage.qml:82
-#, fuzzy, kde-format
-#| msgctxt "@title:column"
-#| msgid "Description"
+#, kde-format
 msgctxt "@label"
 msgid "Description:"
-msgstr "Descripción"
+msgstr "Descripción:"
 
 #: src/qml/UnitPage.qml:88
 #, fuzzy, kde-format
@@ -516,12 +501,10 @@ msgid "Source path:"
 msgstr "<br><b>Ruta de origen: </b>%1"
 
 #: src/qml/UnitPage.qml:101
-#, fuzzy, kde-format
-#| msgctxt "@title:column (name of the service activated by the timer)"
-#| msgid "Activates"
+#, kde-format
 msgctxt "@label"
 msgid "Activated:"
-msgstr "Activa"
+msgstr "Activada:"
 
 #: src/qml/UnitPage.qml:102 src/qml/UnitPage.qml:108 src/timermodel.cpp:86
 #: src/timermodel.cpp:91 src/timermodel.cpp:96 src/timermodel.cpp:101
@@ -531,49 +514,46 @@ msgid "n/a"
 msgstr "n/d"
 
 #: src/qml/UnitPage.qml:107
-#, fuzzy, kde-format
-#| msgid "<br><b>Deactivated: </b>"
+#, kde-format
 msgctxt "@label"
 msgid "Deactivated:"
-msgstr "<br><b>Desactivado: </b>"
+msgstr "Desactivada:"
 
 #: src/qml/UnitPage.qml:113
 #, kde-format
 msgctxt "@title:group"
 msgid "Service status"
-msgstr ""
+msgstr "Estado del servicio"
 
 #: src/qml/UnitPage.qml:122
-#, fuzzy, kde-format
-#| msgid "State"
+#, kde-format
 msgctxt "@label"
 msgid "State:"
-msgstr "Estado"
+msgstr "Estado:"
 
 #: src/qml/UnitPage.qml:127
 #, kde-format
 msgctxt "@label"
 msgid "Result:"
-msgstr ""
+msgstr "Resultado:"
 
 #: src/qml/UnitPage.qml:133
 #, kde-format
 msgctxt "@label"
 msgid "Main process exit status:"
-msgstr ""
+msgstr "Estado de salida del proceso principal:"
 
 #: src/qml/UnitPage.qml:140
-#, fuzzy, kde-format
-#| msgid "<hr><b>Last log entries:</b>"
+#, kde-format
 msgctxt "@title:group"
 msgid "Last log entries"
-msgstr "<hr><b>Últimas entradas del registro:</b>"
+msgstr "Últimas entradas del registro"
 
 #: src/qml/UnitsPage.qml:43
 #, kde-format
 msgctxt "@action:button"
 msgid "Failed (%1)"
-msgstr ""
+msgstr "Ha fallado (%1)"
 
 #: src/qml/UnitsPage.qml:50
 #, kde-format
@@ -597,31 +577,31 @@ msgstr ""
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Services"
-msgstr ""
+msgstr "Servicios"
 
 #: src/qml/UnitsPage.qml:67
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Automounts"
-msgstr ""
+msgstr "Montaje automático"
 
 #: src/qml/UnitsPage.qml:68
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Devices"
-msgstr ""
+msgstr "Dispositivos"
 
 #: src/qml/UnitsPage.qml:69
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Mounts"
-msgstr ""
+msgstr "Puntos de montaje"
 
 #: src/qml/UnitsPage.qml:70
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Paths"
-msgstr ""
+msgstr "Rutas"
 
 #: src/qml/UnitsPage.qml:71
 #, kde-format
@@ -654,98 +634,94 @@ msgid "Targets"
 msgstr ""
 
 #: src/qml/UnitsPage.qml:76
-#, fuzzy, kde-format
-#| msgctxt "@title:column (name of the timer)"
-#| msgid "Timer"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Timers"
-msgstr "Temporizador"
+msgstr "Temporizadores"
 
 #: src/qml/UnitsPage.qml:100
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Start"
-msgstr ""
+msgstr "Iniciar"
 
 #: src/qml/UnitsPage.qml:105
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Stop"
-msgstr ""
+msgstr "Detener"
 
 #: src/qml/UnitsPage.qml:110
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Reload"
-msgstr ""
+msgstr "Volver a cargar"
 
 #: src/qml/UnitsPage.qml:123
 #, kde-format
 msgctxt "First part of 'Total: %1, %2, %3'"
 msgid "1 unit"
 msgid_plural "%1 units"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "1 unidad"
+msgstr[1] "%1 unidades"
 
 #: src/qml/UnitsPage.qml:124
 #, kde-format
 msgctxt "Second part of 'Total: %1, %2, %3'"
 msgid "1 active"
 msgid_plural "%1 active"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "1 activa"
+msgstr[1] "%1 activas"
 
 #: src/qml/UnitsPage.qml:125
-#, fuzzy, kde-format
-#| msgid " (display %1)"
+#, kde-format
 msgctxt "Third part of 'Total: %1, %2, %3'"
 msgid "1 displayed"
 msgid_plural "%1 displayed"
-msgstr[0] " (pantalla %1)"
-msgstr[1] " (pantalla %1)"
+msgstr[0] "1 mostrada"
+msgstr[1] "%1 mostradas"
 
 #: src/qml/UnitsPage.qml:126
 #, kde-format
 msgctxt "%1 is '%1 units' and %2 is '%2 active' and %3 is '%3 displayed'"
 msgid "Total: %1, %2, %3"
-msgstr ""
+msgstr "Total: %1, %2, %3"
 
 #: src/qml/UnitsPage.qml:164
 #, kde-format
 msgctxt "@action"
 msgid "Start Unit"
-msgstr ""
+msgstr "Iniciar unidad"
 
 #: src/qml/UnitsPage.qml:172
-#, fuzzy, kde-format
-#| msgid "Unit"
+#, kde-format
 msgctxt "@action"
 msgid "Stop Unit"
-msgstr "Unidad"
+msgstr "Detener unidad"
 
 #: src/qml/UnitsPage.qml:180
 #, kde-format
 msgctxt "@action"
 msgid "Restart Unit"
-msgstr ""
+msgstr "Reiniciar unidad"
 
 #: src/qml/UnitsPage.qml:188
 #, kde-format
 msgctxt "@action"
 msgid "Reload Unit"
-msgstr ""
+msgstr "Volver a cargar unidad"
 
 #: src/qml/UnitsPage.qml:200
 #, kde-format
 msgctxt "@action"
 msgid "Enable Unit"
-msgstr ""
+msgstr "Activar unidad"
 
 #: src/qml/UnitsPage.qml:209
 #, kde-format
 msgctxt "@action"
 msgid "Disable Unit"
-msgstr ""
+msgstr "Desactivar unidad"
 
 #: src/qml/UnitsPage.qml:223
 #, fuzzy, kde-format
@@ -764,7 +740,7 @@ msgstr ""
 #, kde-format
 msgctxt "@action"
 msgid "Edit Unit…"
-msgstr ""
+msgstr "Editar unidad…"
 
 #: src/qml/UnitsPage.qml:253
 #, kde-format
@@ -863,10 +839,9 @@ msgid "Unable to fetch sessions list: %1"
 msgstr "No se ha podido obtener la lista de sesiones: %1"
 
 #: src/sessionmodel.cpp:259
-#, fuzzy, kde-format
-#| msgid "Session ID"
+#, kde-format
 msgid "Session %1"
-msgstr "ID de la sesión"
+msgstr "Sesión %1"
 
 #: src/timermodel.cpp:52
 #, kde-format
@@ -933,37 +908,37 @@ msgstr "Descripción"
 #, kde-format
 msgctxt "@info"
 msgid "Starting %1…"
-msgstr ""
+msgstr "Iniciando %1…"
 
 #: src/unitmodel.cpp:249
 #, kde-format
 msgctxt "@info"
 msgid "Stopping %1…"
-msgstr ""
+msgstr "Deteniendo %1…"
 
 #: src/unitmodel.cpp:252
 #, kde-format
 msgctxt "@info"
 msgid "Restarting %1…"
-msgstr ""
+msgstr "Reiniciando %1…"
 
 #: src/unitmodel.cpp:255
 #, kde-format
 msgctxt "@info"
 msgid "Reloading %1…"
-msgstr ""
+msgstr "Volviendo a cargar %1…"
 
 #: src/unitmodel.cpp:258
 #, kde-format
 msgctxt "@info"
 msgid "Enabling %1…"
-msgstr ""
+msgstr "Activando %1…"
 
 #: src/unitmodel.cpp:261
 #, kde-format
 msgctxt "@info"
 msgid "Disabling %1…"
-msgstr ""
+msgstr "Desactivando %1…"
 
 #: src/unitmodel.cpp:264
 #, kde-format
@@ -981,112 +956,108 @@ msgstr ""
 #, kde-format
 msgctxt "@info"
 msgid "%1 started"
-msgstr ""
+msgstr "%1 iniciada"
 
 #: src/unitmodel.cpp:278
 #, kde-format
 msgctxt "@info"
 msgid "%1 stopped"
-msgstr ""
+msgstr "%1 detenida"
 
 #: src/unitmodel.cpp:281
 #, kde-format
 msgctxt "@info"
 msgid "%1 restarted"
-msgstr ""
+msgstr "%1 reiniciada"
 
 #: src/unitmodel.cpp:284
 #, kde-format
 msgctxt "@info"
 msgid "%1 reloaded"
-msgstr ""
+msgstr "%1 recargada"
 
 #: src/unitmodel.cpp:287
 #, kde-format
 msgctxt "@info"
 msgid "%1 enabled"
-msgstr ""
+msgstr "%1 activada"
 
 #: src/unitmodel.cpp:290
 #, kde-format
 msgctxt "@info"
 msgid "%1 disabled"
-msgstr ""
+msgstr "%1 desactivada"
 
 #: src/unitmodel.cpp:293
 #, kde-format
 msgctxt "@info"
 msgid "%1 masked"
-msgstr ""
+msgstr "%1 enmascarada"
 
 #: src/unitmodel.cpp:296
 #, kde-format
 msgctxt "@info"
 msgid "%1 unmasked"
-msgstr ""
+msgstr "%1 desenmascarada"
 
 #: src/unitmodel.cpp:304
 #, kde-format
 msgctxt "@info"
 msgid "Unable to start %1"
-msgstr ""
+msgstr "No se ha podido iniciar %1"
 
 #: src/unitmodel.cpp:307
-#, fuzzy, kde-format
-#| msgid "Unable to fetch sessions list: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Unable to stop %1"
-msgstr "No se ha podido obtener la lista de sesiones: %1"
+msgstr "No se ha podido detener %1"
 
 #: src/unitmodel.cpp:310
-#, fuzzy, kde-format
-#| msgid "Unable to fetch sessions list: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Unable to restart %1"
-msgstr "No se ha podido obtener la lista de sesiones: %1"
+msgstr "No se ha podido reiniciar %1"
 
 #: src/unitmodel.cpp:313
 #, kde-format
 msgctxt "@info"
 msgid "Unable to reload %1"
-msgstr ""
+msgstr "No se ha podido volver a cargar %1"
 
 #: src/unitmodel.cpp:316
-#, fuzzy, kde-format
-#| msgid "Unable to fetch sessions list: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Unable to enable %1"
-msgstr "No se ha podido obtener la lista de sesiones: %1"
+msgstr "No se ha podido activar %1"
 
 #: src/unitmodel.cpp:319
-#, fuzzy, kde-format
-#| msgid "Unable to fetch sessions list: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Unable to disable %1"
-msgstr "No se ha podido obtener la lista de sesiones: %1"
+msgstr "No se ha podido desactivar %1"
 
 #: src/unitmodel.cpp:322
 #, kde-format
 msgctxt "@info"
 msgid "Unable to mask %1"
-msgstr ""
+msgstr "No se ha podido enmascarar %1"
 
 #: src/unitmodel.cpp:325
 #, kde-format
 msgctxt "@info"
 msgid "Unable to unmask %1"
-msgstr ""
+msgstr "No se ha podido desenmascarar %1"
 
 #: src/unitmodel.cpp:381
 #, kde-format
 msgid "Unknown error"
-msgstr ""
+msgstr "Error desconocido"
 
 #: src/unitmodel.cpp:394
 #, kde-format
 msgctxt "@info %1 is a message like 'Unable to start foo.service'"
 msgid "%1: %2"
-msgstr ""
+msgstr "%1: %2"
 
 #: src/unitmodel.cpp:431
 #, kde-format

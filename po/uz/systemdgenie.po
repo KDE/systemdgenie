@@ -92,8 +92,8 @@ msgid ""
 "KHelpCenter executable not found in path. Please install KHelpCenter to view "
 "man pages."
 msgstr ""
-"Pathʼda KHelpCenter bajariladigan fayli topilmadi. Man sahifalarini köriş "
-"uçun KHelpCenterʼni örnating."
+"Pathda KHelpCenter bajariladigan fayli topilmadi. Man sahifalarini köriş "
+"uçun KHelpCenterni örnating."
 
 #: src/controller.cpp:49
 #, kde-format
@@ -313,14 +313,14 @@ msgid ""
 "Unit saved. Reload systemd to apply the new definition. Running services may "
 "also need a restart."
 msgstr ""
-"Birlik saqlandi. Yangi taʼrifni qöllaş uçun systemdʼni qayta yuklang. Işlab "
+"Birlik saqlandi. Yangi taʼrifni qöllaş uçun systemdni qayta yuklang. Işlab "
 "turgan xizmatlarni ham qayta işga tuşiriş kerak bölişi mumkin."
 
 #: src/qml/Main.qml:52
 #, kde-format
 msgctxt "@action:button"
 msgid "Reload systemd"
-msgstr "systemdʼni qayta yuklaş"
+msgstr "systemdni qayta yuklaş"
 
 #: src/qml/Main.qml:59 src/qml/UnitPage.qml:173
 #, kde-format
@@ -368,25 +368,25 @@ msgstr "Menyuni oçiş"
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Reload systemd"
-msgstr "systemdʼni qayta yuklaş"
+msgstr "systemdni qayta yuklaş"
 
 #: src/qml/Main.qml:228
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Re-execute systemd"
-msgstr "systemdʼni qayta bajariş"
+msgstr "systemdni qayta bajariş"
 
 #: src/qml/Main.qml:234
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Reload user systemd"
-msgstr "Foydalanuvçi systemdʼsini qayta yuklaş"
+msgstr "Foydalanuvçi systemdsini qayta yuklaş"
 
 #: src/qml/Main.qml:241
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Re-execute user systemd"
-msgstr "Foydalanuvçi systemdʼsini qayta bajariş"
+msgstr "Foydalanuvçi systemdsini qayta bajariş"
 
 #: src/qml/Main.qml:248
 #, kde-format
