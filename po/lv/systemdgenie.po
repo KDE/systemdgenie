@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: systemdgenie\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-27 01:07+0000\n"
-"PO-Revision-Date: 2026-12-27 17:20+0200\n"
+"PO-Revision-Date: 2026-12-29 13:04+0200\n"
 "Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
@@ -792,12 +792,12 @@ msgstr "<b>VT:</b> %1"
 #: src/sessionmodel.cpp:123
 #, kde-format
 msgid "<br><b>Remote host:</b> %1"
-msgstr "<br><b>Attālināts resursdators:</b> %1"
+msgstr "<br><b>Attāls resursdators:</b> %1"
 
 #: src/sessionmodel.cpp:124
 #, kde-format
 msgid "<br><b>Remote user:</b> %1"
-msgstr "<br><b>Attālināts lietotājs:</b> %1"
+msgstr "<br><b>Attāls lietotājs:</b> %1"
 
 #: src/sessionmodel.cpp:126
 #, kde-format
