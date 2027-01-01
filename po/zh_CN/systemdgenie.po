@@ -96,52 +96,52 @@ msgstr ""
 #: src/controller.cpp:49
 #, kde-format
 msgid "System daemon"
-msgstr ""
+msgstr "系统守护进程"
 
 #: src/controller.cpp:50 src/sessionmodel.cpp:260
 #, kde-format
 msgid "Sending %1 to %2…"
-msgstr ""
+msgstr "正在发送 %1 到 %2…"
 
 #: src/controller.cpp:54 src/sessionmodel.cpp:264
 #, kde-format
 msgid "%1 on %2 failed: %3"
-msgstr ""
+msgstr "%2 上的 %1 失败：%3"
 
 #: src/controller.cpp:57 src/sessionmodel.cpp:267
 #, kde-format
 msgid "%1 accepted for %2"
-msgstr ""
+msgstr "%1 已被 %2 接受"
 
 #: src/controller.cpp:72
 #, kde-format
 msgid "Sending %1 to the user daemon…"
-msgstr ""
+msgstr "正在发送 %1 到用户守护进程…"
 
 #: src/controller.cpp:79
 #, kde-format
 msgid "%1 on the user daemon failed: %2"
-msgstr ""
+msgstr "用户守护进程上的 %1 失败：%2"
 
 #: src/controller.cpp:82
 #, kde-format
 msgid "%1 accepted for the user daemon"
-msgstr ""
+msgstr "%1 已被用户守护进程接受"
 
 #: src/editor.cpp:67
 #, kde-format
 msgid "Unable to open %1: %2"
-msgstr ""
+msgstr "无法打开 %1：%2"
 
 #: src/editor.cpp:72 src/unitmodel.cpp:236
 #, kde-format
 msgid "Unable to read %1: %2"
-msgstr ""
+msgstr "无法读取 %1：%2"
 
 #: src/editor.cpp:91 src/editor.cpp:108
 #, kde-format
 msgid "Unable to save %1: %2"
-msgstr ""
+msgstr "无法保存 %1：%2"
 
 #: src/main.cpp:34
 #, kde-format
@@ -151,7 +151,7 @@ msgstr "systemdGenie"
 #: src/main.cpp:36
 #, kde-format
 msgid "Manage systemd units, timers, sessions and config files"
-msgstr "管理 systemd 单元、计时器、会话和配置文件"
+msgstr "管理 systemd 单元、定时器、会话和配置文件"
 
 #: src/main.cpp:38
 #, kde-format
@@ -183,36 +183,36 @@ msgstr "维护者"
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Open Configuration"
-msgstr ""
+msgstr "打开配置"
 
 #: src/qml/ConfigFilesPage.qml:41
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Open Manual"
-msgstr ""
+msgstr "打开使用手册"
 
 #: src/qml/ConfigFilesPage.qml:52
 #, kde-format
 msgid "Open Man Page"
-msgstr ""
+msgstr "打开 Man 页面"
 
 #: src/qml/ConfigFilesPage.qml:61
 #, kde-format
 msgctxt "@action"
 msgid "Open Configuration"
-msgstr ""
+msgstr "打开配置"
 
 #: src/qml/EditorPage.qml:38
 #, kde-format
 msgctxt "@title:window"
 msgid "Editing %1"
-msgstr ""
+msgstr "正在编辑 %1"
 
 #: src/qml/EditorPage.qml:123
 #, kde-format
 msgctxt "@title:group"
 msgid "Your changes: %1"
-msgstr ""
+msgstr "您的更改：%1"
 
 #: src/qml/EditorPage.qml:135
 #, kde-format
@@ -220,85 +220,85 @@ msgctxt "@info:placeholder"
 msgid ""
 "Only add the settings you want to change, below their section name, for "
 "example [Service]."
-msgstr ""
+msgstr "请只添加您想要更改的设置到相应分段名称 (例如 [Service]) 下方"
 
 #: src/qml/EditorPage.qml:157
 #, kde-format
 msgctxt "@title:group"
 msgid "Original (read-only): %1"
-msgstr ""
+msgstr "原始版本 (只读)：%1"
 
 #: src/qml/EditorPage.qml:184
 #, kde-format
 msgctxt "@title:window"
 msgid "Unsaved Changes"
-msgstr ""
+msgstr "未保存的更改"
 
 #: src/qml/EditorPage.qml:185
 #, kde-format
 msgctxt "@info"
 msgid "Do you want to save your changes to %1?"
-msgstr ""
+msgstr "您想要将更改保存到 %1 吗？"
 
 #: src/qml/EditorPage.qml:198
 #, kde-format
 msgctxt "@title:window"
 msgid "Revert to Original"
-msgstr ""
+msgstr "回退到原始版本"
 
 #: src/qml/EditorPage.qml:199
 #, kde-format
 msgctxt "@info"
 msgid "This deletes your changes in %1."
-msgstr ""
+msgstr "这将删除您在 %1 中的更改。"
 
 #: src/qml/EditorPage.qml:203
 #, kde-format
 msgctxt "@action:button"
 msgid "Revert"
-msgstr ""
+msgstr "回退"
 
 #: src/qml/EditorPage.qml:217
 #, kde-format
 msgctxt "@action:button"
 msgid "Revert to Original…"
-msgstr ""
+msgstr "回退到原始版本…"
 
 #: src/qml/EditorPage.qml:227
 #, kde-format
 msgctxt "@action:button"
 msgid "Save"
-msgstr ""
+msgstr "保存"
 
 #: src/qml/EditorPage.qml:235
 #, kde-format
 msgctxt "@action:button"
 msgid "Cancel"
-msgstr ""
+msgstr "取消"
 
 #: src/qml/LogPage.qml:16
 #, kde-format
 msgctxt "@title:window"
 msgid "Logs of %1"
-msgstr ""
+msgstr "%1 的日志"
 
 #: src/qml/LogPage.qml:22
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Copy Logs"
-msgstr ""
+msgstr "复制日志"
 
 #: src/qml/LogPage.qml:69 src/qml/UnitPage.qml:166 src/qml/UnitsPage.qml:252
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Loading…"
-msgstr ""
+msgstr "正在加载…"
 
 #: src/qml/LogPage.qml:69 src/qml/UnitPage.qml:167
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No log entries found"
-msgstr ""
+msgstr "没有找到日志条目"
 
 #: src/qml/Main.qml:50
 #, kde-format
@@ -307,120 +307,121 @@ msgid ""
 "Unit saved. Reload systemd to apply the new definition. Running services may "
 "also need a restart."
 msgstr ""
+"单元已保存。请重新加载 systemd 以应用新定义。正在运行的服务可能也需要重启。"
 
 #: src/qml/Main.qml:52
 #, kde-format
 msgctxt "@action:button"
 msgid "Reload systemd"
-msgstr ""
+msgstr "重新加载 systemd"
 
 #: src/qml/Main.qml:59 src/qml/UnitPage.qml:173
 #, kde-format
 msgctxt "@action:button"
 msgid "View Logs"
-msgstr ""
+msgstr "查看日志"
 
 #: src/qml/Main.qml:105
 #, kde-format
 msgctxt "@action:button"
 msgid "System Units"
-msgstr ""
+msgstr "系统单元"
 
 #: src/qml/Main.qml:118
 #, kde-format
 msgctxt "@action:button"
 msgid "User Units"
-msgstr ""
+msgstr "用户单元"
 
 #: src/qml/Main.qml:131
 #, kde-format
 msgctxt "@action:button"
 msgid "Config Files"
-msgstr ""
+msgstr "配置文件"
 
 #: src/qml/Main.qml:142
 #, kde-format
 msgctxt "@action:button"
 msgid "Sessions"
-msgstr ""
+msgstr "会话"
 
 #: src/qml/Main.qml:152
 #, kde-format
 msgctxt "@action:button"
 msgid "Timers"
-msgstr ""
+msgstr "定时器"
 
 #: src/qml/Main.qml:215
 #, kde-format
 msgctxt "@action:button"
 msgid "Open Menu"
-msgstr ""
+msgstr "打开菜单"
 
 #: src/qml/Main.qml:222
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Reload systemd"
-msgstr ""
+msgstr "重新加载 systemd"
 
 #: src/qml/Main.qml:228
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Re-execute systemd"
-msgstr ""
+msgstr "重新执行 systemd"
 
 #: src/qml/Main.qml:234
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Reload user systemd"
-msgstr ""
+msgstr "重新加载用户 systemd"
 
 #: src/qml/Main.qml:241
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Re-execute user systemd"
-msgstr ""
+msgstr "重新执行用户 systemd"
 
 #: src/qml/Main.qml:248
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "View Logs"
-msgstr ""
+msgstr "查看日志"
 
 #: src/qml/Main.qml:259
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "About %1"
-msgstr ""
+msgstr "关于 %1"
 
 #: src/qml/Main.qml:265
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "About KDE"
-msgstr ""
+msgstr "关于 KDE"
 
 #: src/qml/SessionsPage.qml:39
 #, kde-format
 msgctxt "@action"
 msgid "Activate Session"
-msgstr ""
+msgstr "激活会话"
 
 #: src/qml/SessionsPage.qml:47
 #, kde-format
 msgctxt "@action"
 msgid "Terminate Session"
-msgstr ""
+msgstr "终止会话"
 
 #: src/qml/SessionsPage.qml:60
 #, kde-format
 msgctxt "@action"
 msgid "Lock Session"
-msgstr ""
+msgstr "锁定会话"
 
 #: src/qml/SessionsPage.qml:78
 #, kde-format
 msgctxt "@title:window"
 msgid "Terminate Session"
-msgstr ""
+msgstr "终止会话"
 
 #: src/qml/SessionsPage.qml:80
 #, kde-format
@@ -429,6 +430,8 @@ msgid ""
 "This is your current session. You will be logged out, all your programs will "
 "be closed and unsaved work will be lost."
 msgstr ""
+"这是您当前的会话。您将从此会话中注销，所有程序都将被关闭，未保存的工作进度将"
+"丢失。"
 
 #: src/qml/SessionsPage.qml:81
 #, kde-format
@@ -436,67 +439,67 @@ msgctxt "@info %1 is a session id, %2 a user name"
 msgid ""
 "All programs in session %1 of %2 will be closed and unsaved work will be "
 "lost."
-msgstr ""
+msgstr "%2 的会话 %1 的所有程序将全部关闭，未保存的工作进度将丢失。"
 
 #: src/qml/SessionsPage.qml:85
 #, kde-format
 msgctxt "@action:button"
 msgid "Terminate"
-msgstr ""
+msgstr "终止"
 
 #: src/qml/TimersPage.qml:33
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Loading"
-msgstr ""
+msgstr "加载中"
 
 #: src/qml/UnitPage.qml:54
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Restart"
-msgstr ""
+msgstr "重启"
 
 #: src/qml/UnitPage.qml:61
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Refresh"
-msgstr ""
+msgstr "刷新"
 
 #: src/qml/UnitPage.qml:66
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Close"
-msgstr ""
+msgstr "关闭"
 
 #: src/qml/UnitPage.qml:75
 #, kde-format
 msgctxt "@title:group"
 msgid "Information"
-msgstr ""
+msgstr "信息"
 
 #: src/qml/UnitPage.qml:82
 #, kde-format
 msgctxt "@label"
 msgid "Description:"
-msgstr ""
+msgstr "描述："
 
 #: src/qml/UnitPage.qml:88
 #, kde-format
 msgctxt "@label"
 msgid "Unit file:"
-msgstr ""
+msgstr "单元文件："
 
 #: src/qml/UnitPage.qml:94
 #, kde-format
 msgctxt "@label"
 msgid "Source path:"
-msgstr ""
+msgstr "来源路径："
 
 #: src/qml/UnitPage.qml:101
 #, kde-format
 msgctxt "@label"
 msgid "Activated:"
-msgstr ""
+msgstr "已激活："
 
 #: src/qml/UnitPage.qml:102 src/qml/UnitPage.qml:108 src/timermodel.cpp:86
 #: src/timermodel.cpp:91 src/timermodel.cpp:96 src/timermodel.cpp:101
@@ -509,232 +512,232 @@ msgstr "n/a"
 #, kde-format
 msgctxt "@label"
 msgid "Deactivated:"
-msgstr ""
+msgstr "已停用："
 
 #: src/qml/UnitPage.qml:113
 #, kde-format
 msgctxt "@title:group"
 msgid "Service status"
-msgstr ""
+msgstr "服务状态"
 
 #: src/qml/UnitPage.qml:122
 #, kde-format
 msgctxt "@label"
 msgid "State:"
-msgstr ""
+msgstr "状态："
 
 #: src/qml/UnitPage.qml:127
 #, kde-format
 msgctxt "@label"
 msgid "Result:"
-msgstr ""
+msgstr "结果："
 
 #: src/qml/UnitPage.qml:133
 #, kde-format
 msgctxt "@label"
 msgid "Main process exit status:"
-msgstr ""
+msgstr "主要进程退出状态："
 
 #: src/qml/UnitPage.qml:140
 #, kde-format
 msgctxt "@title:group"
 msgid "Last log entries"
-msgstr ""
+msgstr "最近日志条目："
 
 #: src/qml/UnitsPage.qml:43
 #, kde-format
 msgctxt "@action:button"
 msgid "Failed (%1)"
-msgstr ""
+msgstr "失败 (%1)"
 
 #: src/qml/UnitsPage.qml:50
 #, kde-format
 msgctxt "@option:check"
 msgid "Hide inactive"
-msgstr ""
+msgstr "隐藏非活动单元"
 
 #: src/qml/UnitsPage.qml:57
 #, kde-format
 msgctxt "@option:check"
 msgid "Hide unloaded"
-msgstr ""
+msgstr "隐藏已卸载单元"
 
 #: src/qml/UnitsPage.qml:65
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "All"
-msgstr ""
+msgstr "全部"
 
 #: src/qml/UnitsPage.qml:66
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Services"
-msgstr ""
+msgstr "服务"
 
 #: src/qml/UnitsPage.qml:67
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Automounts"
-msgstr ""
+msgstr "自动挂载"
 
 #: src/qml/UnitsPage.qml:68
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Devices"
-msgstr ""
+msgstr "设备"
 
 #: src/qml/UnitsPage.qml:69
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Mounts"
-msgstr ""
+msgstr "挂载"
 
 #: src/qml/UnitsPage.qml:70
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Paths"
-msgstr ""
+msgstr "路径"
 
 #: src/qml/UnitsPage.qml:71
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Scopes"
-msgstr ""
+msgstr "范围"
 
 #: src/qml/UnitsPage.qml:72
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Slices"
-msgstr ""
+msgstr "切片"
 
 #: src/qml/UnitsPage.qml:73
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Sockets"
-msgstr ""
+msgstr "套接字"
 
 #: src/qml/UnitsPage.qml:74
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Swaps"
-msgstr ""
+msgstr "交换"
 
 #: src/qml/UnitsPage.qml:75
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Targets"
-msgstr ""
+msgstr "目标"
 
 #: src/qml/UnitsPage.qml:76
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Timers"
-msgstr ""
+msgstr "定时器"
 
 #: src/qml/UnitsPage.qml:100
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Start"
-msgstr ""
+msgstr "启动"
 
 #: src/qml/UnitsPage.qml:105
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Stop"
-msgstr ""
+msgstr "停止"
 
 #: src/qml/UnitsPage.qml:110
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Reload"
-msgstr ""
+msgstr "重新加载"
 
 #: src/qml/UnitsPage.qml:123
 #, kde-format
 msgctxt "First part of 'Total: %1, %2, %3'"
 msgid "1 unit"
 msgid_plural "%1 units"
-msgstr[0] ""
+msgstr[0] "%1 个单元"
 
 #: src/qml/UnitsPage.qml:124
 #, kde-format
 msgctxt "Second part of 'Total: %1, %2, %3'"
 msgid "1 active"
 msgid_plural "%1 active"
-msgstr[0] ""
+msgstr[0] "%1 个活动单元"
 
 #: src/qml/UnitsPage.qml:125
 #, kde-format
 msgctxt "Third part of 'Total: %1, %2, %3'"
 msgid "1 displayed"
 msgid_plural "%1 displayed"
-msgstr[0] ""
+msgstr[0] "%1 个显示单元"
 
 #: src/qml/UnitsPage.qml:126
 #, kde-format
 msgctxt "%1 is '%1 units' and %2 is '%2 active' and %3 is '%3 displayed'"
 msgid "Total: %1, %2, %3"
-msgstr ""
+msgstr "总计：%1，%2，%3"
 
 #: src/qml/UnitsPage.qml:164
 #, kde-format
 msgctxt "@action"
 msgid "Start Unit"
-msgstr ""
+msgstr "启动单元"
 
 #: src/qml/UnitsPage.qml:172
 #, kde-format
 msgctxt "@action"
 msgid "Stop Unit"
-msgstr ""
+msgstr "停止单元"
 
 #: src/qml/UnitsPage.qml:180
 #, kde-format
 msgctxt "@action"
 msgid "Restart Unit"
-msgstr ""
+msgstr "重启单元"
 
 #: src/qml/UnitsPage.qml:188
 #, kde-format
 msgctxt "@action"
 msgid "Reload Unit"
-msgstr ""
+msgstr "重新加载单元"
 
 #: src/qml/UnitsPage.qml:200
 #, kde-format
 msgctxt "@action"
 msgid "Enable Unit"
-msgstr ""
+msgstr "启用单元"
 
 #: src/qml/UnitsPage.qml:209
 #, kde-format
 msgctxt "@action"
 msgid "Disable Unit"
-msgstr ""
+msgstr "禁用单元"
 
 #: src/qml/UnitsPage.qml:223
 #, kde-format
 msgctxt "@action"
 msgid "Mask Unit"
-msgstr ""
+msgstr "屏蔽单元"
 
 #: src/qml/UnitsPage.qml:230
 #, kde-format
 msgctxt "@action"
 msgid "Unmask Unit"
-msgstr ""
+msgstr "取消屏蔽单元"
 
 #: src/qml/UnitsPage.qml:242
 #, kde-format
 msgctxt "@action"
 msgid "Edit Unit…"
-msgstr ""
+msgstr "编辑单元…"
 
 #: src/qml/UnitsPage.qml:253
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No matching units"
-msgstr ""
+msgstr "没有匹配的单元"
 
 #: src/sessionmodel.cpp:72
 #, kde-format
@@ -829,7 +832,7 @@ msgstr "无法获取会话列表：%1"
 #: src/sessionmodel.cpp:259
 #, kde-format
 msgid "Session %1"
-msgstr ""
+msgstr "会话 %1"
 
 #: src/timermodel.cpp:52
 #, kde-format
@@ -896,182 +899,182 @@ msgstr "描述"
 #, kde-format
 msgctxt "@info"
 msgid "Starting %1…"
-msgstr ""
+msgstr "正在启动 %1…"
 
 #: src/unitmodel.cpp:249
 #, kde-format
 msgctxt "@info"
 msgid "Stopping %1…"
-msgstr ""
+msgstr "正在停止 %1…"
 
 #: src/unitmodel.cpp:252
 #, kde-format
 msgctxt "@info"
 msgid "Restarting %1…"
-msgstr ""
+msgstr "正在重新启动 %1"
 
 #: src/unitmodel.cpp:255
 #, kde-format
 msgctxt "@info"
 msgid "Reloading %1…"
-msgstr ""
+msgstr "正在重新加载 %1…"
 
 #: src/unitmodel.cpp:258
 #, kde-format
 msgctxt "@info"
 msgid "Enabling %1…"
-msgstr ""
+msgstr "正在启用 %1…"
 
 #: src/unitmodel.cpp:261
 #, kde-format
 msgctxt "@info"
 msgid "Disabling %1…"
-msgstr ""
+msgstr "正在禁用 %1…"
 
 #: src/unitmodel.cpp:264
 #, kde-format
 msgctxt "@info"
 msgid "Masking %1…"
-msgstr ""
+msgstr "正在屏蔽 %1…"
 
 #: src/unitmodel.cpp:267
 #, kde-format
 msgctxt "@info"
 msgid "Unmasking %1…"
-msgstr ""
+msgstr "正在取消屏蔽 %1…"
 
 #: src/unitmodel.cpp:275
 #, kde-format
 msgctxt "@info"
 msgid "%1 started"
-msgstr ""
+msgstr "%1 已启动"
 
 #: src/unitmodel.cpp:278
 #, kde-format
 msgctxt "@info"
 msgid "%1 stopped"
-msgstr ""
+msgstr "%1 已停止"
 
 #: src/unitmodel.cpp:281
 #, kde-format
 msgctxt "@info"
 msgid "%1 restarted"
-msgstr ""
+msgstr "%1 已重启"
 
 #: src/unitmodel.cpp:284
 #, kde-format
 msgctxt "@info"
 msgid "%1 reloaded"
-msgstr ""
+msgstr "%1 已重新加载"
 
 #: src/unitmodel.cpp:287
 #, kde-format
 msgctxt "@info"
 msgid "%1 enabled"
-msgstr ""
+msgstr "%1 已启用"
 
 #: src/unitmodel.cpp:290
 #, kde-format
 msgctxt "@info"
 msgid "%1 disabled"
-msgstr ""
+msgstr "%1 已禁用"
 
 #: src/unitmodel.cpp:293
 #, kde-format
 msgctxt "@info"
 msgid "%1 masked"
-msgstr ""
+msgstr "%1 已屏蔽"
 
 #: src/unitmodel.cpp:296
 #, kde-format
 msgctxt "@info"
 msgid "%1 unmasked"
-msgstr ""
+msgstr "%1 已取消屏蔽"
 
 #: src/unitmodel.cpp:304
 #, kde-format
 msgctxt "@info"
 msgid "Unable to start %1"
-msgstr ""
+msgstr "无法启动 %1"
 
 #: src/unitmodel.cpp:307
 #, kde-format
 msgctxt "@info"
 msgid "Unable to stop %1"
-msgstr ""
+msgstr "无法停止 %1"
 
 #: src/unitmodel.cpp:310
 #, kde-format
 msgctxt "@info"
 msgid "Unable to restart %1"
-msgstr ""
+msgstr "无法重启 %1"
 
 #: src/unitmodel.cpp:313
 #, kde-format
 msgctxt "@info"
 msgid "Unable to reload %1"
-msgstr ""
+msgstr "无法重新加载 %1"
 
 #: src/unitmodel.cpp:316
 #, kde-format
 msgctxt "@info"
 msgid "Unable to enable %1"
-msgstr ""
+msgstr "无法启用 %1"
 
 #: src/unitmodel.cpp:319
 #, kde-format
 msgctxt "@info"
 msgid "Unable to disable %1"
-msgstr ""
+msgstr "无法禁用 %1"
 
 #: src/unitmodel.cpp:322
 #, kde-format
 msgctxt "@info"
 msgid "Unable to mask %1"
-msgstr ""
+msgstr "无法屏蔽 %1"
 
 #: src/unitmodel.cpp:325
 #, kde-format
 msgctxt "@info"
 msgid "Unable to unmask %1"
-msgstr ""
+msgstr "无法取消屏蔽 %1"
 
 #: src/unitmodel.cpp:381
 #, kde-format
 msgid "Unknown error"
-msgstr ""
+msgstr "未知错误"
 
 #: src/unitmodel.cpp:394
 #, kde-format
 msgctxt "@info %1 is a message like 'Unable to start foo.service'"
 msgid "%1: %2"
-msgstr ""
+msgstr "%1：%2"
 
 #: src/unitmodel.cpp:431
 #, kde-format
 msgctxt "@info %1 is a message like 'Unable to start foo.service'"
 msgid "%1: replaced by another action"
-msgstr ""
+msgstr "%1：已被另一个操作替代"
 
 #: src/unitmodel.cpp:433
 #, kde-format
 msgctxt "@info %1 is a message like 'Unable to start foo.service'"
 msgid "%1: not possible in its current state"
-msgstr ""
+msgstr "%1：当前状态下不可用"
 
 #: src/unitmodel.cpp:435
 #, kde-format
 msgctxt "@info %1 is a message like 'Unable to start foo.service'"
 msgid "%1: it took too long"
-msgstr ""
+msgstr "%1：耗时过长"
 
 #: src/unitmodel.cpp:437
 #, kde-format
 msgctxt "@info %1 is a message like 'Unable to start foo.service'"
 msgid "%1: a unit it depends on failed"
-msgstr ""
+msgstr "%1：它依赖的一个单元失败"
 
 #: src/unitmodel.cpp:515
 #, kde-format
 msgid "Unable to fetch units: %1"
-msgstr ""
+msgstr "无法获取单元：%1"
