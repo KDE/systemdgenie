@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-27 01:07+0000\n"
-"PO-Revision-Date: 2026-12-25 07:48+0200\n"
+"PO-Revision-Date: 2026-12-27 07:52+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -97,55 +97,54 @@ msgstr ""
 "man-страниц."
 
 #: src/controller.cpp:49
-#, fuzzy, kde-format
-#| msgid "systemdGenie"
+#, kde-format
 msgid "System daemon"
-msgstr "systemdGenie"
+msgstr "Системная служба systemd"
 
 #: src/controller.cpp:50 src/sessionmodel.cpp:260
 #, kde-format
 msgid "Sending %1 to %2…"
-msgstr ""
+msgstr "%2: отправка команды %1…"
 
 #: src/controller.cpp:54 src/sessionmodel.cpp:264
 #, kde-format
 msgid "%1 on %2 failed: %3"
-msgstr ""
+msgstr "%2: ошибка команды %1: %3"
 
 #: src/controller.cpp:57 src/sessionmodel.cpp:267
 #, kde-format
 msgid "%1 accepted for %2"
-msgstr ""
+msgstr "%2: команда %1 принята"
 
 #: src/controller.cpp:72
 #, kde-format
 msgid "Sending %1 to the user daemon…"
-msgstr ""
+msgstr "Пользовательская служба systemd: отправка команды %1…"
 
 #: src/controller.cpp:79
 #, kde-format
 msgid "%1 on the user daemon failed: %2"
-msgstr ""
+msgstr "Пользовательская служба systemd: ошибка команды %1: %2"
 
 #: src/controller.cpp:82
 #, kde-format
 msgid "%1 accepted for the user daemon"
-msgstr ""
+msgstr "Пользовательская служба systemd: команда %1 принята"
 
 #: src/editor.cpp:67
 #, kde-format
 msgid "Unable to open %1: %2"
-msgstr ""
+msgstr "Не удалось открыть %1: %2"
 
 #: src/editor.cpp:72 src/unitmodel.cpp:236
 #, kde-format
 msgid "Unable to read %1: %2"
-msgstr ""
+msgstr "Не удалось прочитать %1: %2"
 
 #: src/editor.cpp:91 src/editor.cpp:108
 #, kde-format
 msgid "Unable to save %1: %2"
-msgstr ""
+msgstr "Не удалось сохранить %1: %2"
 
 #: src/main.cpp:34
 #, kde-format
@@ -185,44 +184,39 @@ msgid "Maintainer"
 msgstr "Сопровождающий"
 
 #: src/qml/ConfigFilesPage.qml:36
-#, fuzzy, kde-format
-#| msgid "Systemd daemon configuration"
+#, kde-format
 msgctxt "@action:intoolbar"
 msgid "Open Configuration"
-msgstr "Конфигурация службы systemd"
+msgstr "Открыть файл конфигурации"
 
 #: src/qml/ConfigFilesPage.qml:41
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Open Manual"
-msgstr ""
+msgstr "Открыть руководство"
 
 #: src/qml/ConfigFilesPage.qml:52
 #, kde-format
 msgid "Open Man Page"
-msgstr ""
+msgstr "Открыть man-страницу"
 
 #: src/qml/ConfigFilesPage.qml:61
-#, fuzzy, kde-format
-#| msgid "Systemd daemon configuration"
+#, kde-format
 msgctxt "@action"
 msgid "Open Configuration"
-msgstr "Конфигурация службы systemd"
+msgstr "Открыть файл конфигурации"
 
 #: src/qml/EditorPage.qml:38
-#, fuzzy, kde-format
-#| msgid "Editing %1"
+#, kde-format
 msgctxt "@title:window"
 msgid "Editing %1"
 msgstr "Изменение %1"
 
 #: src/qml/EditorPage.qml:123
-#, fuzzy, kde-format
-#| msgctxt "NAME OF TRANSLATORS"
-#| msgid "Your names"
+#, kde-format
 msgctxt "@title:group"
 msgid "Your changes: %1"
-msgstr "Александр Яворский"
+msgstr "Ваши изменения: %1"
 
 #: src/qml/EditorPage.qml:135
 #, kde-format
@@ -231,85 +225,86 @@ msgid ""
 "Only add the settings you want to change, below their section name, for "
 "example [Service]."
 msgstr ""
+"Добавляйте только те параметры, которые нужно изменить, под названием их "
+"раздела, например [Service]."
 
 #: src/qml/EditorPage.qml:157
 #, kde-format
 msgctxt "@title:group"
 msgid "Original (read-only): %1"
-msgstr ""
+msgstr "Исходный файл (только чтение): %1"
 
 #: src/qml/EditorPage.qml:184
 #, kde-format
 msgctxt "@title:window"
 msgid "Unsaved Changes"
-msgstr ""
+msgstr "Несохранённые изменения"
 
 #: src/qml/EditorPage.qml:185
 #, kde-format
 msgctxt "@info"
 msgid "Do you want to save your changes to %1?"
-msgstr ""
+msgstr "Сохранить изменения в %1?"
 
 #: src/qml/EditorPage.qml:198
 #, kde-format
 msgctxt "@title:window"
 msgid "Revert to Original"
-msgstr ""
+msgstr "Возврат к исходному файлу"
 
 #: src/qml/EditorPage.qml:199
 #, kde-format
 msgctxt "@info"
 msgid "This deletes your changes in %1."
-msgstr ""
+msgstr "Ваши изменения в %1 будут удалены."
 
 #: src/qml/EditorPage.qml:203
 #, kde-format
 msgctxt "@action:button"
 msgid "Revert"
-msgstr ""
+msgstr "Вернуть"
 
 #: src/qml/EditorPage.qml:217
 #, kde-format
 msgctxt "@action:button"
 msgid "Revert to Original…"
-msgstr ""
+msgstr "Вернуть исходный файл…"
 
 #: src/qml/EditorPage.qml:227
 #, kde-format
 msgctxt "@action:button"
 msgid "Save"
-msgstr ""
+msgstr "Сохранить"
 
 #: src/qml/EditorPage.qml:235
 #, kde-format
 msgctxt "@action:button"
 msgid "Cancel"
-msgstr ""
+msgstr "Отмена"
 
 #: src/qml/LogPage.qml:16
 #, kde-format
 msgctxt "@title:window"
 msgid "Logs of %1"
-msgstr ""
+msgstr "Журнал %1"
 
 #: src/qml/LogPage.qml:22
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Copy Logs"
-msgstr ""
+msgstr "Копировать журнал"
 
 #: src/qml/LogPage.qml:69 src/qml/UnitPage.qml:166 src/qml/UnitsPage.qml:252
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Loading…"
-msgstr ""
+msgstr "Загрузка…"
 
 #: src/qml/LogPage.qml:69 src/qml/UnitPage.qml:167
-#, fuzzy, kde-format
-#| msgid "<br><i>No log entries found for this unit.</i>"
+#, kde-format
 msgctxt "@info:placeholder"
 msgid "No log entries found"
-msgstr "<br><i>Для этой службы записи журнала не найдены.</i>"
+msgstr "Записи журнала не найдены"
 
 #: src/qml/Main.qml:50
 #, kde-format
@@ -318,135 +313,122 @@ msgid ""
 "Unit saved. Reload systemd to apply the new definition. Running services may "
 "also need a restart."
 msgstr ""
+"Объект сохранён. Чтобы применить новое описание, перечитайте конфигурацию "
+"systemd. Запущенные службы также может потребоваться перезапустить."
 
 #: src/qml/Main.qml:52
-#, fuzzy, kde-format
-#| msgid "Re&load unit"
+#, kde-format
 msgctxt "@action:button"
 msgid "Reload systemd"
-msgstr "Пере&читать конфигурацию объекта"
+msgstr "Перечитать конфигурацию systemd"
 
 #: src/qml/Main.qml:59 src/qml/UnitPage.qml:173
 #, kde-format
 msgctxt "@action:button"
 msgid "View Logs"
-msgstr ""
+msgstr "Просмотреть журнал"
 
 #: src/qml/Main.qml:105
-#, fuzzy, kde-format
-#| msgid "Units"
+#, kde-format
 msgctxt "@action:button"
 msgid "System Units"
-msgstr "Объекты"
+msgstr "Системные объекты"
 
 #: src/qml/Main.qml:118
-#, fuzzy, kde-format
-#| msgid "Units"
+#, kde-format
 msgctxt "@action:button"
 msgid "User Units"
-msgstr "Объекты"
+msgstr "Объекты пользователя"
 
 #: src/qml/Main.qml:131
-#, fuzzy, kde-format
-#| msgid "Configuration file:"
+#, kde-format
 msgctxt "@action:button"
 msgid "Config Files"
-msgstr "Конфигурационный файл:"
+msgstr "Файлы конфигурации"
 
 #: src/qml/Main.qml:142
-#, fuzzy, kde-format
-#| msgid "Sessions"
+#, kde-format
 msgctxt "@action:button"
 msgid "Sessions"
 msgstr "Сеансы"
 
 #: src/qml/Main.qml:152
-#, fuzzy, kde-format
-#| msgctxt "@title:column (name of the timer)"
-#| msgid "Timer"
+#, kde-format
 msgctxt "@action:button"
 msgid "Timers"
-msgstr "Таймер"
+msgstr "Таймеры"
 
 #: src/qml/Main.qml:215
 #, kde-format
 msgctxt "@action:button"
 msgid "Open Menu"
-msgstr ""
+msgstr "Открыть меню"
 
 #: src/qml/Main.qml:222
-#, fuzzy, kde-format
-#| msgid "Re&load unit"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Reload systemd"
-msgstr "Пере&читать конфигурацию объекта"
+msgstr "Перечитать конфигурацию systemd"
 
 #: src/qml/Main.qml:228
-#, fuzzy, kde-format
-#| msgid "Re&load unit"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Re-execute systemd"
-msgstr "Пере&читать конфигурацию объекта"
+msgstr "Перезапустить systemd"
 
 #: src/qml/Main.qml:234
-#, fuzzy, kde-format
-#| msgid "Re&load unit"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Reload user systemd"
-msgstr "Пере&читать конфигурацию объекта"
+msgstr "Перечитать конфигурацию пользовательской службы systemd"
 
 #: src/qml/Main.qml:241
-#, fuzzy, kde-format
-#| msgid "Re&load unit"
+#, kde-format
 msgctxt "@action:inmenu"
 msgid "Re-execute user systemd"
-msgstr "Пере&читать конфигурацию объекта"
+msgstr "Перезапустить пользовательскую службу systemd"
 
 #: src/qml/Main.qml:248
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "View Logs"
-msgstr ""
+msgstr "Просмотреть журнал"
 
 #: src/qml/Main.qml:259
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "About %1"
-msgstr ""
+msgstr "О программе %1"
 
 #: src/qml/Main.qml:265
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "About KDE"
-msgstr ""
+msgstr "О KDE"
 
 #: src/qml/SessionsPage.qml:39
-#, fuzzy, kde-format
-#| msgid "Terminate Session"
+#, kde-format
 msgctxt "@action"
 msgid "Activate Session"
-msgstr "Завершить сеанс"
+msgstr "Активировать сеанс"
 
 #: src/qml/SessionsPage.qml:47
-#, fuzzy, kde-format
-#| msgid "Terminate Session"
+#, kde-format
 msgctxt "@action"
 msgid "Terminate Session"
 msgstr "Завершить сеанс"
 
 #: src/qml/SessionsPage.qml:60
-#, fuzzy, kde-format
-#| msgid "Lock Session"
+#, kde-format
 msgctxt "@action"
 msgid "Lock Session"
 msgstr "Заблокировать сеанс"
 
 #: src/qml/SessionsPage.qml:78
-#, fuzzy, kde-format
-#| msgid "Terminate Session"
+#, kde-format
 msgctxt "@title:window"
 msgid "Terminate Session"
-msgstr "Завершить сеанс"
+msgstr "Завершение сеанса"
 
 #: src/qml/SessionsPage.qml:80
 #, kde-format
@@ -455,6 +437,8 @@ msgid ""
 "This is your current session. You will be logged out, all your programs will "
 "be closed and unsaved work will be lost."
 msgstr ""
+"Это ваш текущий сеанс. Он будет завершён, все программы закроются, а "
+"несохранённые данные будут потеряны."
 
 #: src/qml/SessionsPage.qml:81
 #, kde-format
@@ -463,73 +447,68 @@ msgid ""
 "All programs in session %1 of %2 will be closed and unsaved work will be "
 "lost."
 msgstr ""
+"Все программы в сеансе %1 пользователя %2 будут закрыты, а несохранённые "
+"данные потеряны."
 
 #: src/qml/SessionsPage.qml:85
-#, fuzzy, kde-format
-#| msgid "Terminate Session"
+#, kde-format
 msgctxt "@action:button"
 msgid "Terminate"
-msgstr "Завершить сеанс"
+msgstr "Завершить"
 
 #: src/qml/TimersPage.qml:33
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Loading"
-msgstr ""
+msgstr "Загрузка"
 
 #: src/qml/UnitPage.qml:54
-#, fuzzy, kde-format
-#| msgid "&Restart unit"
+#, kde-format
 msgctxt "@action:intoolbar"
 msgid "Restart"
-msgstr "Пе&резапустить объект"
+msgstr "Перезапустить"
 
 #: src/qml/UnitPage.qml:61
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Refresh"
-msgstr ""
+msgstr "Обновить"
 
 #: src/qml/UnitPage.qml:66
 #, kde-format
 msgctxt "@action:intoolbar"
 msgid "Close"
-msgstr ""
+msgstr "Закрыть"
 
 #: src/qml/UnitPage.qml:75
 #, kde-format
 msgctxt "@title:group"
 msgid "Information"
-msgstr ""
+msgstr "Сведения"
 
 #: src/qml/UnitPage.qml:82
-#, fuzzy, kde-format
-#| msgid "Description"
+#, kde-format
 msgctxt "@label"
 msgid "Description:"
-msgstr "Описание"
+msgstr "Описание:"
 
 #: src/qml/UnitPage.qml:88
-#, fuzzy, kde-format
-#| msgid "<b>Unit file: </b>"
+#, kde-format
 msgctxt "@label"
 msgid "Unit file:"
-msgstr "<b>Файл службы: </b>"
+msgstr "Файл объекта:"
 
 #: src/qml/UnitPage.qml:94
-#, fuzzy, kde-format
-#| msgid "<br><b>Source path: </b>%1"
+#, kde-format
 msgctxt "@label"
 msgid "Source path:"
-msgstr "<br><b>Путь к источнику: </b>%1"
+msgstr "Путь к источнику:"
 
 #: src/qml/UnitPage.qml:101
-#, fuzzy, kde-format
-#| msgctxt "@title:column (name of the service activated by the timer)"
-#| msgid "Activates"
+#, kde-format
 msgctxt "@label"
 msgid "Activated:"
-msgstr "Активирует"
+msgstr "Активирован:"
 
 #: src/qml/UnitPage.qml:102 src/qml/UnitPage.qml:108 src/timermodel.cpp:86
 #: src/timermodel.cpp:91 src/timermodel.cpp:96 src/timermodel.cpp:101
@@ -539,74 +518,67 @@ msgid "n/a"
 msgstr "н/д"
 
 #: src/qml/UnitPage.qml:107
-#, fuzzy, kde-format
-#| msgid "<br><b>Deactivated: </b>"
+#, kde-format
 msgctxt "@label"
 msgid "Deactivated:"
-msgstr "<br><b>Деактивировано: </b>"
+msgstr "Деактивирован:"
 
 #: src/qml/UnitPage.qml:113
-#, fuzzy, kde-format
-#| msgid "Services"
+#, kde-format
 msgctxt "@title:group"
 msgid "Service status"
-msgstr "Службы"
+msgstr "Состояние службы"
 
 #: src/qml/UnitPage.qml:122
-#, fuzzy, kde-format
-#| msgid "State"
+#, kde-format
 msgctxt "@label"
 msgid "State:"
-msgstr "Состояние"
+msgstr "Состояние:"
 
 #: src/qml/UnitPage.qml:127
 #, kde-format
 msgctxt "@label"
 msgid "Result:"
-msgstr ""
+msgstr "Результат:"
 
 #: src/qml/UnitPage.qml:133
 #, kde-format
 msgctxt "@label"
 msgid "Main process exit status:"
-msgstr ""
+msgstr "Код завершения основного процесса:"
 
 #: src/qml/UnitPage.qml:140
-#, fuzzy, kde-format
-#| msgid "<hr><b>Last log entries:</b>"
+#, kde-format
 msgctxt "@title:group"
 msgid "Last log entries"
-msgstr "<hr><b>Последние записи в журнале:</b>"
+msgstr "Последние записи журнала"
 
 #: src/qml/UnitsPage.qml:43
 #, kde-format
 msgctxt "@action:button"
 msgid "Failed (%1)"
-msgstr ""
+msgstr "С ошибками (%1)"
 
 #: src/qml/UnitsPage.qml:50
-#, fuzzy, kde-format
-#| msgid "Show inactive"
+#, kde-format
 msgctxt "@option:check"
 msgid "Hide inactive"
-msgstr "Показать неактивные"
+msgstr "Скрыть неактивные"
 
 #: src/qml/UnitsPage.qml:57
-#, fuzzy, kde-format
-#| msgid "Show unloaded"
+#, kde-format
 msgctxt "@option:check"
 msgid "Hide unloaded"
-msgstr "Показать незагруженные"
+msgstr "Скрыть незагруженные"
 
 #: src/qml/UnitsPage.qml:65
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "All"
-msgstr ""
+msgstr "Все"
 
 #: src/qml/UnitsPage.qml:66
-#, fuzzy, kde-format
-#| msgid "Services"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Services"
 msgstr "Службы"
@@ -615,11 +587,10 @@ msgstr "Службы"
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Automounts"
-msgstr ""
+msgstr "Точки автомонтирования"
 
 #: src/qml/UnitsPage.qml:68
-#, fuzzy, kde-format
-#| msgid "Devices"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Devices"
 msgstr "Устройства"
@@ -628,181 +599,163 @@ msgstr "Устройства"
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Mounts"
-msgstr ""
+msgstr "Точки монтирования"
 
 #: src/qml/UnitsPage.qml:70
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Paths"
-msgstr ""
+msgstr "Пути"
 
 #: src/qml/UnitsPage.qml:71
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Scopes"
-msgstr ""
+msgstr "Области"
 
 #: src/qml/UnitsPage.qml:72
-#, fuzzy, kde-format
-#| msgid "Services"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Slices"
-msgstr "Службы"
+msgstr "Срезы"
 
 #: src/qml/UnitsPage.qml:73
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Sockets"
-msgstr ""
+msgstr "Сокеты"
 
 #: src/qml/UnitsPage.qml:74
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Swaps"
-msgstr ""
+msgstr "Разделы и файлы подкачки"
 
 #: src/qml/UnitsPage.qml:75
 #, kde-format
 msgctxt "@item:inlistbox"
 msgid "Targets"
-msgstr ""
+msgstr "Цели"
 
 #: src/qml/UnitsPage.qml:76
-#, fuzzy, kde-format
-#| msgctxt "@title:column (name of the timer)"
-#| msgid "Timer"
+#, kde-format
 msgctxt "@item:inlistbox"
 msgid "Timers"
-msgstr "Таймер"
+msgstr "Таймеры"
 
 #: src/qml/UnitsPage.qml:100
-#, fuzzy, kde-format
-#| msgid "&Start unit"
+#, kde-format
 msgctxt "@action:intoolbar"
 msgid "Start"
-msgstr "За&пустить объект"
+msgstr "Запустить"
 
 #: src/qml/UnitsPage.qml:105
-#, fuzzy, kde-format
-#| msgid "S&top unit"
+#, kde-format
 msgctxt "@action:intoolbar"
 msgid "Stop"
-msgstr "О&становить объект"
+msgstr "Остановить"
 
 #: src/qml/UnitsPage.qml:110
-#, fuzzy, kde-format
-#| msgid "Re&load unit"
+#, kde-format
 msgctxt "@action:intoolbar"
 msgid "Reload"
-msgstr "Пере&читать конфигурацию объекта"
+msgstr "Перечитать конфигурацию"
 
 #: src/qml/UnitsPage.qml:123
-#, fuzzy, kde-format
-#| msgid "S&top unit"
+#, kde-format
 msgctxt "First part of 'Total: %1, %2, %3'"
 msgid "1 unit"
 msgid_plural "%1 units"
-msgstr[0] "О&становить объект"
-msgstr[1] "О&становить объект"
-msgstr[2] "О&становить объект"
-msgstr[3] "О&становить объект"
+msgstr[0] "%1 объект"
+msgstr[1] "%1 объекта"
+msgstr[2] "%1 объектов"
+msgstr[3] "1 объект"
 
 #: src/qml/UnitsPage.qml:124
-#, fuzzy, kde-format
-#| msgid "Show inactive"
+#, kde-format
 msgctxt "Second part of 'Total: %1, %2, %3'"
 msgid "1 active"
 msgid_plural "%1 active"
-msgstr[0] "Показать неактивные"
-msgstr[1] "Показать неактивные"
-msgstr[2] "Показать неактивные"
-msgstr[3] "Показать неактивные"
+msgstr[0] "%1 активный"
+msgstr[1] "%1 активных"
+msgstr[2] "%1 активных"
+msgstr[3] "1 активный"
 
 #: src/qml/UnitsPage.qml:125
-#, fuzzy, kde-format
-#| msgid " (display %1)"
+#, kde-format
 msgctxt "Third part of 'Total: %1, %2, %3'"
 msgid "1 displayed"
 msgid_plural "%1 displayed"
-msgstr[0] " (отображается %1)"
-msgstr[1] " (отображается %1)"
-msgstr[2] " (отображается %1)"
-msgstr[3] " (отображается %1)"
+msgstr[0] "%1 показан"
+msgstr[1] "%1 показано"
+msgstr[2] "%1 показано"
+msgstr[3] "1 показан"
 
 #: src/qml/UnitsPage.qml:126
 #, kde-format
 msgctxt "%1 is '%1 units' and %2 is '%2 active' and %3 is '%3 displayed'"
 msgid "Total: %1, %2, %3"
-msgstr ""
+msgstr "Всего: %1, %2, %3"
 
 #: src/qml/UnitsPage.qml:164
-#, fuzzy, kde-format
-#| msgid "&Start unit"
+#, kde-format
 msgctxt "@action"
 msgid "Start Unit"
-msgstr "За&пустить объект"
+msgstr "Запустить объект"
 
 #: src/qml/UnitsPage.qml:172
-#, fuzzy, kde-format
-#| msgid "S&top unit"
+#, kde-format
 msgctxt "@action"
 msgid "Stop Unit"
-msgstr "О&становить объект"
+msgstr "Остановить объект"
 
 #: src/qml/UnitsPage.qml:180
-#, fuzzy, kde-format
-#| msgid "&Restart unit"
+#, kde-format
 msgctxt "@action"
 msgid "Restart Unit"
-msgstr "Пе&резапустить объект"
+msgstr "Перезапустить объект"
 
 #: src/qml/UnitsPage.qml:188
-#, fuzzy, kde-format
-#| msgid "Re&load unit"
+#, kde-format
 msgctxt "@action"
 msgid "Reload Unit"
-msgstr "Пере&читать конфигурацию объекта"
+msgstr "Перечитать конфигурацию объекта"
 
 #: src/qml/UnitsPage.qml:200
-#, fuzzy, kde-format
-#| msgid "Units"
+#, kde-format
 msgctxt "@action"
 msgid "Enable Unit"
-msgstr "Объекты"
+msgstr "Включить объект"
 
 #: src/qml/UnitsPage.qml:209
-#, fuzzy, kde-format
-#| msgid "Units"
+#, kde-format
 msgctxt "@action"
 msgid "Disable Unit"
-msgstr "Объекты"
+msgstr "Отключить объект"
 
 #: src/qml/UnitsPage.qml:223
-#, fuzzy, kde-format
-#| msgid "Units"
+#, kde-format
 msgctxt "@action"
 msgid "Mask Unit"
-msgstr "Объекты"
+msgstr "Замаскировать объект"
 
 #: src/qml/UnitsPage.qml:230
-#, fuzzy, kde-format
-#| msgid "Units"
+#, kde-format
 msgctxt "@action"
 msgid "Unmask Unit"
-msgstr "Объекты"
+msgstr "Снять маскировку объекта"
 
 #: src/qml/UnitsPage.qml:242
-#, fuzzy, kde-format
-#| msgid "Edit Configuration File"
+#, kde-format
 msgctxt "@action"
 msgid "Edit Unit…"
-msgstr "Изменить файл конфигурации"
+msgstr "Изменить объект…"
 
 #: src/qml/UnitsPage.qml:253
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No matching units"
-msgstr ""
+msgstr "Нет подходящих объектов"
 
 #: src/sessionmodel.cpp:72
 #, kde-format
@@ -895,10 +848,9 @@ msgid "Unable to fetch sessions list: %1"
 msgstr "Не удалось получить список сеансов: %1"
 
 #: src/sessionmodel.cpp:259
-#, fuzzy, kde-format
-#| msgid "Session ID"
+#, kde-format
 msgid "Session %1"
-msgstr "Идент. сеанса"
+msgstr "Сеанс %1"
 
 #: src/timermodel.cpp:52
 #, kde-format
@@ -922,7 +874,7 @@ msgstr "Осталось"
 #, kde-format
 msgctxt "@title:column (date of the previous timer's activation)"
 msgid "Last"
-msgstr "Последний"
+msgstr "Последняя"
 
 #: src/timermodel.cpp:60
 #, kde-format
@@ -939,7 +891,7 @@ msgstr "Активирует"
 #: src/unitmodel.cpp:111
 #, kde-format
 msgid "Unit"
-msgstr "Служба"
+msgstr "Объект"
 
 #: src/unitmodel.cpp:113
 #, kde-format
@@ -954,7 +906,7 @@ msgstr "Состояние активации"
 #: src/unitmodel.cpp:117
 #, kde-format
 msgid "Unit State"
-msgstr "Состояние службы"
+msgstr "Состояние объекта"
 
 #: src/unitmodel.cpp:119
 #, kde-format
@@ -965,190 +917,185 @@ msgstr "Описание"
 #, kde-format
 msgctxt "@info"
 msgid "Starting %1…"
-msgstr ""
+msgstr "Запуск %1…"
 
 #: src/unitmodel.cpp:249
 #, kde-format
 msgctxt "@info"
 msgid "Stopping %1…"
-msgstr ""
+msgstr "Остановка %1…"
 
 #: src/unitmodel.cpp:252
 #, kde-format
 msgctxt "@info"
 msgid "Restarting %1…"
-msgstr ""
+msgstr "Перезапуск %1…"
 
 #: src/unitmodel.cpp:255
 #, kde-format
 msgctxt "@info"
 msgid "Reloading %1…"
-msgstr ""
+msgstr "Перечитывание конфигурации %1…"
 
 #: src/unitmodel.cpp:258
 #, kde-format
 msgctxt "@info"
 msgid "Enabling %1…"
-msgstr ""
+msgstr "Включение %1…"
 
 #: src/unitmodel.cpp:261
 #, kde-format
 msgctxt "@info"
 msgid "Disabling %1…"
-msgstr ""
+msgstr "Отключение %1…"
 
 #: src/unitmodel.cpp:264
 #, kde-format
 msgctxt "@info"
 msgid "Masking %1…"
-msgstr ""
+msgstr "Маскировка %1…"
 
 #: src/unitmodel.cpp:267
 #, kde-format
 msgctxt "@info"
 msgid "Unmasking %1…"
-msgstr ""
+msgstr "Снятие маскировки %1…"
 
 #: src/unitmodel.cpp:275
 #, kde-format
 msgctxt "@info"
 msgid "%1 started"
-msgstr ""
+msgstr "Объект %1 запущен"
 
 #: src/unitmodel.cpp:278
 #, kde-format
 msgctxt "@info"
 msgid "%1 stopped"
-msgstr ""
+msgstr "Объект %1 остановлен"
 
 #: src/unitmodel.cpp:281
 #, kde-format
 msgctxt "@info"
 msgid "%1 restarted"
-msgstr ""
+msgstr "Объект %1 перезапущен"
 
 #: src/unitmodel.cpp:284
 #, kde-format
 msgctxt "@info"
 msgid "%1 reloaded"
-msgstr ""
+msgstr "Конфигурация %1 перечитана"
 
 #: src/unitmodel.cpp:287
 #, kde-format
 msgctxt "@info"
 msgid "%1 enabled"
-msgstr ""
+msgstr "Объект %1 включён"
 
 #: src/unitmodel.cpp:290
 #, kde-format
 msgctxt "@info"
 msgid "%1 disabled"
-msgstr ""
+msgstr "Объект %1 отключён"
 
 #: src/unitmodel.cpp:293
 #, kde-format
 msgctxt "@info"
 msgid "%1 masked"
-msgstr ""
+msgstr "Объект %1 замаскирован"
 
 #: src/unitmodel.cpp:296
 #, kde-format
 msgctxt "@info"
 msgid "%1 unmasked"
-msgstr ""
+msgstr "Маскировка %1 снята"
 
 #: src/unitmodel.cpp:304
 #, kde-format
 msgctxt "@info"
 msgid "Unable to start %1"
-msgstr ""
+msgstr "Не удалось запустить %1"
 
 #: src/unitmodel.cpp:307
-#, fuzzy, kde-format
-#| msgid "Unable to fetch sessions list: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Unable to stop %1"
-msgstr "Не удалось получить список сеансов: %1"
+msgstr "Не удалось остановить %1"
 
 #: src/unitmodel.cpp:310
-#, fuzzy, kde-format
-#| msgid "Unable to fetch sessions list: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Unable to restart %1"
-msgstr "Не удалось получить список сеансов: %1"
+msgstr "Не удалось перезапустить %1"
 
 #: src/unitmodel.cpp:313
 #, kde-format
 msgctxt "@info"
 msgid "Unable to reload %1"
-msgstr ""
+msgstr "Не удалось перечитать конфигурацию %1"
 
 #: src/unitmodel.cpp:316
-#, fuzzy, kde-format
-#| msgid "Unable to fetch sessions list: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Unable to enable %1"
-msgstr "Не удалось получить список сеансов: %1"
+msgstr "Не удалось включить %1"
 
 #: src/unitmodel.cpp:319
-#, fuzzy, kde-format
-#| msgid "Unable to fetch sessions list: %1"
+#, kde-format
 msgctxt "@info"
 msgid "Unable to disable %1"
-msgstr "Не удалось получить список сеансов: %1"
+msgstr "Не удалось отключить %1"
 
 #: src/unitmodel.cpp:322
 #, kde-format
 msgctxt "@info"
 msgid "Unable to mask %1"
-msgstr ""
+msgstr "Не удалось замаскировать %1"
 
 #: src/unitmodel.cpp:325
 #, kde-format
 msgctxt "@info"
 msgid "Unable to unmask %1"
-msgstr ""
+msgstr "Не удалось снять маскировку %1"
 
 #: src/unitmodel.cpp:381
 #, kde-format
 msgid "Unknown error"
-msgstr ""
+msgstr "Неизвестная ошибка"
 
 #: src/unitmodel.cpp:394
 #, kde-format
 msgctxt "@info %1 is a message like 'Unable to start foo.service'"
 msgid "%1: %2"
-msgstr ""
+msgstr "%1: %2"
 
 #: src/unitmodel.cpp:431
 #, kde-format
 msgctxt "@info %1 is a message like 'Unable to start foo.service'"
 msgid "%1: replaced by another action"
-msgstr ""
+msgstr "%1: заменено другим действием"
 
 #: src/unitmodel.cpp:433
 #, kde-format
 msgctxt "@info %1 is a message like 'Unable to start foo.service'"
 msgid "%1: not possible in its current state"
-msgstr ""
+msgstr "%1: невозможно в текущем состоянии"
 
 #: src/unitmodel.cpp:435
 #, kde-format
 msgctxt "@info %1 is a message like 'Unable to start foo.service'"
 msgid "%1: it took too long"
-msgstr ""
+msgstr "%1: превышено время ожидания"
 
 #: src/unitmodel.cpp:437
 #, kde-format
 msgctxt "@info %1 is a message like 'Unable to start foo.service'"
 msgid "%1: a unit it depends on failed"
-msgstr ""
+msgstr "%1: ошибка объекта, от которого он зависит"
 
 #: src/unitmodel.cpp:515
-#, fuzzy, kde-format
-#| msgid "Unable to fetch sessions list: %1"
+#, kde-format
 msgid "Unable to fetch units: %1"
-msgstr "Не удалось получить список сеансов: %1"
+msgstr "Не удалось получить список объектов: %1"
 
 #~ msgctxt "Editing file: <path to the edited file>"
 #~ msgid "Editing file: <code>%1</code>"
